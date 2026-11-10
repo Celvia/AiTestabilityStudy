@@ -756,7 +756,7 @@
   "bodyStart": 11873,
   "bodyEnd": 11998,
   "sigText": "const handler = () =>",
-  "doc": "window is refocused or a popup closes, which would open the tooltip without the pointer over the layer",
+  "doc": "open only on keyboard focus: an element clicked with the mouse keeps focus and gets it again whenever the\nwindow is refocused or a popup closes, which would open the tooltip without the pointer over the layer",
   "bodyText": "{\n\t\t\tif (this._tooltip && el.matches(':focus-visible')) {\n\t\t\t\tthis._tooltip._source = layer;\n\t\t\t\tthis.openTooltip();\n\t\t\t}\n\t\t}",
   "metrics": {
    "sloc": 6,
@@ -927,7 +927,7 @@
   "bodyStart": 77589,
   "bodyEnd": 78177,
   "sigText": "_wrapWorldCopy(pos = this._getMapPanePos())",
-  "doc": "the pane and firing `worldcopyjump` if that makes it jump from where it is now.",
+  "doc": "Shifts a map pane position by whole world widths to bring the view center back into the original world, moving\nthe pane and firing `worldcopyjump` if that makes it jump from where it is now.",
   "bodyText": "{\n\t\t// an infinite CRS has no world to wrap around, and no pixel world bounds either\n\t\tif (!this._loaded || !this.options.worldCopyJump || this.options.crs.infinite) { return pos; }\n\n\t\tconst width = /** @type {Bounds} */ (this.getPixelWorldBounds()).getSize().x,\n\t\tx = pos.x - width * Math.round((pos.x + this.latLngToLayerPoint([0, 0]).x - this.getSize().x / 2) / width),\n\t\tworlds = Math.round((x - this._getMapPanePos().x) / width);\n\n\t\tpos = new Point(x, pos.y);\n\n\t\tif (worlds) {\n\t\t\tDomUtil.setPosition(this._mapPane, pos);\n\n\t\t\tthis.fire('worldcopyjump', {worlds});\n\t\t}\n\t\treturn pos;\n\t}",
   "metrics": {
    "sloc": 12,

@@ -75,7 +75,7 @@
   "bodyStart": 1363,
   "bodyEnd": 2264,
   "sigText": "export const getDomainResults = (hosts: Partial<IHostsListObject>): IDomainResolution[] =>",
-  "doc": "without preventing the domain list from being opened and repaired.",
+  "doc": "Imported files can contain arbitrary metadata. Ignore malformed cache rows\nwithout preventing the domain list from being opened and repaired.",
   "bodyText": "{\n  if (!Array.isArray(hosts.domain_results)) return []\n  const seen = new Set<string>()\n  return hosts.domain_results.flatMap((result) => {\n    if (\n      !result ||\n      typeof result.domain !== 'string' ||\n      !result.domain ||\n      seen.has(result.domain) ||\n      !['resolved', 'stale', 'failed'].includes(result.status) ||\n      !Array.isArray(result.ips) ||\n      !result.ips.every((ip) => typeof ip === 'string')\n    ) {\n      return []\n    }\n    seen.add(result.domain)\n    return [\n      {\n        domain: result.domain,\n        status: result.status,\n        ips: result.ips,\n        error: typeof result.error === 'string' ? result.error : undefined,\n        last_success: typeof result.last_success === 'string' ? result.last_success : undefined,\n        last_success_ms:\n          typeof result.last_success_ms === 'number' ? result.last_success_ms : undefined,\n      },\n    ]\n  })\n}",
   "metrics": {
    "sloc": 29,
@@ -134,7 +134,7 @@
   "bodyStart": 5101,
   "bodyEnd": 5529,
   "sigText": "export const mergeRefreshMetadata = (\n  current: IHostsListObject | null,\n  incoming: IHostsListObject,\n): IHostsListObject | null =>",
-  "doc": "only belongs to the same saved target, and must not roll its metadata back.",
+  "doc": "Events, command replies and list reloads can arrive out of order. A refresh\nonly belongs to the same saved target, and must not roll its metadata back.",
   "bodyText": "{\n  if (!current || current.id !== incoming.id) return current\n  const target = getRefreshTarget(current)\n  if (!target || target !== getRefreshTarget(incoming)) return current\n  const revision = (item: IHostsListObject) =>\n    refreshMillis(item.last_attempt_ms) ?? refreshMillis(item.last_refresh_ms) ?? -1\n  if (revision(incoming) < revision(current)) return current\n  return { ...current, ...getRefreshMetadata(incoming) }\n}",
   "metrics": {
    "sloc": 9,
@@ -250,7 +250,7 @@
   "bodyStart": 6271,
   "bodyEnd": 6938,
   "sigText": "export const extractDomain = (input: string): string | null =>",
-  "doc": "discard part of the input. HTTP(S), FTP and WS(S) URLs are supported.",
+  "doc": "Extract a bare domain or the hostname of a network URL. Use the standard\nparser for URL authorities so invalid ports and userinfo cannot silently\ndiscard part of the input. HTTP(S), FTP and WS(S) URLs are supported.",
   "bodyText": "{\n  const v = input.trim()\n  // Backslashes are treated as path separators by special URL schemes, which\n  // can make an apparent userinfo/hostname pair resolve to a different host.\n  // Require an unambiguous input instead of silently repairing it.\n  if (!v || /[\\s\\\\]/.test(v)) return null\n  if (isValidDomain(v)) return v\n\n  const scheme = v.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\//)\n  try {\n    const url = new URL(scheme ? v : `https://${v}`)\n    if (!['http:', 'https:', 'ftp:', 'ws:', 'wss:'].includes(url.protocol)) return null\n    const domain = url.hostname.replace(/\\.$/, '')\n    return isValidDomain(domain) ? domain : null\n  } catch {\n    return null\n  }\n}",
   "metrics": {
    "sloc": 14,
@@ -307,7 +307,7 @@
   "bodyStart": 633,
   "bodyEnd": 751,
   "sigText": "export function importLeaves(node: IHostsListObject): string[]",
-  "doc": "are derived so partial selections never accidentally import entire folders.",
+  "doc": "Selection stores leaves (including empty folders). Parent checkbox states\nare derived so partial selections never accidentally import entire folders.",
   "bodyText": "{\n  return node.type === 'folder' && node.children?.length\n    ? node.children.flatMap(importLeaves)\n    : [node.id]\n}",
   "metrics": {
    "sloc": 5,
@@ -364,7 +364,7 @@
   "bodyStart": 9577,
   "bodyEnd": 9991,
   "sigText": "const saveFromUI = () =>",
-  "doc": "the rejection at event boundaries so no success follow-up runs.",
+  "doc": "setList reports persistence failures. Keep the editor open and consume\nthe rejection at event boundaries so no success follow-up runs.",
   "bodyText": "{\n    const session = editorSessionRef.current\n    if (savePendingRef.current === session) return\n    savePendingRef.current = session\n    setIsSaving(true)\n    onSave(session)\n      .catch((error: unknown) => console.error(error))\n      .finally(() => {\n        if (savePendingRef.current === session) savePendingRef.current = null\n        if (editorSessionRef.current === session) setIsSaving(false)\n      })\n  }",
   "metrics": {
    "sloc": 12,

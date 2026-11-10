@@ -34,6 +34,7 @@ The configs point to them with relative paths (`./repos/...` and `../JSTestabili
 | `status.js` | Prints the progress of `fetch_repos.js`. |
 | `config.<owner>__<name>.json` | Settings for one project: paths, test / compile / coverage commands, model cutoff. |
 | `runs/` | All outputs (see `NOTES.md`). |
+| `refresh_docs.js` | Re-reads the doc comment of every selected function after the doc-comment fix (changes only `doc` in `candidates.json`; no tests re-run). |
 
 ## How to run
 **1. Screen projects** (GitHub search, in order of stars; resumes from the existing log):

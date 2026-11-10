@@ -128,6 +128,7 @@ node -e "require('./runs/stylelint__stylelint/candidates.json').forEach(c=>conso
 - git output is read in full (long output had been cut off, undercounting busy projects and possibly missing AI co-author commits).
 - On Windows, coverage file paths (`src\x.ts`) are normalized to `src/x.ts`; before this fix, every function looked untested.
 - Faster scouting: files untouched since the cutoff are skipped, and scout mode does not read test files.
+- **Multi-line `//` comments were cut to their last line.** Each `//` line is a separate comment, and only the last was kept (e.g. refined-github `loadBatchDeferredContent` got "and `<batch-deferred-content>` is not defined…"). Fixed in `lib/common.js` by joining touching `//` lines; `refresh_docs.js` updated 8 of 142 `doc` fields (Leaflet 2, SwitchHosts 5, refined-github 1). Selection, code and CTS unchanged.
 
 ## Files for the next step 
 Only these are inputs for generating and checking the AI versions. Both are in this repo:

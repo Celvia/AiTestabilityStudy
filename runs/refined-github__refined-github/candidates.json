@@ -72,7 +72,7 @@
   "bodyStart": 1330,
   "bodyEnd": 2188,
   "sigText": "export async function loadBatchDeferredContent(element: HTMLElement): Promise<void>",
-  "doc": "and `<batch-deferred-content>` is not defined, so polyfill it",
+  "doc": "When \"Command Palette\" Feature Preview is disabled, SSR is used\nand `<batch-deferred-content>` is not defined, so polyfill it",
   "bodyText": "{\n\tif (!document.documentElement.hasAttribute('data-render-ssr')) {\n\t\treturn;\n\t}\n\n\tconst url = element.getAttribute('data-url');\n\tif (!url) {\n\t\treturn;\n\t}\n\n\tconst formData = new FormData();\n\tformData.set('_method', 'GET');\n\tfor (const input of $$('input', element)) {\n\t\tformData.append(`items[0][${input.name}]`, input.value);\n\t}\n\n\tconst response = await fetch(url, {\n\t\tmethod: 'POST',\n\t\tbody: formData,\n\t\theaders: {\n\t\t\taccept: 'application/json',\n\t\t\t'X-Requested-With': 'XMLHttpRequest',\n\t\t},\n\t});\n\n\tif (!response.ok || !element.isConnected) {\n\t\treturn;\n\t}\n\n\tconst json = await response.json() as Record<string, string>;\n\tconst html = json['0'];\n\tif (!html || !element.isConnected) {\n\t\treturn;\n\t}\n\n\tconst dom = domify(html);\n\tconst details = $optional('details', dom);\n\telement.replaceWith(dom);\n\n\tif (details) {\n\t\tsetupDeferredDetailsContent(details);\n\t}\n}",
   "metrics": {
    "sloc": 36,
