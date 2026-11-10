@@ -59,6 +59,9 @@ const MONOREPO_FILES = ['pnpm-workspace.yaml', 'lerna.json', 'turbo.json', 'nx.j
 const SRC_DIRS = ['src', 'lib', 'source'];
 const AI_TOOLS = 'claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|jules|devin|aider|windsurf|codeium';
 const AI_TRAILER = new RegExp(`co-authored-by:.*(${AI_TOOLS})`, 'i');
+// Any mention of an AI tool anywhere in a commit message (e.g. "omp-review.sh (claude-sonnet-5-5) PASS").
+// 'cursor' and 'jules' are left out here because they are also ordinary words or names.
+const AI_MENTION = /\b(claude|anthropic|copilot|codex|openai|chatgpt|gemini|devin|aider|windsurf|codeium)\b/i;
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const HEADERS = {
@@ -161,9 +164,12 @@ function aiCoauthorStats(dir) {
   // Dependency/release bots (dependabot, renovate, changesets...) are not AI-written code: leave them out.
   const commits = all.filter((c) => !/\[bot\]/i.test(author(c)) || aiBot(c));
   const ai = commits.filter((c) => AI_TRAILER.test(c) || aiBot(c)).length;
+    const mention = commits.filter((c) => AI_MENTION.test(c)).length;
+  const ratio = (n) => (commits.length ? +(n / commits.length).toFixed(3) : 0);
   return {
     commits: commits.length, botCommitsIgnored: all.length - commits.length,
-    aiCommits: ai, aiRatio: commits.length ? +(ai / commits.length).toFixed(3) : 0,
+    aiCommits: ai, aiRatio: ratio(ai),
+    aiMentionCommits: mention, aiMentionRatio: ratio(mention),
   };
 }
 
@@ -310,6 +316,7 @@ async function run() {
       Object.assign(entry, aiCoauthorStats(dest));
       if (STRATEGY === 'mature' && entry.commits < MIN_POST_CUTOFF_COMMITS) reject(`only ${entry.commits} commits since ${CUTOFF_DATE}`);
       else if (entry.aiRatio > MAX_AI_COMMIT_RATIO) reject(`${entry.aiCommits}/${entry.commits} commits since ${CUTOFF_DATE} have an AI co-author or bot author`);
+      else if (entry.aiMentionRatio > MAX_AI_COMMIT_RATIO) reject(`${entry.aiMentionCommits}/${entry.commits} commits since ${CUTOFF_DATE} mention an AI tool`);
 
       // 4. count usable functions with select.js --scout
       let cfgFile = null;
