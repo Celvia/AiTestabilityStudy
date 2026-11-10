@@ -1,0 +1,75 @@
+{
+  "repo": "fosrl__pangolin",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 3861,
+    "2_named": 2487,
+    "3_nontrivial_5plus_lines_branch_or_loop": 1568,
+    "4_post_cutoff": 142,
+    "5_no_ai_commit_trace": 142,
+    "6_has_doc_comment (scout: test coverage not checked)": 9
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 8,
+    "self_contained": 1
+  },
+  "qualifyingBeforeTestFilter": 9,
+  "functions": [
+    {
+      "file": "src/components/LogRowLinks.tsx",
+      "name": "LogRowLinks",
+      "line": 30,
+      "context": "file"
+    },
+    {
+      "file": "src/components/Timestamp.tsx",
+      "name": "Timestamp",
+      "line": 63,
+      "context": "file"
+    },
+    {
+      "file": "src/components/Timestamp.tsx",
+      "name": "TimestampInText",
+      "line": 141,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/virtualApiKeyFormat.ts",
+      "name": "stripVirtualApiKeyAuthHeaders",
+      "line": 47,
+      "context": "file"
+    },
+    {
+      "file": "src/components/ai-usage-analytics/shared.ts",
+      "name": "buildSeriesFromData",
+      "line": 19,
+      "context": "file"
+    },
+    {
+      "file": "src/components/resource-policy/PolicyAccessRulesTable.tsx",
+      "name": "filterCountry",
+      "line": 139,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/components/resource-policy/PolicyAuthStackSectionCreate.tsx",
+      "name": "addMtlsCertificates",
+      "line": 86,
+      "context": "file"
+    },
+    {
+      "file": "src/components/resource-policy/PolicyAuthStackSectionEdit.tsx",
+      "name": "handleSubmit",
+      "line": 291,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/idp/ensureOfflineAccessScope.ts",
+      "name": "scopesForSessionRevalidation",
+      "line": 21,
+      "context": "file"
+    }
+  ]
+}

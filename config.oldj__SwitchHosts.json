@@ -1,0 +1,38 @@
+{
+  "name": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "repoDir": "./repos/oldj__SwitchHosts",
+  "runDir": "./runs/oldj__SwitchHosts",
+  "analyzerDir": "../JSTestabilityStudy",
+  "boundsFile": "../JSTestabilityStudy/outputs/outputs_v4/global_bounds.json",
+  "srcGlobs": [
+    "src/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"
+  ],
+  "testGlobs": [
+    "**/test/**/*",
+    "**/tests/**/*",
+    "**/__tests__/**/*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/fixtures/**/*"
+  ],
+  "testCommand": "npx vitest run",
+  "affectedTestCommand": null,
+  "compileCommand": "npx tsc --noEmit -p tsconfig.json",
+  "coverageCommand": "npx vitest run --coverage --coverage.reporter=json --coverage.reportsDirectory=coverage",
+  "coverageFile": "coverage/coverage-final.json",
+  "cutoffDate": "2026-07-01",
+  "bufferDays": 31,
+  "sampleSize": 150,
+  "seed": 42,
+  "conditions": [
+    "baseline"
+  ],
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "maxTokens": 8000
+  },
+  "_todo": "Guessed from the \"vitest\" test runner. Before the full run: npm install && npm test in repos/oldj__SwitchHosts, then check testCommand / compileCommand / coverageCommand."
+}

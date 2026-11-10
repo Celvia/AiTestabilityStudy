@@ -1,0 +1,263 @@
+{
+  "repo": "react-grid-layout__react-grid-layout",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 314,
+    "2_named": 213,
+    "3_nontrivial_5plus_lines_branch_or_loop": 141,
+    "4_post_cutoff": 74,
+    "5_no_ai_commit_trace": 74,
+    "6_has_doc_comment (scout: test coverage not checked)": 40
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "library": 3,
+    "file": 16,
+    "self_contained": 11,
+    "project": 10
+  },
+  "qualifyingBeforeTestFilter": 40,
+  "functions": [
+    {
+      "file": "src/core/dev.ts",
+      "name": "isDevelopment",
+      "line": 24,
+      "context": "library"
+    },
+    {
+      "file": "src/core/dev.ts",
+      "name": "firstTime",
+      "line": 33,
+      "context": "file"
+    },
+    {
+      "file": "src/core/dev.ts",
+      "name": "devWarn",
+      "line": 49,
+      "context": "file"
+    },
+    {
+      "file": "src/core/layout.ts",
+      "name": "advanceRows",
+      "line": 187,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/layout.ts",
+      "name": "correctStatic",
+      "line": 239,
+      "context": "file"
+    },
+    {
+      "file": "src/core/validation.ts",
+      "name": "size",
+      "line": 24,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/validation.ts",
+      "name": "minimum",
+      "line": 35,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/validation.ts",
+      "name": "atLeast",
+      "line": 56,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/validation.ts",
+      "name": "boundLayoutInput",
+      "line": 103,
+      "context": "project"
+    },
+    {
+      "file": "src/core/validation.ts",
+      "name": "validateResponsiveLayoutsInput",
+      "line": 188,
+      "context": "file"
+    },
+    {
+      "file": "src/extras/fastHorizontalCompactor.ts",
+      "name": "staticEdges",
+      "line": 126,
+      "context": "file"
+    },
+    {
+      "file": "src/extras/fastHorizontalCompactor.ts",
+      "name": "nextDenseRow",
+      "line": 143,
+      "context": "file"
+    },
+    {
+      "file": "src/extras/fastHorizontalCompactor.ts",
+      "name": "nextRow",
+      "line": 168,
+      "context": "file"
+    },
+    {
+      "file": "src/extras/wrapCompactor.ts",
+      "name": "addRectangle",
+      "line": 89,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/extras/wrapCompactor.ts",
+      "name": "addSampleRectangle",
+      "line": 141,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "indexable",
+      "line": 43,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "worthwhile",
+      "line": 85,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "firstCollision",
+      "line": 122,
+      "context": "project"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "firstReachable",
+      "line": 155,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "worthwhile",
+      "line": 266,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "moved",
+      "line": 285,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "candidates",
+      "line": 293,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "mergeAfter",
+      "line": 312,
+      "context": "file"
+    },
+    {
+      "file": "src/core/compaction/cellIndex.ts",
+      "name": "firstAfter",
+      "line": 333,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/compaction/classic.ts",
+      "name": "reachSteps",
+      "line": 150,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/compaction/classic.ts",
+      "name": "verticalRelation",
+      "line": 194,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/compaction/classic.ts",
+      "name": "nextCollisionRow",
+      "line": 201,
+      "context": "project"
+    },
+    {
+      "file": "src/core/geometry/normalize.ts",
+      "name": "normalizeLayoutGeometry",
+      "line": 9,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/geometry/normalize.ts",
+      "name": "normalizeLayoutGeometryInPlace",
+      "line": 42,
+      "context": "file"
+    },
+    {
+      "file": "src/core/interaction/dragCollisionIndex.ts",
+      "name": "sortFromInput",
+      "line": 49,
+      "context": "project"
+    },
+    {
+      "file": "src/react/components/deprecations.ts",
+      "name": "useDevWarning",
+      "line": 22,
+      "context": "project"
+    },
+    {
+      "file": "src/react/components/deprecations.ts",
+      "name": "useDropIdCheck",
+      "line": 48,
+      "context": "project"
+    },
+    {
+      "file": "src/react/components/deprecations.ts",
+      "name": "useModernEntryDeprecations",
+      "line": 91,
+      "context": "project"
+    },
+    {
+      "file": "src/react/components/GridItem.tsx",
+      "name": "sameGridItemProps",
+      "line": 964,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/react/components/GridItem.tsx",
+      "name": "DirectGridItem",
+      "line": 1025,
+      "context": "project"
+    },
+    {
+      "file": "src/react/components/GridLayout.tsx",
+      "name": "sameCompactor",
+      "line": 230,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/react/components/GridLayout.tsx",
+      "name": "sameLayout",
+      "line": 247,
+      "context": "library"
+    },
+    {
+      "file": "src/react/components/GridLayout.tsx",
+      "name": "UntrustedGridLayout",
+      "line": 1574,
+      "context": "project"
+    },
+    {
+      "file": "src/react/hooks/useResponsiveLayout.ts",
+      "name": "copyInputs",
+      "line": 145,
+      "context": "library"
+    },
+    {
+      "file": "src/react/hooks/useResponsiveLayout.ts",
+      "name": "resolveLayouts",
+      "line": 163,
+      "context": "project"
+    }
+  ]
+}

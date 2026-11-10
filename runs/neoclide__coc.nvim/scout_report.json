@@ -1,0 +1,455 @@
+{
+  "repo": "neoclide__coc.nvim",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 4746,
+    "2_named": 3551,
+    "3_nontrivial_5plus_lines_branch_or_loop": 2146,
+    "4_post_cutoff": 279,
+    "5_no_ai_commit_trace": 279,
+    "6_has_doc_comment (scout: test coverage not checked)": 72
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 27,
+    "library": 3,
+    "project": 36,
+    "self_contained": 6
+  },
+  "qualifyingBeforeTestFilter": 72,
+  "functions": [
+    {
+      "file": "src/exit.ts",
+      "name": "registerExitHandlers",
+      "line": 40,
+      "context": "file"
+    },
+    {
+      "file": "src/completion/complete.ts",
+      "name": "selectTopItems",
+      "line": 456,
+      "context": "file"
+    },
+    {
+      "file": "src/completion/util.ts",
+      "name": "applyItemDefaults",
+      "line": 311,
+      "context": "library"
+    },
+    {
+      "file": "src/core/autocmds.ts",
+      "name": "scheduleRebuildAutocmds",
+      "line": 149,
+      "context": "file"
+    },
+    {
+      "file": "src/core/files.ts",
+      "name": "applyParticipantEdit",
+      "line": 279,
+      "context": "file"
+    },
+    {
+      "file": "src/core/files.ts",
+      "name": "copyFile",
+      "line": 503,
+      "context": "project"
+    },
+    {
+      "file": "src/core/files.ts",
+      "name": "pathExists",
+      "line": 760,
+      "context": "project"
+    },
+    {
+      "file": "src/core/fileSystemWatcher.ts",
+      "name": "createGitFileSystemWatcher",
+      "line": 192,
+      "context": "project"
+    },
+    {
+      "file": "src/core/fileWatcher.ts",
+      "name": "createChangeFilter",
+      "line": 36,
+      "context": "library"
+    },
+    {
+      "file": "src/extension/console.ts",
+      "name": "formatTable",
+      "line": 64,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/console.ts",
+      "name": "createExtensionConsole",
+      "line": 121,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/console.ts",
+      "name": "fallback",
+      "line": 142,
+      "context": "file"
+    },
+    {
+      "file": "src/extension/console.ts",
+      "name": "getConsoleFacade",
+      "line": 281,
+      "context": "file"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "ensureVMModules",
+      "line": 30,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "resolveModuleFormat",
+      "line": 74,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "findPackageDir",
+      "line": 96,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "resolveCocNvimExport",
+      "line": 157,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "resolveExtensionModule",
+      "line": 182,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "loadESMModule",
+      "line": 229,
+      "context": "file"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "loadSourceTextModule",
+      "line": 260,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "instantiateModule",
+      "line": 303,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "createCocApiModule",
+      "line": 329,
+      "context": "file"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "createBuiltinModule",
+      "line": 343,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "createCommonJSBridgeModule",
+      "line": 366,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/esm.ts",
+      "name": "loadESMEntry",
+      "line": 400,
+      "context": "file"
+    },
+    {
+      "file": "src/extension/facade.ts",
+      "name": "wrapNestedCallbacks",
+      "line": 238,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/facade.ts",
+      "name": "createExtensionApi",
+      "line": 296,
+      "context": "file"
+    },
+    {
+      "file": "src/extension/loader.ts",
+      "name": "require",
+      "line": 236,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/loader.ts",
+      "name": "loadNative",
+      "line": 262,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/loader.ts",
+      "name": "loadJson",
+      "line": 283,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/loader.ts",
+      "name": "loadJavaScript",
+      "line": 315,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/loader.ts",
+      "name": "createExtensionRuntime",
+      "line": 449,
+      "context": "project"
+    },
+    {
+      "file": "src/extension/loader.ts",
+      "name": "disposeExtension",
+      "line": 490,
+      "context": "file"
+    },
+    {
+      "file": "src/handler/codeActions.ts",
+      "name": "toCodeActionText",
+      "line": 219,
+      "context": "file"
+    },
+    {
+      "file": "src/handler/nextEdit.ts",
+      "name": "keepsCursorPrefix",
+      "line": 66,
+      "context": "project"
+    },
+    {
+      "file": "src/handler/nextEdit.ts",
+      "name": "waitForValidate",
+      "line": 362,
+      "context": "project"
+    },
+    {
+      "file": "src/language-client/index.ts",
+      "name": "forkServer",
+      "line": 594,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/auth.ts",
+      "name": "listInstances",
+      "line": 82,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/index.ts",
+      "name": "getStatusLines",
+      "line": 71,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/index.ts",
+      "name": "start",
+      "line": 105,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/index.ts",
+      "name": "init",
+      "line": 200,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/index.ts",
+      "name": "stop",
+      "line": 211,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/index.ts",
+      "name": "registerTool",
+      "line": 253,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/index.ts",
+      "name": "resolveTransport",
+      "line": 308,
+      "context": "library"
+    },
+    {
+      "file": "src/mcp/server.ts",
+      "name": "broadcastEvent",
+      "line": 185,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/session.ts",
+      "name": "enqueue",
+      "line": 60,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/session.ts",
+      "name": "checkRateLimit",
+      "line": 84,
+      "context": "file"
+    },
+    {
+      "file": "src/model/document.ts",
+      "name": "waitForLineEvents",
+      "line": 689,
+      "context": "file"
+    },
+    {
+      "file": "src/model/download.ts",
+      "name": "extractZip",
+      "line": 173,
+      "context": "project"
+    },
+    {
+      "file": "src/model/fetch.ts",
+      "name": "parseCharset",
+      "line": 202,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/tree/TreeView.ts",
+      "name": "getSelectionIds",
+      "line": 634,
+      "context": "file"
+    },
+    {
+      "file": "src/tree/TreeView.ts",
+      "name": "restoreSelection",
+      "line": 644,
+      "context": "file"
+    },
+    {
+      "file": "src/util/extensionId.ts",
+      "name": "wrapCallbackWithExtension",
+      "line": 44,
+      "context": "file"
+    },
+    {
+      "file": "src/util/fs.ts",
+      "name": "uriToFsPath",
+      "line": 46,
+      "context": "project"
+    },
+    {
+      "file": "src/util/fs.ts",
+      "name": "renameSync",
+      "line": 133,
+      "context": "project"
+    },
+    {
+      "file": "src/util/fs.ts",
+      "name": "realFsPath",
+      "line": 506,
+      "context": "project"
+    },
+    {
+      "file": "src/handler/codelens/buffer.ts",
+      "name": "getCommandText",
+      "line": 307,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/mcp/tools/document.ts",
+      "name": "readDiskWindow",
+      "line": 34,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/document.ts",
+      "name": "windowToRangeText",
+      "line": 49,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/mcp/tools/editor.ts",
+      "name": "getVisualSelection",
+      "line": 51,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/tools/lsp.ts",
+      "name": "normalizeLocations",
+      "line": 128,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/lsp.ts",
+      "name": "configuredServiceId",
+      "line": 152,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/lsp.ts",
+      "name": "disableLanguageTrace",
+      "line": 167,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/lsp.ts",
+      "name": "serviceCall",
+      "line": 342,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/lsp.ts",
+      "name": "getLocationResult",
+      "line": 431,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/tools/lsp.ts",
+      "name": "locationResultBody",
+      "line": 461,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/tools/queryCache.ts",
+      "name": "deleteUri",
+      "line": 56,
+      "context": "file"
+    },
+    {
+      "file": "src/mcp/tools/util.ts",
+      "name": "textResult",
+      "line": 16,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/mcp/tools/util.ts",
+      "name": "resolveDocument",
+      "line": 58,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/util.ts",
+      "name": "collectEditUris",
+      "line": 85,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/mcp/tools/util.ts",
+      "name": "globVariants",
+      "line": 132,
+      "context": "project"
+    },
+    {
+      "file": "src/mcp/tools/util.ts",
+      "name": "checkPath",
+      "line": 177,
+      "context": "project"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "repo": "refined-github__refined-github",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1074,
+    "2_named": 961,
+    "3_nontrivial_5plus_lines_branch_or_loop": 403,
+    "4_post_cutoff": 18,
+    "5_no_ai_commit_trace": 18,
+    "6_has_doc_comment (scout: test coverage not checked)": 6
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 2,
+    "file": 3,
+    "self_contained": 1
+  },
+  "qualifyingBeforeTestFilter": 6,
+  "functions": [
+    {
+      "file": "source/features/pr-filters.tsx",
+      "name": "cloneItem",
+      "line": 95,
+      "context": "project"
+    },
+    {
+      "file": "source/features/quick-mention.tsx",
+      "name": "getCommentField",
+      "line": 27,
+      "context": "file"
+    },
+    {
+      "file": "source/github-helpers/batch-deferred-content.ts",
+      "name": "loadDeferredDetailsContent",
+      "line": 8,
+      "context": "project"
+    },
+    {
+      "file": "source/github-helpers/batch-deferred-content.ts",
+      "name": "loadBatchDeferredContent",
+      "line": 49,
+      "context": "file"
+    },
+    {
+      "file": "source/helpers/selector-observer.tsx",
+      "name": "warnIfManyStylesheets",
+      "line": 34,
+      "context": "file"
+    },
+    {
+      "file": "source/options/paste-only.ts",
+      "name": "allowOnlyPaste",
+      "line": 2,
+      "context": "self_contained"
+    }
+  ]
+}

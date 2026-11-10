@@ -1,0 +1,2331 @@
+[
+ {
+  "id": "src_core_dev.ts_24_isDevelopment",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/dev.ts",
+  "fileHash": "db09f2c24bad1872ca1d19f7361d45eb2da58032",
+  "name": "isDevelopment",
+  "line": 24,
+  "endLine": 30,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 801,
+  "fnEnd": 957,
+  "bodyStart": 835,
+  "bodyEnd": 957,
+  "sigText": "export function isDevelopment(): boolean",
+  "doc": "True unless NODE_ENV is \"production\". Bundlers replace only the literal\n`process.env.NODE_ENV`, so read it as written. Where `process` does not\nexist and nothing replaced the literal, the read throws and the guard treats\nthe environment as production (silent).",
+  "bodyText": "{\n  try {\n    return (process.env as { NODE_ENV?: string }).NODE_ENV !== \"production\";\n  } catch {\n    return false;\n  }\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9371,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8929,
+   "BC_score": 1.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_dev.ts_33_firstTime",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/dev.ts",
+  "fileHash": "db09f2c24bad1872ca1d19f7361d45eb2da58032",
+  "name": "firstTime",
+  "line": 33,
+  "endLine": 43,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1035,
+  "fnEnd": 1332,
+  "bodyStart": 1104,
+  "bodyEnd": 1332,
+  "sigText": "function firstTime(scope: object | null, code: WarningCode): boolean",
+  "doc": "Record `code` for `scope`. Returns false if it was already recorded.",
+  "bodyText": "{\n  if (scope === null) return true;\n  let codes = warned.get(scope);\n  if (codes === undefined) {\n    codes = new Set();\n    warned.set(scope, codes);\n  }\n  if (codes.has(code)) return false;\n  codes.add(code);\n  return true;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9177,
+   "er": 1,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_dev.ts_49_devWarn",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/dev.ts",
+  "fileHash": "db09f2c24bad1872ca1d19f7361d45eb2da58032",
+  "name": "devWarn",
+  "line": 49,
+  "endLine": 57,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1501,
+  "fnEnd": 1704,
+  "bodyStart": 1590,
+  "bodyEnd": 1704,
+  "sigText": "export function devWarn(\n  scope: object | null,\n  code: WarningCode,\n  message: string\n): void",
+  "doc": "Warn once per scope and code, in development only. The scope is the grid\n(or item) instance; `null` means no deduplication, one warning per call.",
+  "bodyText": "{\n  if (!isDevelopment()) return;\n  if (!firstTime(scope, code)) return;\n  console.warn(`${message} (${code})`);\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8525,
+   "er": 1,
+   "C_norm": 0.9778,
+   "C_score": 2.8,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/spec/dev-warnings-test.tsx"
+  ]
+ },
+ {
+  "id": "src_core_layout.ts_187_advanceRows",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/layout.ts",
+  "fileHash": "030c73fb5c59f86d42824abc7f92ddca54bc4719",
+  "name": "advanceRows",
+  "line": 187,
+  "endLine": 207,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5382,
+  "fnEnd": 5912,
+  "bodyStart": 5437,
+  "bodyEnd": 5912,
+  "sigText": "export function advanceRows(y: number, steps: number): number",
+  "doc": "Preserve the rounding of repeated y++ while skipping whole unit ranges.",
+  "bodyText": "{\n  if (Number.isInteger(y)) return y + steps;\n  if (y < 0) {\n    const advance = Math.min(steps, Math.ceil(-y));\n    y += advance;\n    steps -= advance;\n  }\n  while (steps > 0) {\n    const boundary = y < 1 ? 1 : 2 ** (Math.floor(Math.log2(y)) + 1);\n    const withinRange = Math.min(steps, Math.ceil(boundary - y) - 1);\n    if (withinRange > 0) {\n      y += withinRange;\n      steps -= withinRange;\n    }\n    if (steps > 0) {\n      y++;\n      steps--;\n    }\n  }\n  return y;\n}",
+  "metrics": {
+   "sloc": 21,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9337,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488371,
+   "maxTime": 1793489607,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_layout.ts_239_correctStatic",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/layout.ts",
+  "fileHash": "030c73fb5c59f86d42824abc7f92ddca54bc4719",
+  "name": "correctStatic",
+  "line": 239,
+  "endLine": 268,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6812,
+  "fnEnd": 7906,
+  "bodyStart": 6887,
+  "bodyEnd": 7906,
+  "sigText": "function correctStatic(item: Mutable<LayoutItem>, colliders: Layout): void",
+  "doc": "One row-ordered sweep; the heap retains original first-collision priority.",
+  "bodyText": "{\n  const blockers: StaticBlocker[] = [];\n  for (let order = 0; order < colliders.length; order++) {\n    const other = colliders[order]!;\n    if (other.i === item.i) continue;\n    if (other.x + other.w <= item.x || other.x >= item.x + item.w) continue;\n    blockers.push({ item: other, order });\n  }\n  blockers.sort((a, b) => a.item.y - b.item.y);\n  const active: StaticBlocker[] = [];\n  let next = 0;\n  for (;;) {\n    while (\n      next < blockers.length &&\n      !(item.y + item.h <= blockers[next]!.item.y)\n    ) {\n      pushBlocker(active, blockers[next++]!);\n    }\n    while (active.length > 0 && item.y >= active[0]!.item.y + active[0]!.item.h)\n      popBlocker(active);\n    if (active.length === 0) return;\n    const collision = active[0]!.item;\n    // Keep the original collider priority and subtraction order: decimal\n    // rounding can change ceil(end - y), even when interval unions agree.\n    item.y = advanceRows(\n      item.y,\n      Math.max(1, Math.ceil(collision.y + collision.h - item.y))\n    );\n  }\n}",
+  "metrics": {
+   "sloc": 28,
+   "cc": 11,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6424,
+   "er": 1,
+   "C_norm": 0.6,
+   "C_score": -0.6,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.25,
+   "BC_score": 10.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793489906,
+   "maxTime": 1793489906,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_validation.ts_24_size",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/validation.ts",
+  "fileHash": "d7000674fb49f7ea6a6730fbbe36bcac11c6edfd",
+  "name": "size",
+  "line": 24,
+  "endLine": 29,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 733,
+  "fnEnd": 949,
+  "bodyStart": 785,
+  "bodyEnd": 949,
+  "sigText": "function size(value: number, upper: number): number",
+  "doc": "A size: positive and finite. Zero, negative and non-finite sizes use 1 (they\nbreak layout math); a positive fraction such as 0.5 is kept, as in 2.x\nbefore intake bounds. +Infinity uses the upper bound.",
+  "bodyText": "{\n  if (value === Infinity) return upper;\n  if (typeof value !== \"number\" || !Number.isFinite(value) || value <= 0)\n    return 1;\n  return Math.min(value, upper);\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9274,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488110,
+   "maxTime": 1793639568,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/e2e/grid-smoke.spec.ts",
+   "test/spec/benchmark-test.js",
+   "test/spec/constraints-test.ts",
+   "test/spec/drop-alignment.test.ts",
+   "test/spec/drop-edge-scroll-test.tsx",
+   "test/spec/fast-compactor-test.js",
+   "test/spec/fast-horizontal-compaction-differential-test.ts",
+   "test/spec/fast-horizontal-compactor-test.js",
+   "test/spec/layout-input-test.tsx",
+   "test/spec/lifecycle-test.js",
+   "test/spec/live-interaction-test.tsx",
+   "test/spec/moveElement-purity-test.ts",
+   "test/spec/responsive-seeding-test.tsx",
+   "test/spec/typescript-components-test.tsx",
+   "test/spec/utils-test.js",
+   "test/spec/wrap-compaction-differential-test.ts",
+   "test/spec/wrapCompactor-test.ts",
+   "test/golden/cases/collision.golden-test.ts",
+   "test/golden/cases/constraints.golden-test.ts",
+   "test/golden/cases/harness.golden-test.ts",
+   "test/golden/cases/moveElement.golden-test.ts",
+   "test/golden/cases/position.golden-test.ts",
+   "test/golden-react/scenarios/interaction.golden-test.tsx"
+  ]
+ },
+ {
+  "id": "src_core_validation.ts_35_minimum",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/validation.ts",
+  "fileHash": "d7000674fb49f7ea6a6730fbbe36bcac11c6edfd",
+  "name": "minimum",
+  "line": 35,
+  "endLine": 39,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1113,
+  "fnEnd": 1314,
+  "bodyStart": 1168,
+  "bodyEnd": 1314,
+  "sigText": "function minimum(value: number, upper: number): number",
+  "doc": "A minimum size: any finite value up to the upper bound, so `minW: 0` (no\nminimum) is kept. Non-finite values use 1; +Infinity uses the upper bound.",
+  "bodyText": "{\n  if (value === Infinity) return upper;\n  if (typeof value !== \"number\" || !Number.isFinite(value)) return 1;\n  return Math.min(value, upper);\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9376,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488110,
+   "maxTime": 1793639568,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/spec/constraints-test.ts",
+   "test/golden/cases/constraints.golden-test.ts"
+  ]
+ },
+ {
+  "id": "src_core_validation.ts_56_atLeast",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/validation.ts",
+  "fileHash": "d7000674fb49f7ea6a6730fbbe36bcac11c6edfd",
+  "name": "atLeast",
+  "line": 56,
+  "endLine": 60,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1960,
+  "fnEnd": 2125,
+  "bodyStart": 2015,
+  "bodyEnd": 2125,
+  "sigText": "function atLeast(value: number, lower: number): number",
+  "doc": "Raise a maximum to its minimum. A maximum above the grid is harmless (the\nitem size is bounded separately) and is kept, so `maxW: Infinity` survives\nand a later, larger `cols` is not capped by the one in effect at intake.",
+  "bodyText": "{\n  if (typeof value !== \"number\" || Number.isNaN(value) || value < lower)\n    return lower;\n  return value;\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9535,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488764,
+   "maxTime": 1793489347,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_validation.ts_103_boundLayoutInput",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/validation.ts",
+  "fileHash": "d7000674fb49f7ea6a6730fbbe36bcac11c6edfd",
+  "name": "boundLayoutInput",
+  "line": 103,
+  "endLine": 185,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4301,
+  "fnEnd": 7325,
+  "bodyStart": 4471,
+  "bodyEnd": 7325,
+  "sigText": "export function boundLayoutInput(\n  layout: Layout,\n  { cols, maxRows = Infinity }: { cols: number | undefined; maxRows?: number },\n  warnScope: object | null | false\n): Layout",
+  "doc": "validateLayoutInput with its warnings deduplicated per `warnScope` (a grid\nor hook instance), so a component warns once rather than on every render or\ndragover. `false` bounds silently, for state the grid produced itself.\nInternal: not exported from any public entry point.",
+  "bodyText": "{\n  // Without configured cols (a saved breakpoint key), only the row fields can\n  // be bounded; x, w, minW and maxW pass unchanged until GridLayout renders\n  // them with real cols.\n  const hasCols = cols !== undefined;\n  const widthLimit = hasCols && Number.isFinite(cols) ? Math.max(1, cols) : 1;\n  const rowLimit = Number.isFinite(maxRows)\n    ? Math.max(1, Math.min(MAX_GRID_ROWS, maxRows))\n    : MAX_GRID_ROWS;\n  let output: LayoutItem[] | undefined;\n  let geometryClamped = false;\n  // Duplicate ids collide as one item (C-B14). Checked in development only.\n  const seen = isDevelopment() ? new Set<string>() : undefined;\n  let duplicate: string | undefined;\n  for (let index = 0; index < layout.length; index++) {\n    const item = layout[index];\n    if (item === undefined) continue;\n    if (seen) {\n      if (duplicate === undefined && seen.has(item.i)) duplicate = item.i;\n      seen.add(item.i);\n    }\n    const w = hasCols ? size(item.w, widthLimit) : item.w;\n    const h = size(item.h, rowLimit);\n    const x = hasCols ? bounded(item.x, 0, widthLimit - w) : item.x;\n    const y = item.y === Infinity ? Infinity : bounded(item.y, 0, rowLimit);\n    const minW =\n      item.minW === undefined || !hasCols\n        ? item.minW\n        : minimum(item.minW, widthLimit);\n    const maxW =\n      item.maxW === undefined || !hasCols\n        ? item.maxW\n        : maximum(item.maxW, minW);\n    const minH =\n      item.minH === undefined ? undefined : minimum(item.minH, rowLimit);\n    const maxH = item.maxH === undefined ? undefined : maximum(item.maxH, minH);\n    if (\n      x === item.x &&\n      y === item.y &&\n      w === item.w &&\n      h === item.h &&\n      minW === item.minW &&\n      maxW === item.maxW &&\n      minH === item.minH &&\n      maxH === item.maxH\n    )\n      continue;\n    if (x !== item.x || y !== item.y || w !== item.w || h !== item.h)\n      geometryClamped = true;\n    if (!output) {\n      output = new Array(layout.length);\n      for (let copy = 0; copy < layout.length; copy++)\n        output[copy] = layout[copy]!;\n    }\n    const normalized: LayoutItem = { ...item, x, y, w, h };\n    if (minW !== undefined) normalized.minW = minW;\n    if (maxW !== undefined) normalized.maxW = maxW;\n    if (minH !== undefined) normalized.minH = minH;\n    if (maxH !== undefined) normalized.maxH = maxH;\n    output[index] = normalized;\n  }\n  if (warnScope === false) return output ?? layout;\n  if (geometryClamped) {\n    devWarn(\n      warnScope,\n      \"RGL_W002\",\n      \"ReactGridLayout: layout input was clamped to grid bounds.\"\n    );\n  }\n  if (duplicate !== undefined) {\n    devWarn(\n      warnScope,\n      \"RGL_W007\",\n      `ReactGridLayout: layout contains more than one item with i ${JSON.stringify(duplicate)}. ` +\n        \"Items that share an id collide as one item; give each a unique i.\"\n    );\n  }\n  return output ?? layout;\n}",
+  "metrics": {
+   "sloc": 75,
+   "cc": 42,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 10,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.6286,
+   "er": 1,
+   "C_norm": 0.4,
+   "C_score": -2.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 42,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 8.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488110,
+   "maxTime": 1793716312,
+   "postShare": 1,
+   "commits": 5
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_validation.ts_188_validateResponsiveLayoutsInput",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/validation.ts",
+  "fileHash": "d7000674fb49f7ea6a6730fbbe36bcac11c6edfd",
+  "name": "validateResponsiveLayoutsInput",
+  "line": 188,
+  "endLine": 211,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7421,
+  "fnEnd": 8154,
+  "bodyStart": 7621,
+  "bodyEnd": 8154,
+  "sigText": "export function validateResponsiveLayoutsInput<B extends Breakpoint>(\n  layouts: ResponsiveLayouts<B>,\n  cols: Breakpoints<B>,\n  maxRows = Infinity,\n  warnScope: object | null = null\n): ResponsiveLayouts<B>",
+  "doc": "Validate stored breakpoint layouts before any responsive generation/compaction.",
+  "bodyText": "{\n  let output: ResponsiveLayouts<B> | undefined;\n  for (const bp in layouts) {\n    const layout = layouts[bp];\n    // Saved keys can outlive their column configuration. Their rows are\n    // bounded now; their columns are bounded when the breakpoint renders.\n    if (!layout) continue;\n    const validated = boundLayoutInput(\n      layout,\n      { cols: cols[bp], maxRows },\n      warnScope\n    );\n    if (validated !== layout) {\n      output ??= { ...layouts };\n      output[bp] = validated;\n    }\n  }\n  return output ?? layouts;\n}",
+  "metrics": {
+   "sloc": 17,
+   "cc": 5,
+   "params": 4
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8624,
+   "er": 1,
+   "C_norm": 0.7111,
+   "C_score": 0.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488110,
+   "maxTime": 1793716312,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_extras_fastHorizontalCompactor.ts_126_staticEdges",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/extras/fastHorizontalCompactor.ts",
+  "fileHash": "ba3e13e68069a0461d5e82ce95166b8572fd1d7f",
+  "name": "staticEdges",
+  "line": 126,
+  "endLine": 134,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4012,
+  "fnEnd": 4345,
+  "bodyStart": 4084,
+  "bodyEnd": 4345,
+  "sigText": "function staticEdges(statics: LayoutItem[], maxRow: number): Uint8Array",
+  "doc": "Flag each static's top and bottom row for the dense row skip.",
+  "bodyText": "{\n  const edges = new Uint8Array(maxRow + 1);\n  for (let i = 0; i < statics.length; i++) {\n    const item = statics[i]!;\n    edges[item.y] = edges[item.y]! | STATIC_TOP;\n    edges[item.y + item.h] = edges[item.y + item.h]! | STATIC_BOTTOM;\n  }\n  return edges;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8963,
+   "er": 0,
+   "C_norm": 0.5222,
+   "C_score": -1.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793719544,
+   "maxTime": 1793719544,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_extras_fastHorizontalCompactor.ts_143_nextDenseRow",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/extras/fastHorizontalCompactor.ts",
+  "fileHash": "ba3e13e68069a0461d5e82ce95166b8572fd1d7f",
+  "name": "nextDenseRow",
+  "line": 143,
+  "endLine": 165,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4676,
+  "fnEnd": 5314,
+  "bodyStart": 4781,
+  "bodyEnd": 5314,
+  "sigText": "function nextDenseRow(\n  tide: DenseTide,\n  y: number,\n  h: number,\n  next: number\n): number | undefined",
+  "doc": "Walk dense rows to the first row where rows y'..y'+h-1 gain or lose a\ndistinct tide value, or that is one of the static edge samples below.\nSkipped rows keep the same window maximum and static samples, so placement\nis unchanged. Undefined once the walk passes the tide top, where only static\nedges remain.",
+  "bodyText": "{\n  const { rows, top, edges } = tide;\n  const end = Math.min(next, top + 1);\n  for (let row = y + 1; row < end; row++) {\n    if (\n      rows[row - 1] !== (rows[row] ?? 0) ||\n      (rows[row + h - 2] ?? 0) !== (rows[row + h - 1] ?? 0) ||\n      ((edges[row + h - 1] ?? 0) |\n        (edges[row + h] ?? 0) |\n        (edges[row + h + 1] ?? 0)) &\n        STATIC_TOP ||\n      ((edges[row - 1] ?? 0) | (edges[row] ?? 0) | (edges[row + 1] ?? 0)) &\n        STATIC_BOTTOM\n    )\n      return row;\n  }\n  return end === next ? next : undefined;\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 16,
+   "params": 4
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8372,
+   "er": 0,
+   "C_norm": 0.9778,
+   "C_score": 2.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 15.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793719544,
+   "maxTime": 1793719544,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_extras_fastHorizontalCompactor.ts_168_nextRow",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/extras/fastHorizontalCompactor.ts",
+  "fileHash": "ba3e13e68069a0461d5e82ce95166b8572fd1d7f",
+  "name": "nextRow",
+  "line": 168,
+  "endLine": 199,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5400,
+  "fnEnd": 6354,
+  "bodyStart": 5509,
+  "bodyEnd": 6354,
+  "sigText": "function nextRow(\n  tide: Tide,\n  statics: LayoutItem[],\n  y: number,\n  h: number,\n  limit: number\n): number",
+  "doc": "Skip rows with unchanged tide and static intersections, retaining the limit.",
+  "bodyText": "{\n  if (!Number.isInteger(y) || !Number.isInteger(h)) return y + 1;\n  let next = Math.max(y + 1, limit + 1);\n  if (!Array.isArray(tide)) {\n    const row = nextDenseRow(tide, y, h, next);\n    if (row !== undefined) return row;\n  } else {\n    for (const span of tide) {\n      if (span.fraction !== 0) continue;\n      for (const edge of [span.start - h + 1, span.last + 1]) {\n        if (edge > y) next = Math.min(next, edge);\n      }\n    }\n  }\n  for (const item of statics) {\n    // Include neighboring samples because subtraction and addition can round\n    // differently at a fractional collision boundary.\n    for (const edge of [Math.floor(item.y - h), Math.ceil(item.y + item.h)]) {\n      for (const offset of [-1, 0, 1]) {\n        const row = edge + offset;\n        if (row > y) next = Math.min(next, row);\n      }\n    }\n  }\n  return next;\n}",
+  "metrics": {
+   "sloc": 24,
+   "cc": 13,
+   "params": 5
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8454,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.0357,
+   "BC_score": 13.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793490125,
+   "maxTime": 1793719544,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_extras_wrapCompactor.ts_89_addRectangle",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/extras/wrapCompactor.ts",
+  "fileHash": "3c71c85d9aaed870edf799407399b0120e48866d",
+  "name": "addRectangle",
+  "line": 89,
+  "endLine": 130,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2763,
+  "fnEnd": 3949,
+  "bodyStart": 2907,
+  "bodyEnd": 3949,
+  "sigText": "function addRectangle(\n  lattices: Map<number, OccupiedRectangle[]>,\n  start: number,\n  width: number,\n  height: number,\n  cols: number\n): void",
+  "doc": "Add an affine rectangle of sampled cells to its fractional lattice.",
+  "bodyText": "{\n  const fraction = start - Math.floor(start);\n  let rectangles = lattices.get(fraction);\n  if (!rectangles) lattices.set(fraction, (rectangles = []));\n  const integerStart = start - fraction;\n  const row = Math.floor(integerStart / cols);\n  const left = integerStart - row * cols;\n  if (width < cols) {\n    rectangles.push({\n      start: row,\n      end: row + height,\n      left,\n      right: Math.min(cols, left + width)\n    });\n    if (left + width > cols)\n      rectangles.push({\n        start: row + 1,\n        end: row + height + 1,\n        left: 0,\n        right: left + width - cols\n      });\n    return;\n  }\n  const end = integerStart + (height - 1) * cols + width;\n  const lastRow = Math.floor(end / cols);\n  rectangles.push({ start: row, end: row + 1, left, right: cols });\n  if (lastRow > row + 1)\n    rectangles.push({ start: row + 1, end: lastRow, left: 0, right: cols });\n  if (end > lastRow * cols)\n    rectangles.push({\n      start: lastRow,\n      end: lastRow + 1,\n      left: 0,\n      right: end - lastRow * cols\n    });\n}",
+  "metrics": {
+   "sloc": 36,
+   "cc": 6,
+   "params": 5
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.801,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 4,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6071,
+   "BC_score": 5.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488371,
+   "maxTime": 1793489607,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_extras_wrapCompactor.ts_141_addSampleRectangle",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/extras/wrapCompactor.ts",
+  "fileHash": "3c71c85d9aaed870edf799407399b0120e48866d",
+  "name": "addSampleRectangle",
+  "line": 141,
+  "endLine": 195,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4307,
+  "fnEnd": 5764,
+  "bodyStart": 4488,
+  "bodyEnd": 5764,
+  "sigText": "function addSampleRectangle(\n  lattices: Map<number, OccupiedRectangle[]>,\n  item: LayoutItem,\n  cols: number,\n  dx: number,\n  dy: number,\n  width: number,\n  height: number\n): void",
+  "doc": "Within fixed IEEE-754 binades, adding integer row/cell offsets translates\nthe same fractional sample. Split only where intermediate precision changes,\npreserving (y + dy) * cols + (x + dx), including decimal rounding.",
+  "bodyText": "{\n  const left = item.x + dx;\n  const right = item.x + (dx + width - 1);\n  const top = item.y + dy;\n  const bottom = item.y + (dy + height - 1);\n  const base = top * cols;\n  const lastBase = bottom * cols;\n  const start = base + left;\n  const end = lastBase + right;\n  const uniform =\n    hasExactSampleLattice(item, cols) ||\n    (exponent(left) === exponent(right) &&\n      exponent(top) === exponent(bottom) &&\n      exponent(base) === exponent(lastBase) &&\n      exponent(start) === exponent(end) &&\n      exponent(end) < 52 &&\n      end === start + (height - 1) * cols + (width - 1));\n  if (uniform || (width === 1 && height === 1)) {\n    addRectangle(lattices, start, width, height, cols);\n    return;\n  }\n  if (height > 1 && (height * cols >= width || width === 1)) {\n    const first = Math.floor(height / 2);\n    addSampleRectangle(lattices, item, cols, dx, dy, width, first);\n    addSampleRectangle(\n      lattices,\n      item,\n      cols,\n      dx,\n      dy + first,\n      width,\n      height - first\n    );\n  } else {\n    const first = Math.floor(width / 2);\n    addSampleRectangle(lattices, item, cols, dx, dy, first, height);\n    addSampleRectangle(\n      lattices,\n      item,\n      cols,\n      dx + first,\n      dy,\n      width - first,\n      height\n    );\n  }\n}",
+  "metrics": {
+   "sloc": 47,
+   "cc": 13,
+   "params": 7
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 11,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6002,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 4.4,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.1429,
+   "BC_score": 12,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.0588,
+   "EL_score": 8,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488371,
+   "maxTime": 1793489607,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_43_indexable",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "indexable",
+  "line": 43,
+  "endLine": 61,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1647,
+  "fnEnd": 2501,
+  "bodyStart": 1705,
+  "bodyEnd": 2501,
+  "sigText": "export function indexable(layout: Layout, cols: number): boolean",
+  "doc": "True when ids are unique and every item has non-negative integer geometry\nof at least one cell within the index bounds. Compaction keeps such\ngeometry integer: every write is a sum or difference of these values,\n`cols` or a clamp to 0. Duplicate ids make resolveCollision restart scans\nat the first item with that id, which the indexes do not model.",
+  "bodyText": "{\n  if (!Number.isInteger(cols) || cols < 1 || cols > MAX_COLUMNS) return false;\n  const ids = new Set<string>();\n  for (let i = 0; i < layout.length; i++) {\n    const item = layout[i];\n    if (item === undefined) return false;\n    if (ids.has(item.i)) return false;\n    ids.add(item.i);\n    const { x, y, w, h } = item;\n    if (!Number.isInteger(x) || !Number.isInteger(y)) return false;\n    if (!Number.isInteger(w) || !Number.isInteger(h)) return false;\n    if (x < 0 || y < 0 || w < 1 || h < 1) return false;\n    // Horizontal wrap places items at cols - w, so w > cols goes negative.\n    if (w > cols || x + w > MAX_COLUMNS) return false;\n    if (!Number.isSafeInteger(y + h)) return false;\n    if (w * (band(y + h - 1) - band(y) + 1) > MAX_CELLS_PER_ITEM) return false;\n  }\n  return true;\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 19,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7972,
+   "er": 1,
+   "C_norm": 0.9333,
+   "C_score": 2.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 18.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/spec/classic-compaction-differential-test.ts"
+  ]
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_85_worthwhile",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "worthwhile",
+  "line": 85,
+  "endLine": 94,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 3421,
+  "fnEnd": 3747,
+  "bodyStart": 3464,
+  "bodyEnd": 3747,
+  "sigText": "static worthwhile(layout: Layout): boolean",
+  "doc": "Indexing costs one write per cell up front, so build it only when the\nlayout's cells come to at most MAX_PLACED_CELLS per movable item. A layout\nwith nothing to move, or with a few movers among huge statics, keeps the\nplain scans.",
+  "bodyText": "{\n    let cells = 0;\n    let movable = 0;\n    for (let i = 0; i < layout.length; i++) {\n      const item = layout[i]!;\n      if (!item.static) movable++;\n      cells += item.w * (band(item.y + item.h - 1) - band(item.y) + 1);\n    }\n    return cells <= MAX_PLACED_CELLS * movable;\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9187,
+   "er": 0,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_122_firstCollision",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "firstCollision",
+  "line": 122,
+  "endLine": 148,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 4661,
+  "fnEnd": 5670,
+  "bodyStart": 4718,
+  "bodyEnd": 5670,
+  "sigText": "firstCollision(item: LayoutItem): LayoutItem | undefined",
+  "doc": "Same result as getFirstCollision(compareWith, item).",
+  "bodyText": "{\n    const first = band(item.y);\n    const last = band(item.y + item.h - 1);\n    // A wide item can cover more cells than there are placed items; the\n    // plain scan is cheaper then.\n    if ((last - first + 1) * item.w * 2 > this.items.length) {\n      for (let index = 0; index < this.items.length; index++)\n        if (collides(this.items[index]!, item)) return this.items[index];\n      return undefined;\n    }\n    let best = Infinity;\n    for (let b = first; b <= last; b++) {\n      for (let column = item.x; column < item.x + item.w; column++) {\n        const cell = this.cell(column, b);\n        if (cell === undefined) continue;\n        for (let k = 0; k < cell.length; k++) {\n          const index = cell[k]!;\n          if (index >= best) break;\n          if (collides(this.items[index]!, item)) {\n            best = index;\n            break;\n          }\n        }\n      }\n    }\n    return best === Infinity ? undefined : this.items[best];\n  }",
+  "metrics": {
+   "sloc": 25,
+   "cc": 11,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 9,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7624,
+   "er": 0,
+   "C_norm": 0.5111,
+   "C_score": -1.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.1786,
+   "BC_score": 11.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_155_firstReachable",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "firstReachable",
+  "line": 155,
+  "endLine": 202,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5895,
+  "fnEnd": 7812,
+  "bodyStart": 6039,
+  "bodyEnd": 7812,
+  "sigText": "firstReachable(\n    item: LayoutItem,\n    axis: Axis,\n    start: number,\n    consider: (other: LayoutItem, steps: number) => number\n  ): number",
+  "doc": "Same result as the plain firstReachableCollision scan: the smallest step\ncount over items that overlap on the cross axis. Visiting order does not\nmatter because the scan keeps a strict minimum.",
+  "bodyText": "{\n    let steps = Math.ceil(start);\n    const seen = new Set<number>();\n    const visit = (cell: number[] | undefined) => {\n      if (cell === undefined) return;\n      for (let k = 0; k < cell.length; k++) {\n        const index = cell[k]!;\n        if (seen.has(index)) continue;\n        seen.add(index);\n        steps = consider(this.items[index]!, steps);\n      }\n    };\n    if (axis.pos === \"x\") {\n      // Visit every cell left of the item's far edge, unless that is more\n      // cells than placed items (wide grids, far pushes): then scan them all.\n      const first = band(item.y);\n      const last = band(item.y + item.h - 1);\n      if ((last - first + 1) * (start + item.w) * 2 > this.items.length) {\n        for (let index = 0; index < this.items.length; index++)\n          steps = consider(this.items[index]!, steps);\n        return steps;\n      }\n      for (let b = first; b <= last; b++)\n        for (let column = 0; column < start + item.w; column++)\n          visit(this.cell(column, b));\n      return steps;\n    }\n    // Vertical: walk each column's occupied bands upward from the item. An\n    // item seen only in bands below `b` ends by row (b + 1) * BAND, so it is\n    // at least start - (b + 1) * BAND + 1 steps away; stop once that cannot\n    // beat the best so far. `steps` only shrinks, so the stop holds per column.\n    const top = band(start + item.h - 1);\n    for (let column = item.x; column < item.x + item.w; column++) {\n      const bands = this.columnBands.get(column);\n      if (bands === undefined) continue;\n      for (let k = firstAfter(bands, top) - 1; k >= 0; k--) {\n        const b = bands[k]!;\n        if (Math.floor(start - (b + 1) * BAND) + 1 >= steps) break;\n        visit(this.cell(column, b));\n      }\n    }\n    return steps;\n  }",
+  "metrics": {
+   "sloc": 37,
+   "cc": 13,
+   "params": 4
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 12,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8001,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.0714,
+   "BC_score": 13,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_266_worthwhile",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "worthwhile",
+  "line": 266,
+  "endLine": 282,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 10212,
+  "fnEnd": 10745,
+  "bodyStart": 10267,
+  "bodyEnd": 10745,
+  "sigText": "static worthwhile(layout: Layout, axis: Axis): boolean",
+  "doc": "Each push rewrites an item's cells, so wide items cost more to track than\nthe scan they save. Build the index only when the average movable item\ncovers at most MAX_PENDING_CELLS cells.",
+  "bodyText": "{\n    let cells = 0;\n    let movable = 0;\n    for (let i = 0; i < layout.length; i++) {\n      const item = layout[i]!;\n      if (item.static) continue;\n      movable++;\n      const cross =\n        axis.pos === \"y\"\n          ? item.w\n          : band(item.y + item.h - 1) - band(item.y) + 1;\n      const along =\n        band(item[axis.pos] + item[axis.size] - 1) - band(item[axis.pos]) + 1;\n      cells += cross * along;\n    }\n    return cells <= MAX_PENDING_CELLS * movable;\n  }",
+  "metrics": {
+   "sloc": 17,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8944,
+   "er": 0,
+   "C_norm": 0.9222,
+   "C_score": 2.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_285_moved",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "moved",
+  "line": 285,
+  "endLine": 290,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 10816,
+  "fnEnd": 11074,
+  "bodyStart": 10860,
+  "bodyEnd": 11074,
+  "sigText": "moved(item: LayoutItem, from: number): void",
+  "doc": "Record that `item` moved along the main axis from `from`.",
+  "bodyText": "{\n    const index = this.indices.get(item);\n    if (index === undefined || item[this.axis.pos] === from) return;\n    this.place(item, from, index, false);\n    this.place(item, item[this.axis.pos], index, true);\n  }",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8267,
+   "er": 0,
+   "C_norm": 0.9889,
+   "C_score": 2.9,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/spec/backcompat-test.js",
+   "test/spec/compactors-test.ts",
+   "test/spec/core-functions-test.ts",
+   "test/spec/drag-resolution-test.ts",
+   "test/spec/fast-compactor-test.js",
+   "test/spec/fast-horizontal-compactor-test.js",
+   "test/spec/hooks-test.tsx",
+   "test/spec/moveElement-purity-test.ts",
+   "test/spec/notify-once-test.tsx",
+   "test/spec/typescript-components-test.tsx",
+   "test/spec/utils-test.js",
+   "test/spec/wrapCompactor-test.ts",
+   "test/golden/cases/collision.golden-test.ts",
+   "test/golden/cases/compactors.golden-test.ts",
+   "test/golden/cases/extras-fast.golden-test.ts",
+   "test/golden/cases/extras-wrap.golden-test.ts",
+   "test/golden/cases/moveElement.golden-test.ts"
+  ]
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_293_candidates",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "candidates",
+  "line": 293,
+  "endLine": 308,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 11152,
+  "fnEnd": 11748,
+  "bodyStart": 11206,
+  "bodyEnd": 11748,
+  "sigText": "candidates(item: LayoutItem, after: number): number[]",
+  "doc": "Ascending indices after `after` that overlap `item`'s cells now.",
+  "bodyText": "{\n    let out: number[] = [];\n    const firstUnit = this.firstUnit(item);\n    const lastUnit = this.lastUnit(item);\n    const pos = item[this.axis.pos];\n    const lastBand = band(pos + item[this.axis.size] - 1);\n    for (let unit = firstUnit; unit <= lastUnit; unit++) {\n      const bands = this.cells.get(unit);\n      if (bands === undefined) continue;\n      for (let b = band(pos); b <= lastBand; b++) {\n        const cell = bands.get(b);\n        if (cell !== undefined) out = mergeAfter(out, cell, after);\n      }\n    }\n    return out;\n  }",
+  "metrics": {
+   "sloc": 16,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.909,
+   "er": 0,
+   "C_norm": 0.9556,
+   "C_score": 2.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_312_mergeAfter",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "mergeAfter",
+  "line": 312,
+  "endLine": 330,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11835,
+  "fnEnd": 12331,
+  "bodyStart": 11914,
+  "bodyEnd": 12331,
+  "sigText": "function mergeAfter(merged: number[], cell: number[], after: number): number[]",
+  "doc": "Ascending union of `merged` and the entries of `cell` greater than `after`.",
+  "bodyText": "{\n  let k = firstAfter(cell, after);\n  if (k === cell.length) return merged;\n  const out: number[] = [];\n  let m = 0;\n  while (m < merged.length || k < cell.length) {\n    const a = m < merged.length ? merged[m]! : Infinity;\n    const b = k < cell.length ? cell[k]! : Infinity;\n    if (a <= b) {\n      out.push(a);\n      m++;\n      if (a === b) k++;\n    } else {\n      out.push(b);\n      k++;\n    }\n  }\n  return out;\n}",
+  "metrics": {
+   "sloc": 19,
+   "cc": 8,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8766,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4286,
+   "BC_score": 8,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_cellIndex.ts_333_firstAfter",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/cellIndex.ts",
+  "fileHash": "1783236663e5ebf5b6eafb455e90431ba74d9ff4",
+  "name": "firstAfter",
+  "line": 333,
+  "endLine": 342,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 12410,
+  "fnEnd": 12639,
+  "bodyStart": 12468,
+  "bodyEnd": 12639,
+  "sigText": "function firstAfter(list: number[], from: number): number",
+  "doc": "Position of the first entry greater than `from` in an ascending list.",
+  "bodyText": "{\n  let lo = 0;\n  let hi = list.length;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (list[mid]! <= from) lo = mid + 1;\n    else hi = mid;\n  }\n  return lo;\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9586,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793724241,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_classic.ts_150_reachSteps",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/classic.ts",
+  "fileHash": "76e710d3dcc8ca244ceb34cae97548f29473a0b9",
+  "name": "reachSteps",
+  "line": 150,
+  "endLine": 174,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4424,
+  "fnEnd": 5235,
+  "bodyStart": 4543,
+  "bodyEnd": 5235,
+  "sigText": "function reachSteps(\n  item: LayoutItem,\n  other: LayoutItem,\n  axis: Axis,\n  start: number,\n  steps: number\n): number",
+  "doc": "Steps toward the origin `item` may take, given one more blocker.",
+  "bodyText": "{\n  if (other.i === item.i) return steps;\n  if (item[axis.cross] + item[axis.crossSize] <= other[axis.cross])\n    return steps;\n  if (item[axis.cross] >= other[axis.cross] + other[axis.crossSize])\n    return steps;\n\n  // The old loop samples start, start - 1, ... . A fractional blocker\n  // between samples must not stop an item that would step over it.\n  const distance = Math.max(\n    1,\n    Math.floor(start - (other[axis.pos] + other[axis.size])) + 1\n  );\n  if (distance >= steps) return steps;\n  const position = start - distance;\n  if (position + item[axis.size] <= other[axis.pos]) return steps;\n  if (position >= other[axis.pos] + other[axis.size]) return steps;\n  return distance;\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 7,
+   "params": 5
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9136,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 4.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793487120,
+   "maxTime": 1793724241,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_classic.ts_194_verticalRelation",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/classic.ts",
+  "fileHash": "76e710d3dcc8ca244ceb34cae97548f29473a0b9",
+  "name": "verticalRelation",
+  "line": 194,
+  "endLine": 198,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5992,
+  "fnEnd": 6203,
+  "bodyStart": 6067,
+  "bodyEnd": 6203,
+  "sigText": "function verticalRelation(y: number, h: number, other: LayoutItem): number",
+  "doc": "How a sample row relates vertically to another item, as collides() sees it.",
+  "bodyText": "{\n  const end = y + h;\n  const top = end < other.y ? 0 : end === other.y ? 1 : 2;\n  return top * 2 + (y >= other.y + other.h ? 1 : 0);\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 4,
+   "params": 3
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9594,
+   "er": 1,
+   "C_norm": 0.9889,
+   "C_score": 2.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793637219,
+   "maxTime": 1793637219,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_compaction_classic.ts_201_nextCollisionRow",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/compaction/classic.ts",
+  "fileHash": "76e710d3dcc8ca244ceb34cae97548f29473a0b9",
+  "name": "nextCollisionRow",
+  "line": 201,
+  "endLine": 231,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6285,
+  "fnEnd": 7511,
+  "bodyStart": 6377,
+  "bodyEnd": 7511,
+  "sigText": "function nextCollisionRow(\n  compareWith: Layout,\n  item: LayoutItem,\n  y: number\n): number",
+  "doc": "First y++ sample where the set of vertically intersecting items changes.",
+  "bodyText": "{\n  let steps = Infinity;\n  for (let index = 0; index < compareWith.length; index++) {\n    const other = compareWith[index]!;\n    if (other === undefined || other.i === item.i) continue;\n    const enter = Math.floor(other.y - item.h - y) + 1;\n    const touch = Math.ceil(other.y - item.h - y);\n    const leave = Math.ceil(other.y + other.h - y);\n    let candidate = Infinity;\n    if (enter > 0) candidate = Math.min(candidate, enter);\n    if (touch > 0) candidate = Math.min(candidate, touch);\n    if (leave > 0) candidate = Math.min(candidate, leave);\n    if (!Number.isFinite(candidate)) continue;\n    // The closed forms subtract in floating point, so with fractional rows\n    // they can land one sample late (2.7 - 1.7 > 1). Overshooting skips a\n    // change, so step back while the previous sample already differs.\n    const base = verticalRelation(y, item.h, other);\n    while (\n      candidate > 1 &&\n      verticalRelation(advanceRows(y, candidate - 1), item.h, other) !== base\n    ) {\n      candidate--;\n    }\n    steps = Math.min(steps, candidate);\n  }\n  return Number.isFinite(steps) ? advanceRows(y, steps) : Infinity;\n}",
+  "metrics": {
+   "sloc": 24,
+   "cc": 11,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7726,
+   "er": 1,
+   "C_norm": 0.5111,
+   "C_score": -1.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.25,
+   "BC_score": 10.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793487120,
+   "maxTime": 1793637219,
+   "postShare": 1,
+   "commits": 4
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_geometry_normalize.ts_9_normalizeLayoutGeometry",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/geometry/normalize.ts",
+  "fileHash": "13a8511a53dc0a2827a8ae57d98c10851161d09a",
+  "name": "normalizeLayoutGeometry",
+  "line": 9,
+  "endLine": 39,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 390,
+  "fnEnd": 1464,
+  "bodyStart": 476,
+  "bodyEnd": 1464,
+  "sigText": "export function normalizeLayoutGeometry(\n  layout: Layout,\n  appendAtBottom = true\n): Layout",
+  "doc": "Arithmetic safety for direct core calls, distinct from input grid bounds.\nKeep finite geometry unchanged, including resolved rows beyond intake bounds.\nNon-finite sizes use 1; non-finite positions use 0. Positive infinite y is\nappended below finite items, in input order. Valid layouts keep their identity.",
+  "bodyText": "{\n  let output: LayoutItem[] | undefined;\n  let bottom = 0;\n  let append = false;\n  for (let index = 0; index < layout.length; index++) {\n    const item = layout[index];\n    if (item === undefined) continue;\n    const x = Number.isFinite(item.x) ? item.x : 0;\n    const y = Number.isFinite(item.y) || item.y === Infinity ? item.y : 0;\n    const w = Number.isFinite(item.w) ? item.w : 1;\n    const h = Number.isFinite(item.h) ? item.h : 1;\n    if (y === Infinity) append = true;\n    else bottom = Math.max(bottom, y + h);\n    if (x === item.x && y === item.y && w === item.w && h === item.h) continue;\n    output ??= layout.slice();\n    output[index] = { ...item, x, y, w, h };\n  }\n  if (append && appendAtBottom) {\n    output ??= layout.slice();\n    for (let index = 0; index < output.length; index++) {\n      const item = output[index];\n      if (item?.y !== Infinity) continue;\n      output[index] = { ...item, y: bottom };\n      bottom += item.h;\n    }\n  }\n  return output ?? layout;\n}",
+  "metrics": {
+   "sloc": 28,
+   "cc": 18,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7875,
+   "er": 1,
+   "C_norm": 0.6889,
+   "C_score": 0.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 18,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488110,
+   "maxTime": 1793491200,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_geometry_normalize.ts_42_normalizeLayoutGeometryInPlace",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/geometry/normalize.ts",
+  "fileHash": "13a8511a53dc0a2827a8ae57d98c10851161d09a",
+  "name": "normalizeLayoutGeometryInPlace",
+  "line": 42,
+  "endLine": 53,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1551,
+  "fnEnd": 1948,
+  "bodyStart": 1642,
+  "bodyEnd": 1948,
+  "sigText": "export function normalizeLayoutGeometryInPlace(\n  layout: Layout,\n  appendAtBottom = true\n): void",
+  "doc": "Preserve the mutation contracts of correctBounds and per-item helpers.",
+  "bodyText": "{\n  const normalized = normalizeLayoutGeometry(layout, appendAtBottom);\n  if (normalized === layout) return;\n  for (let index = 0; index < layout.length; index++) {\n    const item = layout[index];\n    if (item !== undefined && normalized[index] !== item)\n      Object.assign(item, normalized[index]);\n  }\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7944,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 3.3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793488110,
+   "maxTime": 1793491200,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_interaction_dragCollisionIndex.ts_49_sortFromInput",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/core/interaction/dragCollisionIndex.ts",
+  "fileHash": "38cf7f3f9178ca8ea4ac48f528534b58912a0b45",
+  "name": "sortFromInput",
+  "line": 49,
+  "endLine": 65,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1686,
+  "fnEnd": 2365,
+  "bodyStart": 1716,
+  "bodyEnd": 2365,
+  "sigText": "private sortFromInput(): void",
+  "doc": "Order entries exactly as moveElement always has: sortLayoutItems over the\nlayout in input order. Used at construction and whenever a non-finite\ncoordinate makes the comparator inconsistent, because binary insertion\nneeds a total order and NaN does not provide one.",
+  "bodyText": "{\n    const items = this.inputOrder.map(entry => entry.item);\n    const sorted = sortLayoutItems(items, this.compactType);\n    // Stable sort keeps repeated references in input order, so each item's\n    // occurrences map back to its entries in sequence.\n    const next = new Map<LayoutItem, number>();\n    this.entries = sorted.map(item => {\n      const occurrences = this.byItem.get(item) ?? [];\n      const k = next.get(item) ?? 0;\n      next.set(item, k + 1);\n      const entry = occurrences[k];\n      if (entry === undefined)\n        throw new Error(\"DragCollisionIndex: item has no entry\");\n      return entry;\n    });\n    this.refresh(0);\n  }",
+  "metrics": {
+   "sloc": 15,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9034,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793489125,
+   "maxTime": 1793489125,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_deprecations.ts_22_useDevWarning",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/deprecations.ts",
+  "fileHash": "a524bd7d8112ebab0832fbc0acbb5ee9af887d5e",
+  "name": "useDevWarning",
+  "line": 22,
+  "endLine": 31,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 889,
+  "fnEnd": 1131,
+  "bodyStart": 982,
+  "bodyEnd": 1131,
+  "sigText": "export function useDevWarning(\n  condition: boolean,\n  code: WarningCode,\n  message: string\n): void",
+  "doc": "Warn once per instance, after commit (StrictMode re-runs keep the scope).",
+  "bodyText": "{\n  const scope = useWarningScope();\n  useEffect(() => {\n    if (condition) devWarn(scope, code, message);\n  }, [condition, scope, code, message]);\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7943,
+   "er": 1,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_deprecations.ts_48_useDropIdCheck",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/deprecations.ts",
+  "fileHash": "a524bd7d8112ebab0832fbc0acbb5ee9af887d5e",
+  "name": "useDropIdCheck",
+  "line": 48,
+  "endLine": 70,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1715,
+  "fnEnd": 2494,
+  "bodyStart": 1810,
+  "bodyEnd": 2494,
+  "sigText": "export function useDropIdCheck(\n  enabled: boolean,\n  id: string,\n  children: React.ReactNode\n): void",
+  "doc": "RGL_W018: a grid child uses the dropping item's id. The drop pipeline\nremoves every layout item with that id when an external drag enters or\nleaves, so the child would vanish on the next drag. Development only.",
+  "bodyText": "{\n  const scope = useWarningScope();\n  useEffect(() => {\n    if (!enabled || !isDevelopment()) return;\n    let clash = false;\n    React.Children.forEach(children, child => {\n      if (React.isValidElement(child) && String(child.key) === id) clash = true;\n    });\n    if (!clash) return;\n    devWarn(\n      scope,\n      \"RGL_W018\",\n      `ReactGridLayout: a grid item uses the dropping item's id ${JSON.stringify(id)}. ` +\n        \"The grid removes the item with this id whenever an external drag enters \" +\n        \"or leaves. Give a dropped item its own id in onDrop, or set \" +\n        \"dropConfig.defaultItem.i to an id no item uses.\"\n    );\n  }, [enabled, id, children, scope]);\n}",
+  "metrics": {
+   "sloc": 19,
+   "cc": 6,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 3,
+    "file": 1,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.6822,
+   "er": 1,
+   "C_norm": 0.5444,
+   "C_score": -1.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_deprecations.ts_91_useModernEntryDeprecations",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/deprecations.ts",
+  "fileHash": "a524bd7d8112ebab0832fbc0acbb5ee9af887d5e",
+  "name": "useModernEntryDeprecations",
+  "line": 91,
+  "endLine": 111,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3445,
+  "fnEnd": 4231,
+  "bodyStart": 3586,
+  "bodyEnd": 4231,
+  "sigText": "export function useModernEntryDeprecations(props: {\n  droppingItem?: unknown;\n  onDropDragOver?: unknown;\n  children?: React.ReactNode;\n}): boolean",
+  "doc": "RGL_W014, RGL_W015 and RGL_W017 for a modern GridLayout: one development\nwarning per grid for each deprecated prop it receives. Returns whether the\ngrid sits below a legacy wrapper.",
+  "bodyText": "{\n  const legacy = useContext(LegacyEntryContext);\n  const scope = useWarningScope();\n  const dataGridWarned = useRef(false);\n  const { droppingItem, onDropDragOver, children } = props;\n  useEffect(() => {\n    if (legacy || !isDevelopment()) return;\n    if (onDropDragOver) devWarn(scope, \"RGL_W014\", W014);\n    if (droppingItem) devWarn(scope, \"RGL_W017\", W017);\n    // Stop scanning children once this grid has warned.\n    if (!dataGridWarned.current && hasDataGrid(children)) {\n      dataGridWarned.current = true;\n      devWarn(scope, \"RGL_W015\", W015);\n    }\n  }, [legacy, scope, droppingItem, onDropDragOver, children]);\n  return legacy;\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 7,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 3,
+    "file": 6,
+    "project": 4
+   }
+  },
+  "human": {
+   "cts": 0.6846,
+   "er": 1,
+   "C_norm": 0.0444,
+   "C_score": -5.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.1765,
+   "EL_score": 7,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_GridItem.tsx_964_sameGridItemProps",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/GridItem.tsx",
+  "fileHash": "2650448efd7933ca02a36346acd36c9969233f4f",
+  "name": "sameGridItemProps",
+  "line": 964,
+  "endLine": 1004,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 29571,
+  "fnEnd": 31539,
+  "bodyStart": 29649,
+  "bodyEnd": 31539,
+  "sigText": "function sameGridItemProps(prev: GridItemProps, next: GridItemProps): boolean",
+  "doc": "Memoized GridItem (#2240). v1 had shouldComponentUpdate gating on\nposition/size; v2's function component re-rendered every item on every\ndrag/resize move. A shallow compare on the geometry and grid-config props\nskips unchanged items. Children are memoized by the consumer (the\ndocumented perf contract), so identity-compare them here.",
+  "bodyText": "{\n  // Geometry — the hot path during drag/resize.\n  if (prev.x !== next.x || prev.y !== next.y) return false;\n  if (prev.w !== next.w || prev.h !== next.h) return false;\n  if (prev.minW !== next.minW || prev.maxW !== next.maxW) return false;\n  if (prev.minH !== next.minH || prev.maxH !== next.maxH) return false;\n\n  // Grid config that changes item pixel geometry.\n  if (prev.cols !== next.cols) return false;\n  if (prev.containerWidth !== next.containerWidth) return false;\n  if (prev.rowHeight !== next.rowHeight) return false;\n  if (prev.maxRows !== next.maxRows) return false;\n  if (prev.margin !== next.margin) return false;\n  if (prev.containerPadding !== next.containerPadding) return false;\n  if (prev.transformScale !== next.transformScale) return false;\n\n  // Behavior flags.\n  if (prev.isDraggable !== next.isDraggable) return false;\n  if (prev.isResizable !== next.isResizable) return false;\n  if (prev.isBounded !== next.isBounded) return false;\n  if (prev.allowMobileScroll !== next.allowMobileScroll) return false;\n  if (prev.dragEnableUserSelectHack !== next.dragEnableUserSelectHack)\n    return false;\n  if (prev.resizeEnableUserSelectHack !== next.resizeEnableUserSelectHack)\n    return false;\n  if (prev.useCSSTransforms !== next.useCSSTransforms) return false;\n  if (prev.usePercentages !== next.usePercentages) return false;\n\n  // Children: memoized by the consumer, so identity is a valid check.\n  if (prev.children !== next.children) return false;\n\n  // The rest (callbacks, handle, constraints, etc.) rarely change; if any\n  // differ, re-render to be safe.\n  if (prev.onDrag !== next.onDrag) return false;\n  if (prev.onDragStop !== next.onDragStop) return false;\n  if (prev.onResize !== next.onResize) return false;\n  if (prev.onResizeStop !== next.onResizeStop) return false;\n  if (prev.droppingPosition !== next.droppingPosition) return false;\n\n  return true;\n}",
+  "metrics": {
+   "sloc": 30,
+   "cc": 30,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8095,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 29,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1785883159,
+   "maxTime": 1793645394,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_GridItem.tsx_1025_DirectGridItem",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/GridItem.tsx",
+  "fileHash": "2650448efd7933ca02a36346acd36c9969233f4f",
+  "name": "DirectGridItem",
+  "line": 1025,
+  "endLine": 1034,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 32507,
+  "fnEnd": 32857,
+  "bodyStart": 32567,
+  "bodyEnd": 32857,
+  "sigText": "function DirectGridItem(props: GridItemProps): ReactElement",
+  "doc": "Direct use of GridItem: RGL_W009 for live position flags.",
+  "bodyText": "{\n  const liveFlags =\n    (props.useCSSTransforms !== undefined ||\n      props.usePercentages !== undefined) &&\n    !props.positionStrategy?.calcStyle;\n  useEffect(() => {\n    if (liveFlags) devWarn(directGridItemScope, \"RGL_W009\", W009);\n  }, [liveFlags]);\n  return GridItemInner(props);\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 3,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8333,
+   "er": 0,
+   "C_norm": 0.4,
+   "C_score": -2.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645394,
+   "maxTime": 1793716312,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_GridLayout.tsx_230_sameCompactor",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/GridLayout.tsx",
+  "fileHash": "39596d01b71862a09509d4783d64e6fd8970857f",
+  "name": "sameCompactor",
+  "line": 230,
+  "endLine": 240,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6314,
+  "fnEnd": 6680,
+  "bodyStart": 6374,
+  "bodyEnd": 6680,
+  "sigText": "function sameCompactor(a: Compactor, b: Compactor): boolean",
+  "doc": "Whether two compactors behave the same, so swapping one for the other needs\nno re-sync (RX-8b). A new object with the same four fields, such as an inline\n`{ ...verticalCompactor, preventCollision: true }` or the legacy wrapper's\nper-render compactor, is the same compactor. That only holds when `compact`\nis an own property: a class compactor's `compact` lives on the prototype and\nmay read instance state, so two instances are compared by identity.",
+  "bodyText": "{\n  if (a === b) return true;\n  return (\n    a.type === b.type &&\n    a.allowOverlap === b.allowOverlap &&\n    a.preventCollision === b.preventCollision &&\n    a.compact === b.compact &&\n    Object.prototype.hasOwnProperty.call(a, \"compact\") &&\n    Object.prototype.hasOwnProperty.call(b, \"compact\")\n  );\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9029,
+   "er": 1,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793647127,
+   "maxTime": 1793647127,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_GridLayout.tsx_247_sameLayout",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/GridLayout.tsx",
+  "fileHash": "39596d01b71862a09509d4783d64e6fd8970857f",
+  "name": "sameLayout",
+  "line": 247,
+  "endLine": 253,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6892,
+  "fnEnd": 7120,
+  "bodyStart": 6943,
+  "bodyEnd": 7120,
+  "sigText": "function sameLayout(a: Layout, b: Layout): boolean",
+  "doc": "Layout equality for change notifications. `moved` is interaction bookkeeping\nthat no compactor resets in free-form mode, so a drag that ends where it\nstarted would otherwise count as a change.",
+  "bodyText": "{\n  if (a === b) return true;\n  if (a.length !== b.length) return false;\n  return a.every((item, n) =>\n    deepEqual({ ...item, moved: false }, { ...b[n], moved: false })\n  );\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9195,
+   "er": 1,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793645958,
+   "maxTime": 1793645958,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_components_GridLayout.tsx_1574_UntrustedGridLayout",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/components/GridLayout.tsx",
+  "fileHash": "39596d01b71862a09509d4783d64e6fd8970857f",
+  "name": "UntrustedGridLayout",
+  "line": 1574,
+  "endLine": 1585,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 49880,
+  "fnEnd": 50500,
+  "bodyStart": 49947,
+  "bodyEnd": 50500,
+  "sigText": "function UntrustedGridLayout(props: GridLayoutProps): ReactElement",
+  "doc": "Public intake. Responsive rendering uses the resolved entry below.",
+  "bodyText": "{\n  const cols = props.gridConfig?.cols ?? defaultGridConfig.cols;\n  const maxRows = props.gridConfig?.maxRows ?? defaultGridConfig.maxRows;\n  const warnScope = useWarningScope();\n  const layout = useMemo(() => {\n    const authored = props.layout ?? [];\n    const validated = boundLayoutInput(authored, { cols, maxRows }, warnScope);\n    if (validated !== authored) authoredLayouts.set(validated, authored);\n    return validated;\n  }, [props.layout, cols, maxRows, warnScope]);\n  return <GridLayout {...props} layout={layout} warnScope={warnScope} />;\n}",
+  "metrics": {
+   "sloc": 12,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 4
+   }
+  },
+  "human": {
+   "cts": 0.7861,
+   "er": 1,
+   "C_norm": 0.2,
+   "C_score": -4.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793489265,
+   "maxTime": 1793716312,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_hooks_useResponsiveLayout.ts_145_copyInputs",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/hooks/useResponsiveLayout.ts",
+  "fileHash": "b481c02669e1f229e1b4bfecac812736f7e07e07",
+  "name": "copyInputs",
+  "line": 145,
+  "endLine": 155,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4208,
+  "fnEnd": 4545,
+  "bodyStart": 4305,
+  "bodyEnd": 4545,
+  "sigText": "function copyInputs<B extends Breakpoint>(\n  input: ResponsiveLayouts<B>\n): ResponsiveLayouts<B>",
+  "doc": "Copy the consumer's layouts so a later mutation of theirs is not stored.",
+  "bodyText": "{\n  const inputs = {} as ResponsiveLayouts<B>;\n  for (const bp of Object.keys(input) as B[]) {\n    const layout = input[bp];\n    if (layout)\n      (inputs as Record<B, Layout>)[bp] = layout.map(item => ({ ...item }));\n  }\n  return inputs;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7976,
+   "er": 1,
+   "C_norm": 0.0556,
+   "C_score": -5.5,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793541528,
+   "maxTime": 1793590749,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_react_hooks_useResponsiveLayout.ts_163_resolveLayouts",
+  "repo": "react-grid-layout__react-grid-layout",
+  "set": "post-cutoff",
+  "file": "src/react/hooks/useResponsiveLayout.ts",
+  "fileHash": "b481c02669e1f229e1b4bfecac812736f7e07e07",
+  "name": "resolveLayouts",
+  "line": 163,
+  "endLine": 180,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4865,
+  "fnEnd": 5514,
+  "bodyStart": 5045,
+  "bodyEnd": 5514,
+  "sigText": "function resolveLayouts<B extends Breakpoint>(\n  stored: StoredLayouts<B>,\n  colsConfig: Breakpoints<B>,\n  maxRows: number | undefined,\n  warnScope: object\n): ResponsiveLayouts<B>",
+  "doc": "The layouts a render exposes. Inputs are validated with this render's\nconfig, every render, so no setter, effect or retained callback can store\nbounds from another commit. Rows are always bounded; columns only where the\nbreakpoint has cols (see validateLayoutInput). Generated layouts are trusted.",
+  "bodyText": "{\n  const layouts = { ...stored.generated };\n  for (const bp of Object.keys(stored.inputs) as B[]) {\n    const layout = stored.inputs[bp];\n    if (!layout) continue;\n    const cols = colsConfig[bp];\n    const validated = boundLayoutInput(layout, { cols, maxRows }, warnScope);\n    // A saved key without cols keeps the consumer's item shape.\n    (layouts as Record<B, Layout>)[bp] =\n      cols === undefined ? validated : cloneLayout(validated);\n  }\n  return layouts;\n}",
+  "metrics": {
+   "sloc": 12,
+   "cc": 4,
+   "params": 4
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7805,
+   "er": 1,
+   "C_norm": 0.0667,
+   "C_score": -5.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793535889,
+   "maxTime": 1793716312,
+   "postShare": 1,
+   "commits": 5
+  },
+  "testFiles": []
+ }
+]

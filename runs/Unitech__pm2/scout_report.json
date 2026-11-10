@@ -1,0 +1,203 @@
+{
+  "repo": "Unitech__pm2",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1705,
+    "2_named": 741,
+    "3_nontrivial_5plus_lines_branch_or_loop": 593,
+    "4_post_cutoff": 42,
+    "5_no_ai_commit_trace": 42,
+    "6_has_doc_comment (scout: test coverage not checked)": 30
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 14,
+    "project": 7,
+    "self_contained": 7,
+    "library": 2
+  },
+  "qualifyingBeforeTestFilter": 30,
+  "functions": [
+    {
+      "file": "lib/ProcessContainer.js",
+      "name": "prefixLogWithDate",
+      "line": 139,
+      "context": "file"
+    },
+    {
+      "file": "lib/TreeKill.js",
+      "name": "done",
+      "line": 31,
+      "context": "file"
+    },
+    {
+      "file": "lib/TreeKill.js",
+      "name": "noPs",
+      "line": 38,
+      "context": "file"
+    },
+    {
+      "file": "lib/Utility.js",
+      "name": "extendEnv",
+      "line": 31,
+      "context": "project"
+    },
+    {
+      "file": "lib/API/Dashboard.js",
+      "name": "pageScroll",
+      "line": 100,
+      "context": "file"
+    },
+    {
+      "file": "lib/API/Dashboard.js",
+      "name": "displayLines",
+      "line": 480,
+      "context": "file"
+    },
+    {
+      "file": "lib/API/Dashboard.js",
+      "name": "parseLines",
+      "line": 493,
+      "context": "file"
+    },
+    {
+      "file": "lib/API/Dashboard.js",
+      "name": "sanitizeLine",
+      "line": 513,
+      "context": "project"
+    },
+    {
+      "file": "lib/API/Dashboard.js",
+      "name": "stamp",
+      "line": 602,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/API/Dashboard.js",
+      "name": "tag",
+      "line": 610,
+      "context": "file"
+    },
+    {
+      "file": "lib/API/Extra.js",
+      "name": "preloadHistory",
+      "line": 687,
+      "context": "project"
+    },
+    {
+      "file": "lib/API/Log.js",
+      "name": "parseRegexId",
+      "line": 145,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/API/Serve.js",
+      "name": "guard",
+      "line": 252,
+      "context": "library"
+    },
+    {
+      "file": "lib/God/ClusterMode.js",
+      "name": "_reloadLogs",
+      "line": 131,
+      "context": "project"
+    },
+    {
+      "file": "lib/God/Reload.js",
+      "name": "unparkOldWorker",
+      "line": 23,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/God/StdioLogger.js",
+      "name": "onPipesClosed",
+      "line": 129,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/God/StdioLogger.js",
+      "name": "resolveId",
+      "line": 174,
+      "context": "library"
+    },
+    {
+      "file": "lib/God/StdioLogger.js",
+      "name": "logOwner",
+      "line": 191,
+      "context": "file"
+    },
+    {
+      "file": "lib/God/StdioLogger.js",
+      "name": "open",
+      "line": 206,
+      "context": "project"
+    },
+    {
+      "file": "lib/tools/interpreter.js",
+      "name": "runtimeOf",
+      "line": 35,
+      "context": "file"
+    },
+    {
+      "file": "lib/tools/interpreter.js",
+      "name": "canCluster",
+      "line": 68,
+      "context": "project"
+    },
+    {
+      "file": "lib/tools/pm2-config-keys.js",
+      "name": "omitPm2ConfigKeys",
+      "line": 115,
+      "context": "file"
+    },
+    {
+      "file": "lib/tools/pm2-config-keys.js",
+      "name": "filterShellEnv",
+      "line": 139,
+      "context": "file"
+    },
+    {
+      "file": "lib/tools/serviceStop.js",
+      "name": "getStopContext",
+      "line": 35,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/tools/serviceStop.js",
+      "name": "parseCgroup",
+      "line": 49,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/tools/serviceStop.js",
+      "name": "decide",
+      "line": 72,
+      "context": "file"
+    },
+    {
+      "file": "lib/tools/serviceStop.js",
+      "name": "check",
+      "line": 137,
+      "context": "file"
+    },
+    {
+      "file": "lib/tools/SysMetrics.js",
+      "name": "readOnlyMounts",
+      "line": 230,
+      "context": "file"
+    },
+    {
+      "file": "lib/API/UX/pm2-ls.js",
+      "name": "rate",
+      "line": 472,
+      "context": "project"
+    },
+    {
+      "file": "lib/API/UX/pm2-ls.js",
+      "name": "shortMount",
+      "line": 479,
+      "context": "self_contained"
+    }
+  ]
+}

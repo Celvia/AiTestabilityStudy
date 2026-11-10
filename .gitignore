@@ -1,0 +1,8 @@
+# secret GitHub token
+.env
+# installed packages (recreate with npm install)
+node_modules/
+# cloned projects (too big)
+repos/
+# temporary files made by select.js
+**/.tmp_an/

@@ -1,0 +1,108 @@
+{
+  "repo": "Automattic__mongoose",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1715,
+    "2_named": 1418,
+    "3_nontrivial_5plus_lines_branch_or_loop": 1018,
+    "4_post_cutoff": 24,
+    "5_no_ai_commit_trace": 20,
+    "6_has_doc_comment (scout: test coverage not checked)": 14
+  },
+  "removedByAiTrace": {
+    "coauthor_ai": 4
+  },
+  "contextLevels": {
+    "project": 5,
+    "self_contained": 6,
+    "file": 3
+  },
+  "qualifyingBeforeTestFilter": 14,
+  "functions": [
+    {
+      "file": "lib/document.js",
+      "name": "_getProjectionIndex",
+      "line": 2531,
+      "context": "project"
+    },
+    {
+      "file": "lib/query.js",
+      "name": "where",
+      "line": 419,
+      "context": "project"
+    },
+    {
+      "file": "lib/query.js",
+      "name": "findAndCount",
+      "line": 2538,
+      "context": "project"
+    },
+    {
+      "file": "lib/schema.js",
+      "name": "queryHelper",
+      "line": 2352,
+      "context": "project"
+    },
+    {
+      "file": "lib/schema.js",
+      "name": "_deleteSubpaths",
+      "line": 2929,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/schema.js",
+      "name": "_clearDerivedPathCaches",
+      "line": 3313,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/schema.js",
+      "name": "_hasSelectedPaths",
+      "line": 3335,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/schemaType.js",
+      "name": "_addJSONSchemaEnum",
+      "line": 226,
+      "context": "file"
+    },
+    {
+      "file": "lib/helpers/pathTrie.js",
+      "name": "add",
+      "line": 44,
+      "context": "file"
+    },
+    {
+      "file": "lib/helpers/pathTrie.js",
+      "name": "_walk",
+      "line": 114,
+      "context": "file"
+    },
+    {
+      "file": "lib/helpers/updateValidators.js",
+      "name": "hasValidatedAncestor",
+      "line": 187,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/helpers/discriminator/getDiscriminatorByKey.js",
+      "name": "getDiscriminatorByKey",
+      "line": 12,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/helpers/query/cloneMongooseOptions.js",
+      "name": "cloneMongooseOptions",
+      "line": 14,
+      "context": "project"
+    },
+    {
+      "file": "lib/types/array/methods/index.js",
+      "name": "_cannotMergePush",
+      "line": 1088,
+      "context": "self_contained"
+    }
+  ]
+}

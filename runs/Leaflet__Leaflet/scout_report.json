@@ -1,0 +1,186 @@
+{
+  "repo": "Leaflet__Leaflet",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 825,
+    "2_named": 803,
+    "3_nontrivial_5plus_lines_branch_or_loop": 391,
+    "4_post_cutoff": 29,
+    "5_no_ai_commit_trace": 28,
+    "6_has_doc_comment (scout: test coverage not checked)": 27
+  },
+  "removedByAiTrace": {
+    "coauthor_ai": 1
+  },
+  "contextLevels": {
+    "file": 18,
+    "project": 5,
+    "self_contained": 4
+  },
+  "qualifyingBeforeTestFilter": 27,
+  "functions": [
+    {
+      "file": "src/control/FullscreenControl.js",
+      "name": "setFullscreen",
+      "line": 116,
+      "context": "file"
+    },
+    {
+      "file": "src/control/FullscreenControl.js",
+      "name": "_setPseudo",
+      "line": 129,
+      "context": "project"
+    },
+    {
+      "file": "src/control/FullscreenControl.js",
+      "name": "_setFullscreen",
+      "line": 147,
+      "context": "file"
+    },
+    {
+      "file": "src/core/Class.js",
+      "name": "getHookPlan",
+      "line": 18,
+      "context": "file"
+    },
+    {
+      "file": "src/core/Events.js",
+      "name": "findListener",
+      "line": 505,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/Events.js",
+      "name": "addToIndex",
+      "line": 515,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/Util.js",
+      "name": "getDefaultOptions",
+      "line": 142,
+      "context": "file"
+    },
+    {
+      "file": "src/dom/DomEventUtil.js",
+      "name": "simulateDblclick",
+      "line": 83,
+      "context": "file"
+    },
+    {
+      "file": "src/dom/DomEventUtil.js",
+      "name": "_onSpaceKeyDown",
+      "line": 115,
+      "context": "file"
+    },
+    {
+      "file": "src/geometry/PolyUtil.js",
+      "name": "_isOutside",
+      "line": 59,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/layer/GeoJSONUtil.js",
+      "name": "latLngsToCoords",
+      "line": 29,
+      "context": "project"
+    },
+    {
+      "file": "src/layer/Layer.js",
+      "name": "unbindPopup",
+      "line": 118,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/Layer.js",
+      "name": "_toggleFocusListeners",
+      "line": 356,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/Layer.js",
+      "name": "handler",
+      "line": 383,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/Popup.js",
+      "name": "_updateSourceAria",
+      "line": 217,
+      "context": "file"
+    },
+    {
+      "file": "src/map/Map.js",
+      "name": "getRenderer",
+      "line": 1598,
+      "context": "file"
+    },
+    {
+      "file": "src/map/Map.js",
+      "name": "_wrapWorldCopy",
+      "line": 2289,
+      "context": "project"
+    },
+    {
+      "file": "src/map/Map.js",
+      "name": "_canvasLayerAt",
+      "line": 2514,
+      "context": "project"
+    },
+    {
+      "file": "src/layer/marker/DefaultIcon.js",
+      "name": "_getIconUrl",
+      "line": 54,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/marker/Marker.js",
+      "name": "setRotation",
+      "line": 466,
+      "context": "project"
+    },
+    {
+      "file": "src/layer/marker/Marker.js",
+      "name": "_updateRise",
+      "line": 511,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/marker/Marker.js",
+      "name": "_onKeyDown",
+      "line": 535,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/tile/GridLayer.js",
+      "name": "_retain",
+      "line": 545,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/tile/GridLayer.js",
+      "name": "_getTileZoom",
+      "line": 578,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/tile/GridLayer.js",
+      "name": "_onTileFaded",
+      "line": 948,
+      "context": "file"
+    },
+    {
+      "file": "src/layer/vector/SVG.js",
+      "name": "num",
+      "line": 236,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/map/handler/KeyboardHandler.js",
+      "name": "_onContainerKeyDown",
+      "line": 88,
+      "context": "file"
+    }
+  ]
+}

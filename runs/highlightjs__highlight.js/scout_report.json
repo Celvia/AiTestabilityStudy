@@ -1,0 +1,26 @@
+{
+  "repo": "highlightjs__highlight.js",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 368,
+    "2_named": 146,
+    "3_nontrivial_5plus_lines_branch_or_loop": 70,
+    "4_post_cutoff": 1,
+    "5_no_ai_commit_trace": 1,
+    "6_has_doc_comment (scout: test coverage not checked)": 1
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "self_contained": 1
+  },
+  "qualifyingBeforeTestFilter": 1,
+  "functions": [
+    {
+      "file": "src/lib/utils.js",
+      "name": "deepFreeze",
+      "line": 42,
+      "context": "self_contained"
+    }
+  ]
+}
