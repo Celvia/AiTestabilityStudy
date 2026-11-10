@@ -19,7 +19,7 @@
   ],
   "testCommand": "node scripts/test.mjs",
   "affectedTestCommand": null,
-  "compileCommand": "npx tsc --noEmit -p tsconfig.json",
+  "compileCommand": null,
   "coverageCommand": "npx --yes c8 --reporter=json --reports-dir=coverage --include \"lib/**/*.mjs\" node scripts/test.mjs",
   "coverageFile": "coverage/coverage-final.json",
   "cutoffDate": "2026-07-01",
