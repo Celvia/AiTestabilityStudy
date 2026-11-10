@@ -1,0 +1,526 @@
+[
+ {
+  "id": "src_common_dns.ts_22_getDomainList",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/common/dns.ts",
+  "fileHash": "3f8ccaa046882e3bcae717a1f16adf798a9e669d",
+  "name": "getDomainList",
+  "line": 22,
+  "endLine": 29,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 811,
+  "fnEnd": 1122,
+  "bodyStart": 867,
+  "bodyEnd": 1122,
+  "sigText": "export const getDomainList = (hosts?: Partial<IHostsListObject> | null): string[] =>",
+  "doc": "An explicitly empty list must not resurrect the legacy domain in `url`.",
+  "bodyText": "{\n  if (hosts?.domains !== undefined) {\n    return Array.isArray(hosts.domains)\n      ? hosts.domains.filter((domain): domain is string => typeof domain === 'string')\n      : []\n  }\n  return typeof hosts?.url === 'string' && hosts.url ? [hosts.url] : []\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9174,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790956168,
+   "maxTime": 1790956168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "src/common/dns.test.ts",
+   "src/common/dnsMetadata.test.ts"
+  ]
+ },
+ {
+  "id": "src_common_dns.ts_33_getDomainResults",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/common/dns.ts",
+  "fileHash": "3f8ccaa046882e3bcae717a1f16adf798a9e669d",
+  "name": "getDomainResults",
+  "line": 33,
+  "endLine": 61,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1304,
+  "fnEnd": 2264,
+  "bodyStart": 1363,
+  "bodyEnd": 2264,
+  "sigText": "export const getDomainResults = (hosts: Partial<IHostsListObject>): IDomainResolution[] =>",
+  "doc": "without preventing the domain list from being opened and repaired.",
+  "bodyText": "{\n  if (!Array.isArray(hosts.domain_results)) return []\n  const seen = new Set<string>()\n  return hosts.domain_results.flatMap((result) => {\n    if (\n      !result ||\n      typeof result.domain !== 'string' ||\n      !result.domain ||\n      seen.has(result.domain) ||\n      !['resolved', 'stale', 'failed'].includes(result.status) ||\n      !Array.isArray(result.ips) ||\n      !result.ips.every((ip) => typeof ip === 'string')\n    ) {\n      return []\n    }\n    seen.add(result.domain)\n    return [\n      {\n        domain: result.domain,\n        status: result.status,\n        ips: result.ips,\n        error: typeof result.error === 'string' ? result.error : undefined,\n        last_success: typeof result.last_success === 'string' ? result.last_success : undefined,\n        last_success_ms:\n          typeof result.last_success_ms === 'number' ? result.last_success_ms : undefined,\n      },\n    ]\n  })\n}",
+  "metrics": {
+   "sloc": 29,
+   "cc": 12,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.836,
+   "er": 0,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.2143,
+   "BC_score": 11,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790956168,
+   "maxTime": 1790956168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "src/common/dnsMetadata.test.ts"
+  ]
+ },
+ {
+  "id": "src_common_dns.ts_136_mergeRefreshMetadata",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/common/dns.ts",
+  "fileHash": "3f8ccaa046882e3bcae717a1f16adf798a9e669d",
+  "name": "mergeRefreshMetadata",
+  "line": 136,
+  "endLine": 147,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5003,
+  "fnEnd": 5529,
+  "bodyStart": 5101,
+  "bodyEnd": 5529,
+  "sigText": "export const mergeRefreshMetadata = (\n  current: IHostsListObject | null,\n  incoming: IHostsListObject,\n): IHostsListObject | null =>",
+  "doc": "only belongs to the same saved target, and must not roll its metadata back.",
+  "bodyText": "{\n  if (!current || current.id !== incoming.id) return current\n  const target = getRefreshTarget(current)\n  if (!target || target !== getRefreshTarget(incoming)) return current\n  const revision = (item: IHostsListObject) =>\n    refreshMillis(item.last_attempt_ms) ?? refreshMillis(item.last_refresh_ms) ?? -1\n  if (revision(incoming) < revision(current)) return current\n  return { ...current, ...getRefreshMetadata(incoming) }\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 8,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8387,
+   "er": 0,
+   "C_norm": 0.9,
+   "C_score": 2.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4706,
+   "EL_score": 4.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790956168,
+   "maxTime": 1790956168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "src/common/dnsMetadata.test.ts"
+  ]
+ },
+ {
+  "id": "src_common_hostsFn.ts_233_isValidDomain",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/common/hostsFn.ts",
+  "fileHash": "5cc3ab4b5c3c5fd0fe7c6a398f2448a185cab865",
+  "name": "isValidDomain",
+  "line": 233,
+  "endLine": 251,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5295,
+  "fnEnd": 5981,
+  "bodyStart": 5319,
+  "bodyEnd": 5981,
+  "sigText": "export const isValidDomain = (s: string): boolean =>",
+  "doc": "Must stay in sync with `is_valid_domain` in `src-tauri/src/dns.rs`.",
+  "bodyText": "{\n  const v = s.trim()\n  if (!v || v.length > 253) return false\n  if (v.includes('://')) return false\n  if (/[/:@\\s]/.test(v)) return false\n  if (v.endsWith('.')) return false\n  const labels = v.split('.')\n  if (labels.length < 2) return false\n  for (const label of labels) {\n    if (!label || label.length > 63) return false\n    if (label.startsWith('-') || label.endsWith('-')) return false\n    if (!/^[a-zA-Z0-9-]+$/.test(label)) return false\n  }\n  const tld = labels[labels.length - 1]\n  if (tld.length < 2) return false\n  // not an IPv4 literal (IPv6 contains ':' and was rejected above)\n  if (/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(v)) return false\n  return true\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 15,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8413,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 14.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788337579,
+   "maxTime": 1788337579,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_common_hostsFn.ts_256_extractDomain",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/common/hostsFn.ts",
+  "fileHash": "5cc3ab4b5c3c5fd0fe7c6a398f2448a185cab865",
+  "name": "extractDomain",
+  "line": 256,
+  "endLine": 273,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 6237,
+  "fnEnd": 6938,
+  "bodyStart": 6271,
+  "bodyEnd": 6938,
+  "sigText": "export const extractDomain = (input: string): string | null =>",
+  "doc": "discard part of the input. HTTP(S), FTP and WS(S) URLs are supported.",
+  "bodyText": "{\n  const v = input.trim()\n  // Backslashes are treated as path separators by special URL schemes, which\n  // can make an apparent userinfo/hostname pair resolve to a different host.\n  // Require an unambiguous input instead of silently repairing it.\n  if (!v || /[\\s\\\\]/.test(v)) return null\n  if (isValidDomain(v)) return v\n\n  const scheme = v.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\//)\n  try {\n    const url = new URL(scheme ? v : `https://${v}`)\n    if (!['http:', 'https:', 'ftp:', 'ws:', 'wss:'].includes(url.protocol)) return null\n    const domain = url.hostname.replace(/\\.$/, '')\n    return isValidDomain(domain) ? domain : null\n  } catch {\n    return null\n  }\n}",
+  "metrics": {
+   "sloc": 14,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8559,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788351273,
+   "maxTime": 1790956168,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_common_import.ts_19_importLeaves",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/common/import.ts",
+  "fileHash": "f40451fca9f81d8f97693e87b6a87cb71b9c12e5",
+  "name": "importLeaves",
+  "line": 19,
+  "endLine": 23,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 577,
+  "fnEnd": 751,
+  "bodyStart": 633,
+  "bodyEnd": 751,
+  "sigText": "export function importLeaves(node: IHostsListObject): string[]",
+  "doc": "are derived so partial selections never accidentally import entire folders.",
+  "bodyText": "{\n  return node.type === 'folder' && node.children?.length\n    ? node.children.flatMap(importLeaves)\n    : [node.id]\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9437,
+   "er": 1,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791160049,
+   "maxTime": 1791160049,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_renderer_components_EditHostsInfo.tsx_263_saveFromUI",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/renderer/components/EditHostsInfo.tsx",
+  "fileHash": "32ce76d1060084feddfbb30c6cde5ab20c5a1416",
+  "name": "saveFromUI",
+  "line": 263,
+  "endLine": 274,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 9571,
+  "fnEnd": 9991,
+  "bodyStart": 9577,
+  "bodyEnd": 9991,
+  "sigText": "const saveFromUI = () =>",
+  "doc": "the rejection at event boundaries so no success follow-up runs.",
+  "bodyText": "{\n    const session = editorSessionRef.current\n    if (savePendingRef.current === session) return\n    savePendingRef.current = session\n    setIsSaving(true)\n    onSave(session)\n      .catch((error: unknown) => console.error(error))\n      .finally(() => {\n        if (savePendingRef.current === session) savePendingRef.current = null\n        if (editorSessionRef.current === session) setIsSaving(false)\n      })\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 9,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.5314,
+   "er": 1,
+   "C_norm": 0.5667,
+   "C_score": -0.9,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 0,
+   "AC_score": 4,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.1176,
+   "EL_score": 7.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790956168,
+   "maxTime": 1790956168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_renderer_components_Editor_hosts_highlight.ts_60_getHostsBoundary",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/renderer/components/Editor/hosts_highlight.ts",
+  "fileHash": "7cca8ab2eeb424858f0080fbb8033f3f873dd93c",
+  "name": "getHostsBoundary",
+  "line": 60,
+  "endLine": 65,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1753,
+  "fnEnd": 1995,
+  "bodyStart": 1817,
+  "bodyEnd": 1995,
+  "sigText": "export function getHostsBoundary(line: string): 'start' | 'end' | null",
+  "doc": "Match the same complete, trimmed boundary lines as the hosts writer.",
+  "bodyText": "{\n  const text = line.trim()\n  if (text === '# --- SWITCHHOSTS_CONTENT_START ---') return 'start'\n  if (text === '# --- SWITCHHOSTS_CONTENT_END ---') return 'end'\n  return null\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9637,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791167261,
+   "maxTime": 1791167261,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "src/renderer/components/Editor/hosts_highlight.test.ts"
+  ]
+ },
+ {
+  "id": "src_renderer_components_Editor_hosts_links.ts_17_getCommentLinks",
+  "repo": "oldj__SwitchHosts",
+  "set": "post-cutoff",
+  "file": "src/renderer/components/Editor/hosts_links.ts",
+  "fileHash": "be1822a6d4dbf2c673df4eb630081032db5d2139",
+  "name": "getCommentLinks",
+  "line": 17,
+  "endLine": 47,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 346,
+  "fnEnd": 1376,
+  "bodyStart": 400,
+  "bodyEnd": 1376,
+  "sigText": "export function getCommentLinks(line: string): CommentLink[]",
+  "doc": "Offsets are relative to the line; only text after the first # is a comment.",
+  "bodyText": "{\n  const commentStart = line.indexOf('#')\n  if (commentStart < 0) return []\n\n  const links: CommentLink[] = []\n  const pattern = /\\bhttps?:\\/\\/[^\\s<>\"'`，。；：！？（）【】「」“”‘’]+/gi\n  for (const match of line.slice(commentStart + 1).matchAll(pattern)) {\n    let url = match[0]\n    // Exclude prose punctuation and unmatched closing brackets, while retaining\n    // balanced brackets in paths (and IPv6 addresses).\n    const opening: Record<string, string> = { ')': '(', ']': '[', '}': '{' }\n    while (url) {\n      const last = url.at(-1)!\n      if (/[.,;:!?]/.test(last)) {\n        url = url.slice(0, -1)\n      } else if (opening[last] && url.split(last).length > url.split(opening[last]).length) {\n        url = url.slice(0, -1)\n      } else {\n        break\n      }\n    }\n    try {\n      if (!new URL(url).hostname) continue\n    } catch {\n      continue\n    }\n    const from = commentStart + 1 + match.index\n    links.push({ from, to: from + url.length, url })\n  }\n  return links\n}",
+  "metrics": {
+   "sloc": 28,
+   "cc": 9,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8078,
+   "er": 1,
+   "C_norm": 0.3333,
+   "C_score": -3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3214,
+   "BC_score": 9.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791173602,
+   "maxTime": 1791173602,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "src/renderer/components/Editor/hosts_links.test.ts"
+  ]
+ }
+]

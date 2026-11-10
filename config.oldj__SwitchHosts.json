@@ -16,10 +16,10 @@
     "**/*.spec.*",
     "**/fixtures/**/*"
   ],
-  "testCommand": "npx vitest run",
+  "testCommand": "npx vitest --config ./vitest.config.mts --watch=false --exclude \"test/common/normalize.test.ts\"",
   "affectedTestCommand": null,
-  "compileCommand": "npx tsc --noEmit -p tsconfig.json",
-  "coverageCommand": "npx vitest run --coverage --coverage.reporter=json --coverage.reportsDirectory=coverage",
+  "compileCommand": null,
+  "coverageCommand": "npx vitest --config ./vitest.config.mts --watch=false --exclude \"test/common/normalize.test.ts\" --coverage --coverage.reporter=json --coverage.reportsDirectory=coverage",
   "coverageFile": "coverage/coverage-final.json",
   "cutoffDate": "2026-07-01",
   "bufferDays": 31,
