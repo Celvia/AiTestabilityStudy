@@ -1,6 +1,145 @@
-# Celvia notes
+# Celvia's notes
 
 ## Summary
 - **385 projects screened** (383 by GitHub search in two runs, 2 named with `--repo`); **11 accepted**.
 - **5 projects** run reliably on Windows: **142 functions selected** (above the planned minimum of 100).
 - Model: Claude Sonnet 5.5 (training data cutoff June 2026). Every selected function was written after 2026-08-01.
+
+## Selected functions
+| Project | Functions | Commit used | Test runner | Notes |
+|---|---|---|---|---|
+| react-grid-layout/react-grid-layout | 40 | f0dd77c5b2fee2d2cb09541d220c00d6814c7242 | Jest | install with `npm install --legacy-peer-deps`, then `git restore yarn.lock` |
+| Leaflet/Leaflet | 27 | f5bc2297333c83f7c8018039112a05a087b25e4d | Vitest (headless browser) | needs `npx playwright install chromium` |
+| stylelint/stylelint | 64 | a84cea3b3e93df48bcd1e6a3375968fd4ef0521c | node test + c8 | `lib/testUtils` excluded (test helpers); `compileCommand` is `null` because the original code already fails `tsc` |
+| oldj/SwitchHosts | 9 | 7c8eaa50a6c45dde8ce7614c5659747000b36671 | Vitest (unit tests only) | install with `npm install --ignore-scripts` + `@vitest/coverage-v8` (`--no-save`); `test/common/normalize.test.ts` excluded (fails on Windows: `\r\n` vs `\n`) |
+| refined-github/refined-github | 2 | aa04100a9bd8ebe8a3ec095f8ca8d212cdcb0142 | Vitest | install with `npm install --ignore-scripts`, then `git restore package-lock.json` |
+| **Total** | **142** | | | |
+
+The commit matters: functions are identified by file and line, so a project must be checked out at the commit above.
+Each project's config holds the exact test, compile and coverage commands that were used.
+
+### Filter counts per project (from `runs/<project>/selection_report.json`)
+| Stage | react-grid-layout | Leaflet | stylelint | SwitchHosts | refined-github |
+|---|---|---|---|---|---|
+| 1. functions with a block body | 314 | 825 | 1535 | 578 | 1074 |
+| 2. named | 213 | 803 | 944 | 345 | 961 |
+| 3. ≥5 lines + branch or loop | 141 | 391 | 620 | 225 | 403 |
+| 4. all lines after 2026-08-01 | 74 | 29 | 67 | 42 | 18 |
+| 5. no AI commit trace | 74 | 28 | 67 | 42 | 18 |
+| 6. run by passing tests | 74 | 28 | 66 | 28 | 5 |
+| 7. has a doc comment | 40 | 27 | 64 | 9 | 2 |
+| 8. scored by CTS | **40** | **27** | **64** | **9** | **2** |
+
+The biggest drop is at stage 4: in older projects most new commits *edit* existing functions, so few functions are written
+entirely after the cutoff.
+
+## Design decisions (why each rule, and where the idea comes from)
+Each rule is labelled with where it comes from:
+- **[lit]**: taken from or directly based on a paper in our literature review;
+- **[common]**: standard practice in mining-software-repositories studies;
+- **[my decision]**: my own design or practical choice; a reasonable default, not taken from a paper, and stated as such in the report.
+
+### Project screening
+| Rule | Why | Source | Alternatives / trade-off |
+|---|---|---|---|
+| **JavaScript or TypeScript** | The CTS analyzer only scores JS/TS, and the course theme is JS/TS. | [lit] CTS paper (Mirzaei & Alimadadi) | none: the measurement tool decides this |
+| **≥500 stars** | Removes personal, toy and abandoned repositories, so the code is real, maintained software with real tests. Most GitHub repositories are personal or inactive. | [common] stars are a widely used popularity filter | a lower limit gives more projects but more toy code; a higher one gives fewer projects |
+| **No upper star limit** | The largest projects are often monorepos, but those are detected directly; an upper limit would also exclude good large libraries. | [my decision] | an upper limit (e.g. 5,000) was tried first and dropped |
+| **Created before 2025-01-01** ("mature" strategy) | AI coding agents (Claude Code, Copilot agent mode, Cursor agents) became common during 2025. Projects that existed before then have long-time human maintainers, so their new code is less likely to be AI-generated. We still use only their *new* functions (stage 4). | [my decision] | **"new" strategy** (projects created after the cutoff): all code is unseen, but such projects are much more likely to be AI-built and rarely have mature tests. `fetch_repos.js` supports it (`STRATEGY = 'new'`). |
+| **Pushed after 2026-08-01** | The project must have code written after the model's cutoff, otherwise stage 4 leaves nothing. | follows from stage 4 | none |
+| **Not archived, not a fork** | Archived projects have no new code; forks duplicate another project's history and code. | [common] | none |
+| **Supported Node test runner** (Jest, Vitest, Mocha, ava, tape, uvu, tap, node --test, a node script) | Tests are the correctness check (stage 6, and later the check that AI code still works). The pipeline needs a pass/fail result and a coverage file. | [my decision], based on the pipeline's needs | Bun, Deno, turbo, nx and lerna setups were rejected: not runnable by our Node tooling |
+| **Not a monorepo** (workspaces, pnpm-workspace, lerna, turbo, nx, rush, `packages/`) | A monorepo holds many packages, each with its own build and tests, so one config and test command cannot cover it. | [my decision], practical | handling monorepos per package; too much work for the timeline |
+| **Has `src/`, `lib/` or `source/`** | Tells the tool where the source code is, separate from tests, docs and examples. | [my decision], practical | hand-picking the folder per project |
+| **≥20 non-bot commits since 2026-08-01** | The project must still be actively developed, so there is enough new code; dependency bots (dependabot, renovate) are not counted. | [my decision] | lower: more projects with almost no new functions; higher: fewer projects |
+| **≤10% of those commits name an AI co-author** | A project where much recent work is openly AI-assisted is likely to contain more *undisclosed* AI code, which would contaminate the "human" side. Stage 5 removes traced functions anyway; this adds a project-level safety margin. | [my decision], building on the AI-trace idea [lit] Liu et al. | 0% would remove almost every active project; 25% would be weak. Example: mifi/lossless-cut (70%) and maplibre (11%) were rejected. |
+| **≥5 usable functions (scout)** | A project with only 1–4 functions costs as much setup as a big one but adds almost no data. | [my decision], practical | none |
+| **Order: by stars, top 990 per language, stop at 200 functions / 15 projects / 500 checked** | A fixed order and fixed stopping rules mean no one hand-picks projects; every decision is logged. | [my decision], to reduce selection bias | random sampling; equally fair, but harder to explain and repeat |
+| **Projects whose tests fail on Windows were dropped** | If the original tests fail, a failing test later says nothing about the AI code. | [my decision] | running on Linux (e.g. WSL) might keep more projects |
+
+### Function selection (`select.js`)
+| Stage | Why | Source | Alternatives / trade-off |
+|---|---|---|---|
+| **1. Block body** `{ … }` | The AI rewrites the *body*; one-line arrow functions have no body to rewrite or measure. | [my decision] | none |
+| **2. Named** | The prompt and the CTS analyzer identify a function by its name; anonymous callbacks have none. | [my decision] | none |
+| **3. ≥5 lines with a branch or loop** | Tiny or straight-line functions are trivially testable whoever writes them, so they add noise and no signal about testability. A branch or loop is the minimum for testability to vary. | [my decision], following the proposal; excluding trivial functions is [common] | 3 lines: many getters/setters; 10 lines: far fewer functions |
+| **4. Every line after 2026-08-01** (`git blame -w -C -C`) | **Data contamination:** if the model saw the original function during training, it could reproduce it from memory instead of writing it. Sonnet 5.5's training data ends June 2026 (Anthropic model page); the 31-day buffer covers uncertainty in that date. `-w` ignores whitespace-only edits; `-C -C` follows code moved or copied from other files, so old code that was only moved still counts as old. | [lit] the time-based cutoff idea from our review's contamination discussion | **≥80% of lines** after the cutoff: more functions, weaker guarantee. **Sonnet 4.6** (earlier cutoff): checked, gave only slightly more functions. |
+| **5. No AI trace** | The "human" side must be human-written. A function is excluded if any commit that touched it shows a bot account, an AI tool's email, an AI tool as author name, or a `Co-authored-by` line naming an AI tool. | [lit] the 4 traces from Liu et al. | none of these can catch AI help that left no trace (threat to validity) |
+| **6. Run by passing tests** (coverage) | Later, an AI version counts as correct only if the project's tests still pass. If no test runs the function, a broken AI version would still "pass". | [my decision], standard for correctness checks in code-generation studies | generating new tests: much more work and a different research question |
+| **7. Has a doc comment** | The AI needs to know what the function should do. The doc comment plays the role of the specification, like the docstring in code-generation benchmarks. | [lit] benchmark-style prompts with a docstring (e.g. CoderEval) | prompting without a description: the AI would mostly guess |
+| **8. Scored by CTS** (published global bounds) | Gives the developer version's testability score; using the original study's bounds makes scores comparable with the CTS paper. | [lit] CTS paper | none |
+| **Context level** (`self_contained`, `library`, `file`, `project`) | Recorded for RQ3: functions that depend on more outside code may differ more when an AI rewrites them. | [lit] CoderEval's runnable levels | none |
+| **Sample up to 150 per project**, stratified by CTS, seed 42 | Keeps one huge project from dominating, and makes the sample repeatable. No project reached 150, so all were kept. | [my decision] | none needed here |
+
+## Projects dropped after screening
+| Project | Scout count | Reason |
+|---|---|---|
+| neoclide/coc.nvim | 72 | tests need Neovim and Windows symlink permission; custom coverage format |
+| Unitech/pm2 | 30 | Linux shell test scripts (bash, bc); a timing test fails on Windows every run |
+| koodo-reader/koodo-reader | 18 | no unit tests (only browser end-to-end tests); install needs Visual Studio build tools |
+| Automattic/mongoose | 14 | one test times out even at 60 s; the test MongoDB does not shut down (exit code 2) |
+| fosrl/pangolin | 9 | 6 of its own test files fail on Windows |
+| docsifyjs/docsify | 6 | tests run the built `dist/` bundle, not `src/`, so per-function coverage cannot be measured |
+
+Also screened with `--repo`: maplibre/maplibre-gl-js was **rejected** (35 of 308 recent commits name an AI co-author, over the 10% limit).
+
+### Most common screening rejections (`runs/repo_screening.json`)
+monorepo (about 120 projects), no test script (67), unrecognized or unsupported test command (63), no root `package.json` (36),
+too few commits since 2026-08-01 (28), too many AI co-authored commits (16), no `src/` / `lib/` / `source/` folder (15),
+fewer than 5 usable functions (14). Two projects could not be cloned on Windows (webpack, p5.js: invalid or too-long file paths).
+
+## Outputs and how to use them
+| File | Contents |
+|---|---|
+| `runs/repo_screening.json` | every screened project: stars, dates, test runner, AI co-author counts, agent files (AGENTS.md / CLAUDE.md), decision and reason |
+| `runs/<project>/scout_report.json` | quick counts per filter (no tests) |
+| `runs/<project>/selection_report.json` | counts per filter for the full selection (table above), AI traces, context levels |
+| `runs/<project>/candidates.json` | **the selected functions** (below) |
+| `runs/<project>/candidates_all.json` | every eligible function before sampling (same as `candidates.json` here, since no project exceeded 150) |
+| `config.<project>.json` | paths and the exact test / compile / coverage commands used for that project |
+
+Each entry in `candidates.json` contains:
+- `id`, `repo`, `file`, `name`, `line`, `endLine`: where the function is (at the commit above);
+- `sigText`, `doc`, `bodyText`: the developer's signature, doc comment and original body;
+- `metrics`: lines of code, cyclomatic complexity, number of parameters;
+- `human`: the developer version's CTS score (`cts`), each of the 7 dimensions as a raw score and normalized value
+  (`C`, `O`, `BC`, `AC`, `EC`, `EL`, `SEI`, e.g. `C_score` / `C_norm`) and entry-point reachability (`er`);
+- `context`: CoderEval-style context level (`self_contained`, `library`, `file`, `project`), used for RQ3;
+- `blame`: first and last commit time of its lines (Unix seconds), the share of post-cutoff lines (always 1), the number of commits;
+- `fileHash`, `fnStart`/`fnEnd`, `bodyStart`/`bodyEnd`: exact position in the file, to check the file is unchanged before swapping code;
+- `testFiles`: test files that mention the function.
+
+Quick look at one project:
+```bash
+node -e "require('./runs/stylelint__stylelint/candidates.json').forEach(c=>console.log(c.file+':'+c.line, c.name, 'CTS', c.human.cts.toFixed(3)))"
+```
+
+## Threats to validity (selection)
+- Only actively maintained, non-monorepo JS/TS projects whose Node tests run on Windows.
+- A missing AI trace does not prove a human wrote the code. Several projects include AGENTS.md / CLAUDE.md files
+  (e.g. react-grid-layout, Leaflet, refined-github); maplibre was excluded for an 11% AI co-author rate.
+- Functions are new code inside older projects; the model may know the surrounding code style.
+- Two projects contribute most functions (stylelint 64, react-grid-layout 40); stylelint's recent code comes mostly from one maintainer.
+- A test file was excluded in SwitchHosts and some test types (browser end-to-end) were not run in other projects, so functions
+  covered only by those tests are not included.
+- Several thresholds (≥20 commits, ≤10% AI commits, ≥5 functions, ≥5 lines) are my own choices; other values would change which projects are included.
+
+## Pipeline fixes made during collection
+- git output is read in full (long output had been cut off, undercounting busy projects and possibly missing AI co-author commits).
+- On Windows, coverage file paths (`src\x.ts`) are normalized to `src/x.ts`; before this fix, every function looked untested.
+- Faster scouting: files untouched since the cutoff are skipped, and scout mode does not read test files.
+
+## Files for the next step 
+Only these are inputs for generating and checking the AI versions. Both are in this repo:
+
+| Project | Functions to rewrite | Config (paths and test / compile / coverage commands) |
+|---|---|---|
+| react-grid-layout | `runs/react-grid-layout__react-grid-layout/candidates.json` | `config.react-grid-layout__react-grid-layout.json` |
+| Leaflet | `runs/Leaflet__Leaflet/candidates.json` | `config.Leaflet__Leaflet.json` |
+| stylelint | `runs/stylelint__stylelint/candidates.json` | `config.stylelint__stylelint.json` |
+| SwitchHosts | `runs/oldj__SwitchHosts/candidates.json` | `config.oldj__SwitchHosts.json` |
+| refined-github | `runs/refined-github__refined-github/candidates.json` | `config.refined-github__refined-github.json` |
+
+The projects themselves are not in this repo. They must be cloned into `repos/<owner>__<name>` at the commits listed in "Selected functions".
+
+Not needed for next step (evidence for the report only): `runs/repo_screening.json`, `runs/<project>/scout_report.json`, `runs/<project>/selection_report.json`, `runs/<project>/candidates_all.json` (same as `candidates.json` here).
