@@ -1,0 +1,118 @@
+[
+ {
+  "id": "source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent",
+  "repo": "refined-github__refined-github",
+  "set": "post-cutoff",
+  "file": "source/github-helpers/batch-deferred-content.ts",
+  "fileHash": "78e385ee81085f6e8218e7574eca1f796b26b831",
+  "name": "loadDeferredDetailsContent",
+  "line": 8,
+  "endLine": 30,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 227,
+  "fnEnd": 709,
+  "bodyStart": 313,
+  "bodyEnd": 709,
+  "sigText": "async function loadDeferredDetailsContent(details: HTMLDetailsElement): Promise<void>",
+  "doc": "Replicate `<include-fragment>` behavior to bypass nonce check",
+  "bodyText": "{\n\tconst url = details.getAttribute('data-deferred-details-content-url');\n\tif (!url) {\n\t\treturn;\n\t}\n\n\tdetails.removeAttribute('data-deferred-details-content-url');\n\n\tconst fragment = $optional([\n\t\t'include-fragment',\n\t\t'poll-include-fragment',\n\t], details);\n\tif (!fragment) {\n\t\treturn;\n\t}\n\n\tconst dom = await fetchDom(url);\n\tif (!details.isConnected) {\n\t\treturn;\n\t}\n\n\tfragment.replaceWith(dom);\n}",
+  "metrics": {
+   "sloc": 19,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.6946,
+   "er": 1,
+   "C_norm": 0.4444,
+   "C_score": -2,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793528745,
+   "maxTime": 1793528745,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_github-helpers_batch-deferred-content.ts_49_loadBatchDeferredContent",
+  "repo": "refined-github__refined-github",
+  "set": "post-cutoff",
+  "file": "source/github-helpers/batch-deferred-content.ts",
+  "fileHash": "78e385ee81085f6e8218e7574eca1f796b26b831",
+  "name": "loadBatchDeferredContent",
+  "line": 49,
+  "endLine": 91,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 1253,
+  "fnEnd": 2188,
+  "bodyStart": 1330,
+  "bodyEnd": 2188,
+  "sigText": "export async function loadBatchDeferredContent(element: HTMLElement): Promise<void>",
+  "doc": "and `<batch-deferred-content>` is not defined, so polyfill it",
+  "bodyText": "{\n\tif (!document.documentElement.hasAttribute('data-render-ssr')) {\n\t\treturn;\n\t}\n\n\tconst url = element.getAttribute('data-url');\n\tif (!url) {\n\t\treturn;\n\t}\n\n\tconst formData = new FormData();\n\tformData.set('_method', 'GET');\n\tfor (const input of $$('input', element)) {\n\t\tformData.append(`items[0][${input.name}]`, input.value);\n\t}\n\n\tconst response = await fetch(url, {\n\t\tmethod: 'POST',\n\t\tbody: formData,\n\t\theaders: {\n\t\t\taccept: 'application/json',\n\t\t\t'X-Requested-With': 'XMLHttpRequest',\n\t\t},\n\t});\n\n\tif (!response.ok || !element.isConnected) {\n\t\treturn;\n\t}\n\n\tconst json = await response.json() as Record<string, string>;\n\tconst html = json['0'];\n\tif (!html || !element.isConnected) {\n\t\treturn;\n\t}\n\n\tconst dom = domify(html);\n\tconst details = $optional('details', dom);\n\telement.replaceWith(dom);\n\n\tif (details) {\n\t\tsetupDeferredDetailsContent(details);\n\t}\n}",
+  "metrics": {
+   "sloc": 36,
+   "cc": 9,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 6,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.3848,
+   "er": 1,
+   "C_norm": 0,
+   "C_score": -7.1,
+   "O_norm": 0.5,
+   "O_score": 1,
+   "BC_norm": 0.4286,
+   "BC_score": 8,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 0,
+   "SEI_score": 0.046511628
+  },
+  "blame": {
+   "minTime": 1793528745,
+   "maxTime": 1793528745,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "source/github-helpers/batch-deferred-content.test.ts"
+  ]
+ }
+]
