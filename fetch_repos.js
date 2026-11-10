@@ -12,6 +12,10 @@
 //   runs/<owner>__<name>/scout_report.json
 //   runs/repo_screening.json           every candidate + decision + reason (put this in the report)
 //
+// Screen specific projects with exactly the same checks (e.g. ones found outside the search):
+//   node --env-file=.env fetch_repos.js --repo stylelint/stylelint --repo maplibre/maplibre-gl-js
+// They are logged with "source": "manual (--repo)".
+//
 // Re-running RESUMES: projects already in runs/repo_screening.json are skipped (no API calls, no clone),
 // earlier accepted projects are kept and counted, and new results are added to the same log.
 
@@ -245,26 +249,50 @@ async function run() {
   log.candidates = log.candidates.filter((c) => c.decision); // drop an unfinished entry from an interrupted run
   const save = () => fs.writeFileSync(LOG_FILE, JSON.stringify(log, null, 2));
 
-  const candidates = await searchAll();
-  console.log(`\n${candidates.length} candidates found. Screening in order of stars...\n`);
+    // --repo owner/name (repeatable): screen only these projects, with the same checks as the search.
+  const manual = process.argv.flatMap((a, i, all) => (a === '--repo' && all[i + 1] ? [all[i + 1]] : []));
+  let candidates;
+  if (manual.length) {
+    candidates = [];
+    for (const full of manual) {
+      const prevEntry = decided.get(full);
+      if (prevEntry) { console.log(`${full}: already screened (${prevEntry.decision}${prevEntry.reason ? ': ' + prevEntry.reason : ''})`); continue; }
+      candidates.push({ ...(await gh(`https://api.github.com/repos/${full}`)), _manual: true });
+    }
+    console.log(`\nScreening ${candidates.length} project(s) given with --repo...\n`);
+  } else {
+    candidates = await searchAll();
+    console.log(`\n${candidates.length} candidates found. Screening in order of stars...\n`);
+  }
   let accepted = log.candidates.filter((c) => c.decision === 'accepted').length;
   let totalFunctions = log.candidates.filter((c) => c.decision === 'accepted').reduce((s, c) => s + (c.qualifying || 0), 0);
   if (prev) console.log(`Resuming: ${decided.size} projects already screened (${accepted} accepted, ${totalFunctions} functions). They are skipped.\n`);
 
   for (const repo of candidates) {
-    if (accepted >= MAX_ACCEPTED || totalFunctions >= TARGET_FUNCTIONS || log.candidates.length >= MAX_CHECKED) break;
+    if (!repo._manual && (accepted >= MAX_ACCEPTED || totalFunctions >= TARGET_FUNCTIONS || log.candidates.length >= MAX_CHECKED)) break;
     if (decided.has(repo.full_name)) continue; // screened in an earlier run
     const name = repo.full_name.replace('/', '__');
     const dest = path.join(REPO_OUT_DIR, name);
     const entry = {
       repo: repo.full_name, stars: repo.stargazers_count, language: repo.language,
       createdAt: repo.created_at, pushedAt: repo.pushed_at, url: repo.html_url,
+      source: repo._manual ? 'manual (--repo)' : 'GitHub search',
     };
     log.candidates.push(entry);
     process.stdout.write(`${repo.full_name} (${repo.stargazers_count}★) ... `);
     const reject = (reason) => { entry.decision = 'rejected'; entry.reason = reason; };
 
     try {
+      // 0. (--repo only) the same conditions the search query applies
+      if (repo._manual) {
+        const lang = String(repo.language || '').toLowerCase();
+        if (!LANGUAGES.includes(lang)) reject(`language is ${repo.language}`);
+        else if (repo.stargazers_count < MIN_STARS) reject(`only ${repo.stargazers_count} stars`);
+        else if (repo.archived || repo.fork) reject('archived or a fork');
+        else if (STRATEGY === 'mature' && !(repo.created_at < MATURE_CREATED_BEFORE)) reject(`created ${repo.created_at.slice(0, 10)} (not before ${MATURE_CREATED_BEFORE})`);
+        else if (!(repo.pushed_at > CUTOFF_DATE)) reject(`no push after ${CUTOFF_DATE}`);
+        if (entry.decision) { console.log(`rejected: ${entry.reason}`); continue; }
+      }
       // 1. test runner + not a monorepo (package.json)
       const tests = await checkPackage(repo);
       entry.tests = tests;

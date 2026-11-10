@@ -1,0 +1,449 @@
+{
+  "repo": "stylelint__stylelint",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1560,
+    "2_named": 967,
+    "3_nontrivial_5plus_lines_branch_or_loop": 630,
+    "4_post_cutoff": 74,
+    "5_no_ai_commit_trace": 74,
+    "6_has_doc_comment (scout: test coverage not checked)": 71
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 32,
+    "file": 26,
+    "library": 8,
+    "self_contained": 5
+  },
+  "qualifyingBeforeTestFilter": 71,
+  "functions": [
+    {
+      "file": "lib/cli.mjs",
+      "name": "buildParseArgsOption",
+      "line": 833,
+      "context": "project"
+    },
+    {
+      "file": "lib/cli.mjs",
+      "name": "normalizeFlagValue",
+      "line": 847,
+      "context": "project"
+    },
+    {
+      "file": "lib/isPathIgnored.mjs",
+      "name": "isMatchedByGlobs",
+      "line": 67,
+      "context": "file"
+    },
+    {
+      "file": "lib/formatters/terminalLink.mjs",
+      "name": "isHyperlinkSupported",
+      "line": 25,
+      "context": "library"
+    },
+    {
+      "file": "lib/formatters/wrapText.mjs",
+      "name": "breakWord",
+      "line": 13,
+      "context": "project"
+    },
+    {
+      "file": "lib/formatters/wrapText.mjs",
+      "name": "wrapText",
+      "line": 42,
+      "context": "project"
+    },
+    {
+      "file": "lib/testUtils/assertWritten.mjs",
+      "name": "assertWritten",
+      "line": 12,
+      "context": "project"
+    },
+    {
+      "file": "lib/testUtils/redirectModule.mjs",
+      "name": "redirectModule",
+      "line": 11,
+      "context": "library"
+    },
+    {
+      "file": "lib/testUtils/reporter.mjs",
+      "name": "describeFile",
+      "line": 104,
+      "context": "file"
+    },
+    {
+      "file": "lib/testUtils/reporter.mjs",
+      "name": "describeCounts",
+      "line": 115,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/testUtils/reporter.mjs",
+      "name": "describeError",
+      "line": 129,
+      "context": "file"
+    },
+    {
+      "file": "lib/testUtils/stripIndent.mjs",
+      "name": "stripIndent",
+      "line": 11,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/cleanRaws.mjs",
+      "name": "cleanRaws",
+      "line": 10,
+      "context": "library"
+    },
+    {
+      "file": "lib/utils/createDebug.mjs",
+      "name": "createDebug",
+      "line": 14,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/createStyleText.mjs",
+      "name": "createStyleText",
+      "line": 12,
+      "context": "library"
+    },
+    {
+      "file": "lib/utils/getColumnWidth.mjs",
+      "name": "getColumnWidth",
+      "line": 12,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/getCustomPropertyValues.mjs",
+      "name": "getCustomPropertyValues",
+      "line": 17,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/getStringWidth.mjs",
+      "name": "getGraphemeWidth",
+      "line": 95,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/getStringWidth.mjs",
+      "name": "getStringWidth",
+      "line": 110,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/isRootEmbeddedInSomeReferenceRoots.mjs",
+      "name": "isRootEmbeddedInSomeReferenceRoots",
+      "line": 13,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/levenshteinDistance.mjs",
+      "name": "levenshteinDistance",
+      "line": 10,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/utils/memoizeForReferenceRoots.mjs",
+      "name": "memoizeForReferenceRoots",
+      "line": 15,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/parseValue.mjs",
+      "name": "parseValue",
+      "line": 9,
+      "context": "library"
+    },
+    {
+      "file": "lib/utils/ReferenceRootsCache.mjs",
+      "name": "getRoots",
+      "line": 37,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/ReferenceRootsCache.mjs",
+      "name": "parseReferenceFile",
+      "line": 91,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/ReferenceRootsCache.mjs",
+      "name": "getUnchangedRoots",
+      "line": 129,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/setRuleSelector.mjs",
+      "name": "setRuleSelector",
+      "line": 10,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "getSubstitutedValue",
+      "line": 63,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "substituteVarFunctionsRecursive",
+      "line": 81,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "substituteVarFunction",
+      "line": 121,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "getSubstitutableValues",
+      "line": 159,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "findVarFunctions",
+      "line": 191,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "spliceTokens",
+      "line": 216,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/substituteVarFunctions.mjs",
+      "name": "getCustomPropertyName",
+      "line": 256,
+      "context": "project"
+    },
+    {
+      "file": "lib/utils/validateGlobbyOptions.mjs",
+      "name": "validateGlobbyOptions",
+      "line": 20,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "findCachedMismatch",
+      "line": 185,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "getMatchingDeclaredValues",
+      "line": 219,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "setMatchingDeclaredValues",
+      "line": 232,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "addRepresentativeValues",
+      "line": 256,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "getSubstitutableValues",
+      "line": 298,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "findSubstitutedMismatch",
+      "line": 353,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "getRepresentativeValues",
+      "line": 618,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "getRepresentativeValuesOfTerm",
+      "line": 632,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+      "name": "parseSyntax",
+      "line": 690,
+      "context": "library"
+    },
+    {
+      "file": "lib/rules/function-no-unknown/index.mjs",
+      "name": "getKnownFunctions",
+      "line": 94,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/function-no-unknown/index.mjs",
+      "name": "getFunctionNames",
+      "line": 120,
+      "context": "library"
+    },
+    {
+      "file": "lib/rules/property-layout-mappings/index.mjs",
+      "name": "getComponentValueNodes",
+      "line": 388,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/property-layout-mappings/index.mjs",
+      "name": "getValueBySide",
+      "line": 403,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/rules/property-layout-mappings/index.mjs",
+      "name": "getAxisValue",
+      "line": 417,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "checkContainerArguments",
+      "line": 176,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "enter",
+      "line": 229,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "hasArgumentCombinator",
+      "line": 249,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "checkTopLevelSelector",
+      "line": 267,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "isInvalidSubPseudoElement",
+      "line": 309,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "checkDirPseudoClasses",
+      "line": 323,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-invalid/index.mjs",
+      "name": "enter",
+      "line": 328,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "checkUnrepresentablePseudoElements",
+      "line": 141,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "findUnrepresentableNestingSelector",
+      "line": 186,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "checkShadow",
+      "line": 220,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "checkPseudoClassingPseudoElements",
+      "line": 278,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "checkApplicableElements",
+      "line": 315,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "getPseudoClassAncestors",
+      "line": 368,
+      "context": "library"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "findCompoundFeatureSibling",
+      "line": 399,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "isFeatureSelector",
+      "line": 427,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/selector-no-unmatchable/index.mjs",
+      "name": "getHtmlTypeSelectorName",
+      "line": 441,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+      "name": "findCachedFragments",
+      "line": 215,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+      "name": "findCalcValues",
+      "line": 278,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+      "name": "enter",
+      "line": 287,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+      "name": "addEnclosingFunctions",
+      "line": 333,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+      "name": "withSourceRanges",
+      "line": 355,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+      "name": "getDeclaredCustomPropertyValues",
+      "line": 376,
+      "context": "project"
+    }
+  ]
+}

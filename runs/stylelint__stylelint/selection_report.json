@@ -1,0 +1,25 @@
+{
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1535,
+    "2_named": 944,
+    "3_nontrivial_5plus_lines_branch_or_loop": 620,
+    "4_post_cutoff": 67,
+    "5_no_ai_commit_trace": 67,
+    "6_executed_by_passing_test": 66,
+    "7_has_doc_comment": 64,
+    "8_measured_by_cts_analyzer": 64
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 30,
+    "file": 23,
+    "library": 7,
+    "self_contained": 4
+  },
+  "eligible": 64,
+  "selected": 64,
+  "decisionGate": "Add up \"eligible\" over all repos of the post-cutoff set: need >= 100 in total (about 150 to leave room for failures)."
+}

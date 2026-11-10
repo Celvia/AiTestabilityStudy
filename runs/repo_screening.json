@@ -8,6 +8,10 @@
     {
       "date": "2026-11-10T05:00:51.455Z",
       "maxPages": 33
+    },
+    {
+      "date": "2026-11-10T07:08:35.591Z",
+      "maxPages": 33
     }
   ],
   "strategy": "mature",
@@ -6584,12 +6588,71 @@
       "decision": "accepted",
       "localPath": "repos\\react-grid-layout__react-grid-layout",
       "config": "config.react-grid-layout__react-grid-layout.json"
+    },
+    {
+      "repo": "stylelint/stylelint",
+      "stars": 11546,
+      "language": "JavaScript",
+      "createdAt": "2014-12-04T16:25:23Z",
+      "pushedAt": "2026-11-07T09:26:39Z",
+      "url": "https://github.com/stylelint/stylelint",
+      "source": "manual (--repo)",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node scripts/test.mjs",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 92,
+      "botCommitsIgnored": 83,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "qualifying": 71,
+      "stages": {
+        "1_functions_with_block_body": 1560,
+        "2_named": 967,
+        "3_nontrivial_5plus_lines_branch_or_loop": 630,
+        "4_post_cutoff": 74,
+        "5_no_ai_commit_trace": 74,
+        "6_has_doc_comment (scout: test coverage not checked)": 71
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\stylelint__stylelint",
+      "config": "config.stylelint__stylelint.json"
+    },
+    {
+      "repo": "maplibre/maplibre-gl-js",
+      "stars": 12052,
+      "language": "TypeScript",
+      "createdAt": "2020-12-08T22:42:56Z",
+      "pushedAt": "2026-11-09T21:52:22Z",
+      "url": "https://github.com/maplibre/maplibre-gl-js",
+      "source": "manual (--repo)",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "run-p lint lint-css test-render test-unit test-integration test-build",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 308,
+      "botCommitsIgnored": 315,
+      "aiCommits": 35,
+      "aiRatio": 0.114,
+      "decision": "rejected",
+      "reason": "35/308 commits since 2026-08-01 have an AI co-author or bot author"
     }
   ],
   "summary": {
-    "accepted": 10,
-    "totalScoutFunctions": 231,
-    "rejected": 371,
+    "accepted": 11,
+    "totalScoutFunctions": 302,
+    "rejected": 372,
     "error": 2
   }
 }

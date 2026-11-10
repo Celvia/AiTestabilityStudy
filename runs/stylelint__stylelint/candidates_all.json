@@ -1,0 +1,3674 @@
+[
+ {
+  "id": "lib_cli.mjs_833_buildParseArgsOption",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/cli.mjs",
+  "fileHash": "8d128a5319b18f2841f1c7faf40bf242d9a5edee",
+  "name": "buildParseArgsOption",
+  "line": 833,
+  "endLine": 840,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 21135,
+  "fnEnd": 21482,
+  "bodyStart": 21171,
+  "bodyEnd": 21482,
+  "sigText": "function buildParseArgsOption(flag)",
+  "doc": "@param {Flag} flag\n@returns {ParseArgsOption}",
+  "bodyText": "{\n\treturn {\n\t\t// A flag with an optional value is declared boolean, as a string option would take the next argument as its value.\n\t\ttype: flag.type === 'boolean' || flag.optionalValue ? 'boolean' : 'string',\n\t\t...(flag.multiple && { multiple: true }),\n\t\t...(isString(flag.short) && { short: flag.short }),\n\t};\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9032,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790333503,
+   "maxTime": 1790333503,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_cli.mjs_847_normalizeFlagValue",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/cli.mjs",
+  "fileHash": "8d128a5319b18f2841f1c7faf40bf242d9a5edee",
+  "name": "normalizeFlagValue",
+  "line": 847,
+  "endLine": 867,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 21695,
+  "fnEnd": 22350,
+  "bodyStart": 21736,
+  "bodyEnd": 22350,
+  "sigText": "function normalizeFlagValue(flag, value)",
+  "doc": "@param {Flag} flag\n@param {string | boolean | (string | boolean)[] | undefined} value The value parseArgs holds for the flag, if any.\n@returns {string | number | boolean | string[] | undefined}",
+  "bodyText": "{\n\tif (value === undefined) {\n\t\treturn flag.multiple ? [] : flag.default;\n\t}\n\n\tif (Array.isArray(value)) {\n\t\treturn value.map((entry) => normalizeFlagValue(flag, entry)).filter(isString);\n\t}\n\n\tif (flag.type === 'boolean') {\n\t\t// An inline value, as in `--cache=false`, stays a string so that `main()` can report it.\n\t\treturn value;\n\t}\n\n\tif (value === true) {\n\t\t// A flag given without a value has the empty string when its value is optional, as in a bare `--fix`, and no value otherwise.\n\t\treturn flag.optionalValue ? '' : undefined;\n\t}\n\n\treturn flag.type === 'number' && isString(value) ? Number(value) : value;\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 9,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.8598,
+   "er": 1,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4286,
+   "BC_score": 8,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790333503,
+   "maxTime": 1790333503,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_isPathIgnored.mjs_67_isMatchedByGlobs",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/isPathIgnored.mjs",
+  "fileHash": "87b87577c2ff45403af759284277ef712c2e1cdc",
+  "name": "isMatchedByGlobs",
+  "line": 67,
+  "endLine": 78,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1880,
+  "fnEnd": 2233,
+  "bodyStart": 1923,
+  "bodyEnd": 2233,
+  "sigText": "function isMatchedByGlobs(filePath, globs)",
+  "doc": "Whether the path matches the globs as a list: a negated glob removes a match\nmade by an earlier glob, a later glob restores it, and a list of only negated\nglobs matches every path that none of them excludes.\n\n@param {string} filePath\n@param {string[]} globs\n@returns {boolean}",
+  "bodyText": "{\n\tif (globs.length === 0) return false;\n\n\t// picomatch matches a negated glob against the paths it keeps\n\treturn globs.reduce(\n\t\t(matched, glob) =>\n\t\t\tisNegatedGlob(glob)\n\t\t\t\t? matched && picomatch.isMatch(filePath, glob)\n\t\t\t\t: matched || picomatch.isMatch(filePath, glob),\n\t\tglobs.every(isNegatedGlob),\n\t);\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 2,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8906,
+   "er": 1,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790334689,
+   "maxTime": 1790334689,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_formatters_terminalLink.mjs_25_isHyperlinkSupported",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/formatters/terminalLink.mjs",
+  "fileHash": "d6f91dc6912ba746ccb0e9ef97c02ec4e74b6f89",
+  "name": "isHyperlinkSupported",
+  "line": 25,
+  "endLine": 33,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 441,
+  "fnEnd": 669,
+  "bodyStart": 473,
+  "bodyEnd": 669,
+  "sigText": "function isHyperlinkSupported()",
+  "doc": "@returns {boolean}",
+  "bodyText": "{\n\tif (!process.stdout.isTTY) return false;\n\n\tif ('CI' in process.env) return false;\n\n\tif (process.platform === 'win32') return 'WT_SESSION' in process.env;\n\n\treturn process.env.TERM !== 'dumb';\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 5,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8639,
+   "er": 1,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790748883,
+   "maxTime": 1790748883,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_formatters_wrapText.mjs_13_breakWord",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/formatters/wrapText.mjs",
+  "fileHash": "82f22253a26dadac268cc6d6e836e7a84237947c",
+  "name": "breakWord",
+  "line": 13,
+  "endLine": 33,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 497,
+  "fnEnd": 1044,
+  "bodyStart": 529,
+  "bodyEnd": 1044,
+  "sigText": "function breakWord(word, width)",
+  "doc": "Split a word wider than `width` into the widest head that fits and the rest,\npreferring to break after the last of the `BREAK_CHARACTERS` in that head.\n@param {string} word\n@param {number} width\n@returns {[string, string]}",
+  "bodyText": "{\n\tlet head = '';\n\tlet headWidth = 0;\n\tlet breakLength = 0;\n\n\tfor (const grapheme of segmentGraphemes(word)) {\n\t\tconst graphemeWidth = getGraphemeWidth(grapheme);\n\n\t\tif (head !== '' && headWidth + graphemeWidth > width) break;\n\n\t\thead += grapheme;\n\t\theadWidth += graphemeWidth;\n\n\t\t// Avoid a line of only the break character\n\t\tif (BREAK_CHARACTERS.has(grapheme) && head !== grapheme) breakLength = head.length;\n\t}\n\n\tif (breakLength > 0) head = head.slice(0, breakLength);\n\n\treturn [head, word.slice(head.length)];\n}",
+  "metrics": {
+   "sloc": 14,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.8593,
+   "er": 1,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788930058,
+   "maxTime": 1788930058,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_formatters_wrapText.mjs_42_wrapText",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/formatters/wrapText.mjs",
+  "fileHash": "82f22253a26dadac268cc6d6e836e7a84237947c",
+  "name": "wrapText",
+  "line": 42,
+  "endLine": 72,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1285,
+  "fnEnd": 1876,
+  "bodyStart": 1316,
+  "bodyEnd": 1876,
+  "sigText": "export default function wrapText(text, width)",
+  "doc": "Wrap `text` into lines no wider than `width` terminal columns.\nLines break at spaces, and a word wider than `width` breaks within itself.\n@param {string} text\n@param {number} width\n@returns {string[]}",
+  "bodyText": "{\n\tif (getStringWidth(text) <= width) return [text];\n\n\t/** @type {string[]} */\n\tconst lines = [];\n\tlet line = '';\n\n\tfor (const word of text.split(' ')) {\n\t\tconst candidate = line === '' ? word : `${line} ${word}`;\n\n\t\tif (getStringWidth(candidate) <= width) {\n\t\t\tline = candidate;\n\t\t\tcontinue;\n\t\t}\n\n\t\tif (line !== '') lines.push(line.trimEnd());\n\n\t\tline = word;\n\n\t\twhile (getStringWidth(line) > width) {\n\t\t\tconst [head, rest] = breakWord(line, width);\n\n\t\t\tlines.push(head);\n\t\t\tline = rest;\n\t\t}\n\t}\n\n\tif (line !== '') lines.push(line.trimEnd());\n\n\treturn lines;\n}",
+  "metrics": {
+   "sloc": 21,
+   "cc": 8,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.8724,
+   "er": 1,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788930058,
+   "maxTime": 1788930058,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/formatters/__tests__/wrapText.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_cleanRaws.mjs_10_cleanRaws",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/cleanRaws.mjs",
+  "fileHash": "e1366edfaea3f6f889cb8884a56f6adf1140d7b2",
+  "name": "cleanRaws",
+  "line": 10,
+  "endLine": 39,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 274,
+  "fnEnd": 913,
+  "bodyStart": 322,
+  "bodyEnd": 913,
+  "sigText": "export default function cleanRaws(raw, customProperty = false)",
+  "doc": "Remove comments and insignificant trailing whitespace the way PostCSS does.\n\n@param {string} raw\n@param {boolean} [customProperty]\n@returns {string}",
+  "bodyText": "{\n\tconst tokens = tokenize({ css: raw }).slice(0, -1); // trim trailing EOF\n\tlet value = '';\n\tlet last = '';\n\n\ttokens.forEach((token, i) => {\n\t\tif (isTokenWhitespace(token) && i === tokens.length - 1 && !customProperty) {\n\t\t\treturn;\n\t\t}\n\n\t\tif (isTokenComment(token)) {\n\t\t\tconst prev = tokens[i - 1];\n\t\t\tconst next = tokens[i + 1];\n\n\t\t\tif (!prev || !next) return;\n\n\t\t\tif (!isTokenWhitespace(prev) && !isTokenWhitespace(next) && last !== ',') {\n\t\t\t\tvalue += token[1];\n\t\t\t\tlast = token[1].slice(-1);\n\t\t\t}\n\n\t\t\treturn;\n\t\t}\n\n\t\tvalue += token[1];\n\t\tlast = token[1].slice(-1);\n\t});\n\n\treturn value;\n}",
+  "metrics": {
+   "sloc": 23,
+   "cc": 10,
+   "params": 2
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 5,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8214,
+   "er": 1,
+   "C_norm": 0.7222,
+   "C_score": 0.5,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3214,
+   "BC_score": 9.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793963218,
+   "maxTime": 1793963218,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/cleanRaws.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_createDebug.mjs_14_createDebug",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/createDebug.mjs",
+  "fileHash": "e2e39b9d41d43e9c801d3f257eae424f87adf319",
+  "name": "createDebug",
+  "line": 14,
+  "endLine": 20,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 443,
+  "fnEnd": 608,
+  "bodyStart": 475,
+  "bodyEnd": 608,
+  "sigText": "export default function createDebug(namespace)",
+  "doc": "Create a function that writes a message to stderr, prefixed with the namespace,\nwhen the `DEBUG` environment variable enables that namespace.\n\n`DEBUG` holds a comma- or space-separated list of namespaces.\nA trailing `*` matches any suffix, e.g. `DEBUG=stylelint:*`.\n\n@param {string} namespace\n@returns {(message: string) => void}",
+  "bodyText": "{\n\tif (!isEnabled(namespace)) return () => {};\n\n\treturn (message) => {\n\t\tprocess.stderr.write(`${namespace} ${message}${EOL}`);\n\t};\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 2,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7725,
+   "er": 1,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.142857143
+  },
+  "blame": {
+   "minTime": 1790579730,
+   "maxTime": 1790579730,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/createDebug.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_createStyleText.mjs_12_createStyleText",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/createStyleText.mjs",
+  "fileHash": "2e8021bf9260ecce9a601d2b488544ff69d3b4da",
+  "name": "createStyleText",
+  "line": 12,
+  "endLine": 19,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 242,
+  "fnEnd": 518,
+  "bodyStart": 274,
+  "bodyEnd": 518,
+  "sigText": "export default function createStyleText(color)",
+  "doc": "@param {boolean} [color]\n@returns {StyleText}",
+  "bodyText": "{\n\tif (color === false) {\n\t\treturn (_format, text) => text;\n\t}\n\n\t// Force color when it's on, otherwise let Node.js detect whether the terminal supports it\n\treturn (format, text) => styleText(format, text, { validateStream: color !== true });\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9496,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790579276,
+   "maxTime": 1790579276,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_getColumnWidth.mjs_12_getColumnWidth",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/getColumnWidth.mjs",
+  "fileHash": "cd8f01d506c6380576845fdf3c09adca52fbd608",
+  "name": "getColumnWidth",
+  "line": 12,
+  "endLine": 20,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 443,
+  "fnEnd": 626,
+  "bodyStart": 478,
+  "bodyEnd": 626,
+  "sigText": "export default function getColumnWidth(rows, key)",
+  "doc": "Get the terminal columns of the widest `key` cell in `rows`.\nCells repeat across rows (severity symbols, rule names, message texts), so each distinct cell is measured once.\nA column is never narrower than one, so an empty cell still separates its neighbours.\n@template {string} K\n@param {Record<K, string>[]} rows\n@param {K} key\n@returns {number}",
+  "bodyText": "{\n\tlet width = 1;\n\n\tfor (const cell of new Set(rows.map((row) => row[key]))) {\n\t\twidth = Math.max(width, getStringWidth(cell));\n\t}\n\n\treturn width;\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9655,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788930058,
+   "maxTime": 1788930058,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/getColumnWidth.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_getCustomPropertyValues.mjs_17_getCustomPropertyValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/getCustomPropertyValues.mjs",
+  "fileHash": "93b9f2c18f009c5ee681fd2603c27a624747e4dd",
+  "name": "getCustomPropertyValues",
+  "line": 17,
+  "endLine": 38,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 670,
+  "fnEnd": 1180,
+  "bodyStart": 710,
+  "bodyEnd": 1180,
+  "sigText": "export default function getCustomPropertyValues(roots)",
+  "doc": "Collect the values of each custom property in the given roots, in source order, including\nthe initial values of custom properties defined using `@property`\n\n@param {import('postcss').Root[]} roots\n@returns {Map<string, string[]>}",
+  "bodyText": "{\n\t/** @type {Map<string, string[]>} */\n\tconst valuesByName = new Map();\n\n\tfor (const root of roots) {\n\t\troot.walkDecls((decl) => {\n\t\t\tconst names = isInitialValueDescriptor(decl)\n\t\t\t\t? getCustomPropertyNames(decl.parent)\n\t\t\t\t: [decl.prop];\n\n\t\t\tfor (const name of names) {\n\t\t\t\tif (!isCustomProperty(name)) continue;\n\n\t\t\t\tconst values = getOrInsertComputed(valuesByName, name, () => []);\n\n\t\t\t\tvalues.push(getDeclarationValue(decl));\n\t\t\t}\n\t\t});\n\t}\n\n\treturn valuesByName;\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 4
+   }
+  },
+  "human": {
+   "cts": 0.826,
+   "er": 1,
+   "C_norm": 0.4333,
+   "C_score": -2.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_getStringWidth.mjs_95_getGraphemeWidth",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/getStringWidth.mjs",
+  "fileHash": "170f5bfa4c4c5ffd86c8adc419d64dd1ee615cce",
+  "name": "getGraphemeWidth",
+  "line": 95,
+  "endLine": 103,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3173,
+  "fnEnd": 3417,
+  "bodyStart": 3209,
+  "bodyEnd": 3417,
+  "sigText": "export function getGraphemeWidth(grapheme)",
+  "doc": "Get the number of terminal columns a grapheme cluster takes up.\n@param {string} grapheme\n@returns {number}",
+  "bodyText": "{\n\tconst baseCharacter = [...grapheme].find(isPrintableCharacter);\n\n\tif (baseCharacter === undefined) return 0;\n\n\tif (EMOJI_PATTERN.test(grapheme)) return 2;\n\n\treturn isWideCharacter(baseCharacter) ? 2 : 1;\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9235,
+   "er": 1,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788930058,
+   "maxTime": 1788930058,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_getStringWidth.mjs_110_getStringWidth",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/getStringWidth.mjs",
+  "fileHash": "170f5bfa4c4c5ffd86c8adc419d64dd1ee615cce",
+  "name": "getStringWidth",
+  "line": 110,
+  "endLine": 127,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3613,
+  "fnEnd": 4116,
+  "bodyStart": 3643,
+  "bodyEnd": 4116,
+  "sigText": "export default function getStringWidth(text)",
+  "doc": "Originally modelled on https://github.com/sindresorhus/string-width/blob/64dc20cddd374df0ff43ba3469491ae98cf0cdfc/index.js\n@param {string} text\n@returns {number}",
+  "bodyText": "{\n\tif (isPrintableAscii(text)) return text.length;\n\n\tconst visibleText = stripVTControlCharacters(text);\n\n\tif (isPrintableAscii(visibleText)) return visibleText.length;\n\n\t// A single code point is always one grapheme cluster, so it needs no segmenter\n\tif (SINGLE_CODE_POINT_PATTERN.test(visibleText)) return getGraphemeWidth(visibleText);\n\n\tlet width = 0;\n\n\tfor (const grapheme of segmentGraphemes(visibleText)) {\n\t\twidth += getGraphemeWidth(grapheme);\n\t}\n\n\treturn width;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 6,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8591,
+   "er": 1,
+   "C_norm": 0.7111,
+   "C_score": 0.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788930058,
+   "maxTime": 1788930058,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/getStringWidth.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_isRootEmbeddedInSomeReferenceRoots.mjs_13_isRootEmbeddedInSomeReferenceRoots",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/isRootEmbeddedInSomeReferenceRoots.mjs",
+  "fileHash": "fa9b9c4079df55f636af7a35bc9a478e9e1442f5",
+  "name": "isRootEmbeddedInSomeReferenceRoots",
+  "line": 13,
+  "endLine": 39,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 283,
+  "fnEnd": 927,
+  "bodyStart": 349,
+  "bodyEnd": 927,
+  "sigText": "export default function isRootEmbeddedInSomeReferenceRoots(root, referenceRoots)",
+  "doc": "Check whether a root is embedded in some reference roots.\n\n@param {Root} root\n@param {Root[]} referenceRoots\n@returns {boolean}",
+  "bodyText": "{\n\tconst rootFile = getFile(root);\n\n\tif (!rootFile) return false;\n\n\tfor (const referenceRoot of referenceRoots) {\n\t\tif (getFile(referenceRoot) === rootFile) return true;\n\n\t\tlet referenceFiles = cache.get(referenceRoot);\n\n\t\tif (!referenceFiles) {\n\t\t\treferenceFiles = new Set();\n\n\t\t\treferenceRoot.walk((childNode) => {\n\t\t\t\tconst referenceFile = getFile(childNode);\n\n\t\t\t\tif (referenceFile) /** @type {Set<string>} */ (referenceFiles).add(referenceFile);\n\t\t\t});\n\n\t\t\tcache.set(referenceRoot, referenceFiles);\n\t\t}\n\n\t\tif (referenceFiles.has(rootFile)) return true;\n\t}\n\n\treturn false;\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7358,
+   "er": 1,
+   "C_norm": 0.9444,
+   "C_score": 2.5,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.074074074
+  },
+  "blame": {
+   "minTime": 1793706855,
+   "maxTime": 1793706855,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/isRootEmbeddedInSomeReferenceRoots.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_levenshteinDistance.mjs_10_levenshteinDistance",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/levenshteinDistance.mjs",
+  "fileHash": "1bfd0da1625d8d533e49773dad14da720c009af2",
+  "name": "levenshteinDistance",
+  "line": 10,
+  "endLine": 35,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 308,
+  "fnEnd": 1027,
+  "bodyStart": 343,
+  "bodyEnd": 1027,
+  "sigText": "export default function levenshteinDistance(a, b)",
+  "doc": "Compute the Levenshtein distance between two strings: the minimum number of\nsingle-character insertions, deletions, and substitutions that turn one into\nthe other. Characters are compared as UTF-16 code units.\n\n@param {string} a\n@param {string} b\n@returns {number}",
+  "bodyText": "{\n\t// Each entry holds the distance from the current prefix of `a` to a non-empty\n\t// prefix of `b`. The row is updated in place, one character of `a` at a time.\n\tconst row = Array.from({ length: b.length }, (_, index) => index + 1);\n\n\tlet distance = b.length;\n\n\tfor (let i = 1; i <= a.length; i++) {\n\t\tconst code = a.charCodeAt(i - 1);\n\t\tlet diagonal = i - 1;\n\t\tlet left = i;\n\n\t\tfor (const [index, above] of row.entries()) {\n\t\t\tconst substitutionCost = code === b.charCodeAt(index) ? 0 : 1;\n\t\t\tconst current = Math.min(above + 1, left + 1, diagonal + substitutionCost);\n\n\t\t\trow[index] = current;\n\t\t\tdiagonal = above;\n\t\t\tleft = current;\n\t\t}\n\n\t\tdistance = left;\n\t}\n\n\treturn distance;\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9643,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788937119,
+   "maxTime": 1788937119,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/levenshteinDistance.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_memoizeForReferenceRoots.mjs_15_memoizeForReferenceRoots",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/memoizeForReferenceRoots.mjs",
+  "fileHash": "fcf9dc785fc9266e6b19bd99382a4d0d8c9d97e1",
+  "name": "memoizeForReferenceRoots",
+  "line": 15,
+  "endLine": 22,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 562,
+  "fnEnd": 827,
+  "bodyStart": 605,
+  "bodyEnd": 827,
+  "sigText": "export default function memoizeForReferenceRoots(compute)",
+  "doc": "`compute` over the reference roots, run once as they're shared across linted files, then over\nthe root, afresh as it isn't, in source order. The root is left out when a reference root\nalready embeds it, as its position there is more representative.\n\n@template V\n@param {(root: Root) => V} compute\n@returns {(root: Root, referenceRoots: Root[]) => V[]}",
+  "bodyText": "{\n\tconst memoized = memoize(compute);\n\n\treturn (root, referenceRoots) =>\n\t\tisRootEmbeddedInSomeReferenceRoots(root, referenceRoots)\n\t\t\t? referenceRoots.map(memoized)\n\t\t\t: [...referenceRoots.map(memoized), compute(root)];\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.9254,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792346492,
+   "maxTime": 1793706855,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "lib/utils/__tests__/memoizeForReferenceRoots.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_parseValue.mjs_9_parseValue",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/parseValue.mjs",
+  "fileHash": "0abdf848e0300a65d1838f10f3ece42bc9fc91eb",
+  "name": "parseValue",
+  "line": 9,
+  "endLine": 17,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 245,
+  "fnEnd": 436,
+  "bodyStart": 272,
+  "bodyEnd": 436,
+  "sigText": "export default function parseValue(value)",
+  "doc": "Parse a value with csstree, with the positions of its nodes\n\n@param {string} value\n@returns {import('css-tree').CssNode | undefined} `undefined` when the value can't be parsed",
+  "bodyText": "{\n\ttry {\n\t\treturn parse(value, { context: 'value', positions: true });\n\t} catch (error) {\n\t\tif (error instanceof SyntaxError) return undefined;\n\n\t\tthrow error;\n\t}\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 2,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9292,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791714742,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "lib/utils/__tests__/parseValue.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_ReferenceRootsCache.mjs_37_getRoots",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/ReferenceRootsCache.mjs",
+  "fileHash": "11aa1a27c07c908d9be00cf43193eca8a8ab3110",
+  "name": "getRoots",
+  "line": 37,
+  "endLine": 50,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 1267,
+  "fnEnd": 1705,
+  "bodyStart": 1296,
+  "bodyEnd": 1705,
+  "sigText": "async getRoots(entries = [])",
+  "doc": "Every reference file's roots, as the same array while none changes, so that rules can key\ncaches on it\n\n@param {ResolvedReferenceFiles} [entries]\n@returns {Promise<Root[]>}",
+  "bodyText": "{\n\t\tconst rootsOfFiles = await Promise.all(\n\t\t\tentries.flatMap((entry) => entry.files.map((file) => this.#getRootsOfFile(entry, file))),\n\t\t);\n\t\tconst roots = rootsOfFiles.flat();\n\t\tconst key = JSON.stringify(entries.map((entry) => entry.files));\n\t\tconst cached = this.#rootsByFiles.get(key);\n\n\t\tif (cached && arrayEqual(cached, roots)) return cached;\n\n\t\tthis.#rootsByFiles.set(key, roots);\n\n\t\treturn roots;\n\t}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7541,
+   "er": 0,
+   "C_norm": 0.8333,
+   "C_score": 1.5,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792346492,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_ReferenceRootsCache.mjs_91_parseReferenceFile",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/ReferenceRootsCache.mjs",
+  "fileHash": "11aa1a27c07c908d9be00cf43193eca8a8ab3110",
+  "name": "parseReferenceFile",
+  "line": 91,
+  "endLine": 102,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 2653,
+  "fnEnd": 3190,
+  "bodyStart": 2700,
+  "bodyEnd": 3190,
+  "sigText": "async function parseReferenceFile(entry, file)",
+  "doc": "@param {ResolvedReferenceFiles[number]} entry\n@param {string} file\n@returns {Promise<ParsedReferenceFile>}",
+  "bodyText": "{\n\t// Read after `stat`, so that an edit in between fails the next check rather than passing it\n\tconst fileMetadata = await getMetadata(file);\n\tconst { root, messages } = await getReferencePostcssResult(entry, file);\n\tconst dependencies = messages.filter(isDependencyMessage).map((message) => message.file);\n\n\treturn {\n\t\troots: isDocument(root) ? root.nodes : [root],\n\t\tfiles: [file, ...dependencies],\n\t\tmetadata: [fileMetadata, ...(await Promise.all(dependencies.map(getMetadata)))],\n\t};\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7668,
+   "er": 0,
+   "C_norm": 0.7333,
+   "C_score": 0.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0,
+   "AC_score": 5,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792346492,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_setRuleSelector.mjs_10_setRuleSelector",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/setRuleSelector.mjs",
+  "fileHash": "722b0535eedfd04b961c258dd90d3b58cc3d9dda",
+  "name": "setRuleSelector",
+  "line": 10,
+  "endLine": 22,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 207,
+  "fnEnd": 489,
+  "bodyStart": 252,
+  "bodyEnd": 489,
+  "sigText": "export default function setRuleSelector(ruleNode, selector)",
+  "doc": "@param {Rule} ruleNode\n@param {string} selector\n@returns {Rule} The rule that was passed in.",
+  "bodyText": "{\n\tconst raws = ruleNode.raws;\n\n\tif (raws.selector) {\n\t\truleNode.selector = cleanRaws(selector);\n\t\traws.selector.value = ruleNode.selector;\n\t\traws.selector.raw = selector;\n\t} else {\n\t\truleNode.selector = selector;\n\t}\n\n\treturn ruleNode;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9655,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2.5,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793815357,
+   "maxTime": 1793963218,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "lib/utils/__tests__/setRuleSelector.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_63_getSubstitutedValue",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "getSubstitutedValue",
+  "line": 63,
+  "endLine": 73,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2213,
+  "fnEnd": 2559,
+  "bodyStart": 2295,
+  "bodyEnd": 2559,
+  "sigText": "export function getSubstitutedValue(value, substitutions, start = 0, end = value.length)",
+  "doc": "Get the text of a value, or a range of it, with its `var()`s substituted\n\n@param {string} value\n@param {VarFunctionSubstitution[]} substitutions - those within the range\n@param {number} [start]\n@param {number} [end]\n@returns {string}",
+  "bodyText": "{\n\tlet substitutedValue = '';\n\tlet index = start;\n\n\tfor (const substitution of substitutions) {\n\t\tsubstitutedValue += value.slice(index, substitution.start) + substitution.value;\n\t\tindex = substitution.end;\n\t}\n\n\treturn substitutedValue + value.slice(index, end);\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 2,
+   "params": 4
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9898,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791450809,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/substituteVarFunctions.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_81_substituteVarFunctionsRecursive",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "substituteVarFunctionsRecursive",
+  "line": 81,
+  "endLine": 113,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2758,
+  "fnEnd": 3938,
+  "bodyStart": 2847,
+  "bodyEnd": 3938,
+  "sigText": "function substituteVarFunctionsRecursive(value, customPropertyValues, substitutingNames)",
+  "doc": "@param {string} value\n@param {Map<string, string[]>} customPropertyValues\n@param {string[]} substitutingNames - the custom properties up the chain\n@returns {SubstitutedValue[]}",
+  "bodyText": "{\n\tconst substitutedValuesByValue = getOrInsertComputed(\n\t\tsubstitutedValuesByCustomPropertyValues,\n\t\tcustomPropertyValues,\n\t\t() => new Map(),\n\t);\n\tconst cached = substitutedValuesByValue.get(value);\n\n\tif (cached) return cached;\n\n\tconst tokens = tokenize({ css: value }).filter((token) => !isTokenEOF(token));\n\tconst substitutionsOfVarFunctions = findVarFunctions(parseListOfComponentValues(tokens)).map(\n\t\t(varFunction) => substituteVarFunction(varFunction, customPropertyValues, substitutingNames),\n\t);\n\tconst combinationCount = substitutionsOfVarFunctions.reduce(\n\t\t(count, substitutions) => count * substitutions.length,\n\t\t1,\n\t);\n\tconst substitutedValues =\n\t\tcombinationCount > MAX_SUBSTITUTED_VALUES\n\t\t\t? []\n\t\t\t: getCombinations(substitutionsOfVarFunctions).map((substitutions) => ({\n\t\t\t\t\ttokens: spliceTokens(tokens, substitutions),\n\t\t\t\t\tsubstitutions,\n\t\t\t\t}));\n\n\t// Bounded, as the values of reference files are shared across linted files\n\tif (substitutedValuesByValue.size < MAX_CACHE_SIZE) {\n\t\tsubstitutedValuesByValue.set(value, substitutedValues);\n\t}\n\n\treturn substitutedValues;\n}",
+  "metrics": {
+   "sloc": 28,
+   "cc": 4,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 3,
+    "file": 7,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8023,
+   "er": 1,
+   "C_norm": 0.4778,
+   "C_score": -1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.3529,
+   "EL_score": 5.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_121_substituteVarFunction",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "substituteVarFunction",
+  "line": 121,
+  "endLine": 151,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4162,
+  "fnEnd": 4979,
+  "bodyStart": 4247,
+  "bodyEnd": 4979,
+  "sigText": "function substituteVarFunction(varFunction, customPropertyValues, substitutingNames)",
+  "doc": "@param {FunctionNode} varFunction\n@param {Map<string, string[]>} customPropertyValues\n@param {string[]} substitutingNames\n@returns {VarFunctionSubstitution[]} none when the `var()` can't be substituted",
+  "bodyText": "{\n\tconst name = getCustomPropertyName(varFunction);\n\n\tif (!name) return [];\n\n\tconst [start, end] = sourceIndices(varFunction);\n\n\t/** @type {VarFunctionSubstitution[]} */\n\tconst substitutions = [];\n\n\tfor (const value of getSubstitutableValues(name, customPropertyValues, substitutingNames)) {\n\t\tconst substitutedValues = substituteVarFunctionsRecursive(value, customPropertyValues, [\n\t\t\t...substitutingNames,\n\t\t\tname,\n\t\t]);\n\n\t\tif (substitutedValues.length === 0) return [];\n\n\t\tfor (const { tokens, substitutions: nestedSubstitutions } of substitutedValues) {\n\t\t\tsubstitutions.push({\n\t\t\t\tstart,\n\t\t\t\tend: end + 1,\n\t\t\t\tname,\n\t\t\t\tvalue: getSubstitutedValue(value, nestedSubstitutions),\n\t\t\t\ttokens,\n\t\t\t});\n\t\t}\n\t}\n\n\treturn substitutions;\n}",
+  "metrics": {
+   "sloc": 23,
+   "cc": 5,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8898,
+   "er": 1,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791617562,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_159_getSubstitutableValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "getSubstitutableValues",
+  "line": 159,
+  "endLine": 168,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5205,
+  "fnEnd": 5532,
+  "bodyStart": 5284,
+  "bodyEnd": 5532,
+  "sigText": "function getSubstitutableValues(name, customPropertyValues, substitutingNames)",
+  "doc": "@param {string} name\n@param {Map<string, string[]>} customPropertyValues\n@param {string[]} substitutingNames\n@returns {Set<string>} the distinct values, none when the custom property can't be substituted",
+  "bodyText": "{\n\tif (substitutingNames.includes(name)) return new Set();\n\n\tconst values = customPropertyValues.get(name);\n\n\tif (values?.some(isCssWideKeyword)) return new Set();\n\n\t// A value declared twice would double the combinations\n\treturn new Set(values);\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9696,
+   "er": 1,
+   "C_norm": 0.9889,
+   "C_score": 2.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791714742,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_191_findVarFunctions",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "findVarFunctions",
+  "line": 191,
+  "endLine": 207,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6021,
+  "fnEnd": 6388,
+  "bodyStart": 6064,
+  "bodyEnd": 6388,
+  "sigText": "function findVarFunctions(componentValues)",
+  "doc": "The `var()`s, not looking within their arguments so fallbacks are ignored\n\n@param {ComponentValue[]} componentValues\n@returns {FunctionNode[]}",
+  "bodyText": "{\n\t/** @type {FunctionNode[]} */\n\tconst varFunctions = [];\n\n\twalk(\n\t\tcomponentValues,\n\t\t({ node, state }) => {\n\t\t\tif (!state || state.isWithinVarFunction || !isVarFunctionNode(node)) return;\n\n\t\t\tvarFunctions.push(node);\n\t\t\tstate.isWithinVarFunction = true;\n\t\t},\n\t\t{ isWithinVarFunction: false },\n\t);\n\n\treturn varFunctions;\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9034,
+   "er": 1,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791450809,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_216_spliceTokens",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "spliceTokens",
+  "line": 216,
+  "endLine": 240,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6602,
+  "fnEnd": 7359,
+  "bodyStart": 6647,
+  "bodyEnd": 7359,
+  "sigText": "function spliceTokens(tokens, substitutions)",
+  "doc": "Replace each `var()`'s tokens with its substituted tokens, at the `var()`'s source indices\n\n@param {CSSToken[]} tokens\n@param {VarFunctionSubstitution[]} substitutions\n@returns {CSSToken[]}",
+  "bodyText": "{\n\treturn tokens.flatMap((token) => {\n\t\tconst substitution = substitutions.find((varFunction) =>\n\t\t\tisWithinVarFunction(token, varFunction),\n\t\t);\n\n\t\tif (!substitution) return [token];\n\n\t\t// The var()'s other tokens are replaced along with its first\n\t\tif (token[2] !== substitution.start) return [];\n\n\t\tconst { start, end } = substitution;\n\t\t// Keep the substituted tokens from merging with their neighbours when stringified, e.g. `var(--foo)px`\n\t\t/** @type {CSSToken} */\n\t\tconst whitespace = [TokenType.Whitespace, ' ', start, end - 1, undefined];\n\n\t\treturn [\n\t\t\twhitespace,\n\t\t\t...substitution.tokens.map((substitutedToken) =>\n\t\t\t\twithSourceIndices(substitutedToken, start, end),\n\t\t\t),\n\t\t\twhitespace,\n\t\t];\n\t});\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9195,
+   "er": 1,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791450809,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_substituteVarFunctions.mjs_256_getCustomPropertyName",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/substituteVarFunctions.mjs",
+  "fileHash": "71110da4b19a1fbbbb5d97fbcfe9dfd573a203d1",
+  "name": "getCustomPropertyName",
+  "line": 256,
+  "endLine": 264,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7678,
+  "fnEnd": 7954,
+  "bodyStart": 7722,
+  "bodyEnd": 7954,
+  "sigText": "function getCustomPropertyName(varFunction)",
+  "doc": "@param {FunctionNode} varFunction\n@returns {string | undefined}",
+  "bodyText": "{\n\tconst firstNode = varFunction.value.find((node) => !isWhiteSpaceOrCommentNode(node));\n\n\tif (!isIdentNode(firstNode)) return undefined;\n\n\tconst name = firstNode.value[4].value;\n\n\treturn isCustomProperty(name) ? name : undefined;\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8893,
+   "er": 1,
+   "C_norm": 0.5444,
+   "C_score": -1.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791450809,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_utils_validateGlobbyOptions.mjs_20_validateGlobbyOptions",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/utils/validateGlobbyOptions.mjs",
+  "fileHash": "6ab00b9906e7a8555486f31d3b09a37beb1c3bfb",
+  "name": "validateGlobbyOptions",
+  "line": 20,
+  "endLine": 38,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 483,
+  "fnEnd": 1084,
+  "bodyStart": 529,
+  "bodyEnd": 1084,
+  "sigText": "export default function validateGlobbyOptions(globbyOptions)",
+  "doc": "Validate the `globbyOptions` linter option. Only a subset of globby's options\nis supported, and any other option throws rather than being silently ignored.\n\n@param {unknown} globbyOptions\n@returns {void}",
+  "bodyText": "{\n\tif (globbyOptions === undefined) return;\n\n\tif (!isPlainObject(globbyOptions)) {\n\t\tthrow new ConfigurationError(\n\t\t\t`Invalid globbyOptions configuration: expected an object. Got \"${globbyOptions}\".`,\n\t\t);\n\t}\n\n\tconst unknownOption = Object.keys(globbyOptions).find((name) => !supportedOptions.has(name));\n\n\tif (unknownOption) {\n\t\tconst names = [...supportedOptions].map((name) => `\"${name}\"`).join(', ');\n\n\t\tthrow new ConfigurationError(\n\t\t\t`Invalid globbyOptions configuration: unknown option \"${unknownOption}\". Supported options: ${names}.`,\n\t\t);\n\t}\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.7178,
+   "er": 1,
+   "C_norm": 0.5333,
+   "C_score": -1.2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790334689,
+   "maxTime": 1790334689,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "lib/utils/__tests__/validateGlobbyOptions.test.mjs"
+  ]
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_185_findCachedMismatch",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "findCachedMismatch",
+  "line": 185,
+  "endLine": 201,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 6747,
+  "fnEnd": 7130,
+  "bodyStart": 6764,
+  "bodyEnd": 7130,
+  "sigText": "const findCachedMismatch = (prop, value) =>",
+  "doc": "@param {string} prop\n@param {string} value\n@returns {OffsetRange | undefined}",
+  "bodyText": "{\n\t\t\tconst cacheKey = `${prop}:${value}`;\n\n\t\t\tif (validMatchesCache.has(cacheKey)) return undefined;\n\n\t\t\tconst mismatch = findMismatch(\n\t\t\t\tvalue,\n\t\t\t\ttypedCustomProperties.has(prop) ? getPrefixedPropName(prop) : prop,\n\t\t\t\tlexer,\n\t\t\t);\n\n\t\t\tif (!mismatch && validMatchesCache.size < MAX_CACHE_SIZE) {\n\t\t\t\tvalidMatchesCache.add(cacheKey);\n\t\t\t}\n\n\t\t\treturn mismatch;\n\t\t}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8634,
+   "er": 1,
+   "C_norm": 0.8,
+   "C_score": 1.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791617562,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_219_getMatchingDeclaredValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "getMatchingDeclaredValues",
+  "line": 219,
+  "endLine": 225,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 7732,
+  "fnEnd": 7952,
+  "bodyStart": 7750,
+  "bodyEnd": 7952,
+  "sigText": "const getMatchingDeclaredValues = (name, values) =>",
+  "doc": "The declared values of a custom property, last declared first, without those that\nmismatch its registered syntax as they're invalid at computed-value time\n\n@param {string} name\n@param {string[]} values\n@returns {string[] | undefined} none when a value can't be substituted",
+  "bodyText": "{\n\t\t\tconst matchingValues = values\n\t\t\t\t.toReversed()\n\t\t\t\t.filter((value) => matchesRegisteredSyntax(name, value));\n\n\t\t\treturn matchingValues.every(isSubstitutableValue) ? matchingValues : undefined;\n\t\t}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9539,
+   "er": 1,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791617562,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_232_setMatchingDeclaredValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "setMatchingDeclaredValues",
+  "line": 232,
+  "endLine": 241,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 8158,
+  "fnEnd": 8450,
+  "bodyStart": 8192,
+  "bodyEnd": 8450,
+  "sigText": "const setMatchingDeclaredValues = (declaredValues, valuesByName) =>",
+  "doc": "@param {Map<string, string[]>} declaredValues\n@param {Map<string, string[]>} valuesByName\n@returns {Map<string, string[]>} `declaredValues`",
+  "bodyText": "{\n\t\t\tfor (const [name, values] of valuesByName) {\n\t\t\t\tconst matchingValues = getMatchingDeclaredValues(name, values);\n\n\t\t\t\tif (matchingValues) declaredValues.set(name, matchingValues);\n\t\t\t\telse declaredValues.delete(name);\n\t\t\t}\n\n\t\t\treturn declaredValues;\n\t\t}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9486,
+   "er": 1,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791617562,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_256_addRepresentativeValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "addRepresentativeValues",
+  "line": 256,
+  "endLine": 263,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 8884,
+  "fnEnd": 9137,
+  "bodyStart": 8906,
+  "bodyEnd": 9137,
+  "sigText": "const addRepresentativeValues = (values, syntaxes) =>",
+  "doc": "Representative values stand in for a registered custom property declaring none\n\n@param {Map<string, string[]>} values\n@param {Map<string, string>} syntaxes - the syntax each stands for, by custom property",
+  "bodyText": "{\n\t\t\tfor (const [name, { syntax, syntaxDefinition }] of typedCustomProperties) {\n\t\t\t\tif (values.get(name)?.length) continue;\n\n\t\t\t\tvalues.set(name, getRepresentativeValues(syntaxDefinition));\n\t\t\t\tsyntaxes.set(name, syntax);\n\t\t\t}\n\t\t}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7958,
+   "er": 1,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791617562,
+   "maxTime": 1792346492,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_298_getSubstitutableValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "getSubstitutableValues",
+  "line": 298,
+  "endLine": 331,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 10128,
+  "fnEnd": 11093,
+  "bodyStart": 10134,
+  "bodyEnd": 11093,
+  "sigText": "const getSubstitutableValues = () =>",
+  "doc": "Each custom property's declared values, or representative values of its syntax when none match\n\n@returns {Map<string, string[]>}",
+  "bodyText": "{\n\t\t\tconst {\n\t\t\t\tdeclared,\n\t\t\t\tsubstitutable,\n\t\t\t\trepresentedSyntaxes: syntaxes,\n\t\t\t} = getDeclaredReferenceValues();\n\n\t\t\t// A root declaring no custom property shares the reference maps, and so their memoised\n\t\t\t// substitutions. So does a root that a reference root already embeds.\n\t\t\tif (\n\t\t\t\tisRootEmbeddedInSomeReferenceRoots(root, referenceRoots) ||\n\t\t\t\tgetDeclaredCustomPropertyNames(root).size === 0\n\t\t\t) {\n\t\t\t\trepresentedSyntaxes = syntaxes;\n\n\t\t\t\treturn substitutable;\n\t\t\t}\n\n\t\t\tconst referenceValues = getCustomPropertyValuesMemo(referenceRoots);\n\n\t\t\t// The root's values follow the reference roots' in source order\n\t\t\tconst ownValues = new Map(\n\t\t\t\t[...getCustomPropertyValues([root])].map(([name, values]) => [\n\t\t\t\t\tname,\n\t\t\t\t\t[...(referenceValues.get(name) ?? []), ...values],\n\t\t\t\t]),\n\t\t\t);\n\n\t\t\tconst values = setMatchingDeclaredValues(new Map(declared), ownValues);\n\n\t\t\taddRepresentativeValues(values, representedSyntaxes);\n\n\t\t\treturn values;\n\t\t}",
+  "metrics": {
+   "sloc": 24,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 10,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.6776,
+   "er": 1,
+   "C_norm": 0.2222,
+   "C_score": -4,
+   "O_norm": 0.5,
+   "O_score": 1,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.2353,
+   "EL_score": 6.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791617562,
+   "maxTime": 1793706855,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_353_findSubstitutedMismatch",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "findSubstitutedMismatch",
+  "line": 353,
+  "endLine": 376,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 11772,
+  "fnEnd": 12504,
+  "bodyStart": 11789,
+  "bodyEnd": 12504,
+  "sigText": "const findSubstitutedMismatch = (prop, value) =>",
+  "doc": "The mismatch of a value with `var()`s, if every combination of their values mismatches\n\n@param {string} prop\n@param {string} value\n@returns {SubstitutedMismatch | undefined}",
+  "bodyText": "{\n\t\t\tcustomPropertyValues ??= getSubstitutableValues();\n\n\t\t\tconst substitutedValues = substituteVarFunctions(value, customPropertyValues);\n\n\t\t\t/** @type {SubstitutedMismatch | undefined} */\n\t\t\tlet firstMismatch;\n\n\t\t\tfor (const { tokens, substitutions } of substitutedValues) {\n\t\t\t\tif (isPropIgnored(prop, getSubstitutedValue(value, substitutions))) return undefined;\n\n\t\t\t\tconst mismatch = findCachedMismatch(prop, stringifyTokens(...tokens));\n\n\t\t\t\tif (!mismatch) return undefined;\n\n\t\t\t\t// The last declared value is substituted first, so its mismatch is reported\n\t\t\t\tfirstMismatch ??= {\n\t\t\t\t\trange: getSourceRange(tokens, mismatch) ?? [0, value.length],\n\t\t\t\t\tsubstitutions,\n\t\t\t\t};\n\t\t\t}\n\n\t\t\treturn firstMismatch;\n\t\t}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 4,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.7297,
+   "er": 1,
+   "C_norm": 0.4,
+   "C_score": -2.4,
+   "O_norm": 0.5,
+   "O_score": 1,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791617562,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_618_getRepresentativeValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "getRepresentativeValues",
+  "line": 618,
+  "endLine": 626,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 19921,
+  "fnEnd": 20264,
+  "bodyStart": 19972,
+  "bodyEnd": 20264,
+  "sigText": "function getRepresentativeValues(syntaxDefinition)",
+  "doc": "Representative values of each alternative, so a declaration matches when any can\n\n@param {DSNodeGroup} syntaxDefinition\n@returns {string[]} none when an alternative has none",
+  "bodyText": "{\n\tif (syntaxDefinition.combinator !== '|' && syntaxDefinition.terms.length !== 1) return [];\n\n\tconst valuesOfAlternatives = syntaxDefinition.terms.map(getRepresentativeValuesOfTerm);\n\n\treturn valuesOfAlternatives.every((values) => values.length > 0)\n\t\t? valuesOfAlternatives.flat()\n\t\t: [];\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9277,
+   "er": 1,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791617562,
+   "maxTime": 1791617562,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_632_getRepresentativeValuesOfTerm",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "getRepresentativeValuesOfTerm",
+  "line": 632,
+  "endLine": 641,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 20340,
+  "fnEnd": 20685,
+  "bodyStart": 20385,
+  "bodyEnd": 20685,
+  "sigText": "function getRepresentativeValuesOfTerm(term)",
+  "doc": "@param {import('css-tree').DSNode} term\n@returns {string[]}",
+  "bodyText": "{\n\t// One value satisfies the `+` and `#` multipliers\n\tif (term.type === 'Multiplier') return getRepresentativeValuesOfTerm(term.term);\n\n\tif (term.type === 'Keyword') return [term.name];\n\n\tif (term.type === 'Type') return representativeValuesBySyntaxComponentName.get(term.name) ?? [];\n\n\treturn [];\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9075,
+   "er": 0,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791617562,
+   "maxTime": 1791617562,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_690_parseSyntax",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/declaration-property-value-no-unknown/index.mjs",
+  "fileHash": "36b43fcb94271edda8ca5dcf3e66f6c1a67416bf",
+  "name": "parseSyntax",
+  "line": 690,
+  "endLine": 698,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 22018,
+  "fnEnd": 22190,
+  "bodyStart": 22047,
+  "bodyEnd": 22190,
+  "sigText": "function parseSyntax(syntax)",
+  "doc": "@param {string} syntax\n@returns {DSNodeGroup | undefined}",
+  "bodyText": "{\n\ttry {\n\t\treturn definitionSyntax.parse(syntax);\n\t} catch (error) {\n\t\tif (error instanceof SyntaxError) return undefined;\n\n\t\tthrow error;\n\t}\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 2,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9134,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791450809,
+   "maxTime": 1791617562,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-no-unknown_index.mjs_94_getKnownFunctions",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-no-unknown/index.mjs",
+  "fileHash": "281becbc024b82812bdc5938b84965c3d2b8bd75",
+  "name": "getKnownFunctions",
+  "line": 94,
+  "endLine": 114,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2576,
+  "fnEnd": 3128,
+  "bodyStart": 2610,
+  "bodyEnd": 3128,
+  "sigText": "function getKnownFunctions(lexer)",
+  "doc": "Collect the lowercased names of the functions the lexer's syntax defines.\n\n@param {Lexer} lexer\n@returns {ReadonlySet<string>}",
+  "bodyText": "{\n\tconst cached = knownFunctionsByLexer.get(lexer);\n\n\tif (cached) return cached;\n\n\t/** @type {Array<SyntaxDescriptor | null>} */\n\tconst syntaxDescriptors = [\n\t\t...Object.values(lexer.types),\n\t\t...Object.values(lexer.properties),\n\t\t...Object.values(lexer.atrules).flatMap((atrule) => [\n\t\t\tatrule.prelude,\n\t\t\t...Object.values(atrule.descriptors ?? {}),\n\t\t]),\n\t];\n\n\tconst knownFunctions = new Set(syntaxDescriptors.flatMap(getFunctionNames));\n\n\tknownFunctionsByLexer.set(lexer, knownFunctions);\n\n\treturn knownFunctions;\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9179,
+   "er": 1,
+   "C_norm": 0.7444,
+   "C_score": 0.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789044602,
+   "maxTime": 1789044602,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-no-unknown_index.mjs_120_getFunctionNames",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-no-unknown/index.mjs",
+  "fileHash": "281becbc024b82812bdc5938b84965c3d2b8bd75",
+  "name": "getFunctionNames",
+  "line": 120,
+  "endLine": 131,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3208,
+  "fnEnd": 3476,
+  "bodyStart": 3246,
+  "bodyEnd": 3476,
+  "sigText": "function getFunctionNames(descriptor)",
+  "doc": "@param {SyntaxDescriptor | null} descriptor\n@returns {string[]}",
+  "bodyText": "{\n\tif (!descriptor?.syntax) return [];\n\n\t/** @type {string[]} */\n\tconst names = [];\n\n\tdefinitionSyntax.walk(descriptor.syntax, (node) => {\n\t\tif (node.type === 'Function') names.push(node.name.toLowerCase());\n\t});\n\n\treturn names;\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9236,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789044602,
+   "maxTime": 1789044602,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_property-layout-mappings_index.mjs_388_getComponentValueNodes",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/property-layout-mappings/index.mjs",
+  "fileHash": "25bb555af7a3870f67c4517997ac5f30cb0cc674",
+  "name": "getComponentValueNodes",
+  "line": 388,
+  "endLine": 394,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11353,
+  "fnEnd": 11552,
+  "bodyStart": 11392,
+  "bodyEnd": 11552,
+  "sigText": "function getComponentValueNodes(value)",
+  "doc": "@param {string} value\n@returns {import('postcss-value-parser').Node[]} empty when a `/` or `,` makes the value something other than a plain list",
+  "bodyText": "{\n\tconst { nodes } = valueParser(value);\n\n\tif (nodes.some(isValueDiv)) return [];\n\n\treturn nodes.filter((node) => isValueWord(node) || isValueFunction(node));\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.8507,
+   "er": 1,
+   "C_norm": 0.3333,
+   "C_score": -3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793098825,
+   "maxTime": 1793098825,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_property-layout-mappings_index.mjs_403_getValueBySide",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/property-layout-mappings/index.mjs",
+  "fileHash": "25bb555af7a3870f67c4517997ac5f30cb0cc674",
+  "name": "getValueBySide",
+  "line": 403,
+  "endLine": 410,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11779,
+  "fnEnd": 12093,
+  "bodyStart": 11837,
+  "bodyEnd": 12093,
+  "sigText": "function getValueBySide(componentValues, isAxisShorthand)",
+  "doc": "Omitted values repeat as the shorthand's grammar expands them.\n\n@param {string[]} componentValues\n@param {boolean} isAxisShorthand\n@returns {{ top: string, right: string, bottom: string, left: string }}",
+  "bodyText": "{\n\t// Two side values run vertical then horizontal, whereas axis values run x then y\n\tconst [top = '', right = top, bottom = top, left = right] = isAxisShorthand\n\t\t? componentValues.toReversed()\n\t\t: componentValues;\n\n\treturn { top, right, bottom, left };\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9739,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793098825,
+   "maxTime": 1793098825,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_property-layout-mappings_index.mjs_417_getAxisValue",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/property-layout-mappings/index.mjs",
+  "fileHash": "25bb555af7a3870f67c4517997ac5f30cb0cc674",
+  "name": "getAxisValue",
+  "line": 417,
+  "endLine": 423,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 12263,
+  "fnEnd": 12511,
+  "bodyStart": 12304,
+  "bodyEnd": 12511,
+  "sigText": "function getAxisValue(valueBySide, flow)",
+  "doc": "@param {ReturnType<typeof getValueBySide>} valueBySide\n@param {Directionality} flow\n@returns {string} the start and end values, or one when they match",
+  "bodyText": "{\n\tconst [startValue, endValue] = directionFlowToSides(flow).map((side) => valueBySide[side]);\n\n\tassert(startValue && endValue);\n\n\treturn startValue === endValue ? startValue : `${startValue} ${endValue}`;\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.9152,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793098825,
+   "maxTime": 1793098825,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_176_checkContainerArguments",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "checkContainerArguments",
+  "line": 176,
+  "endLine": 190,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5146,
+  "fnEnd": 5614,
+  "bodyStart": 5196,
+  "bodyEnd": 5614,
+  "sigText": "function checkContainerArguments(container, name)",
+  "doc": "@param {PseudoClassSelector | PseudoElementSelector} container\n@param {string} name The container's lowercased name\n@returns {string | undefined} The reason the arguments are invalid",
+  "bodyText": "{\n\tif (hasArgumentPseudoElement(container)) {\n\t\treturn `pseudo-elements are invalid within \"${formatPseudoName(container)}\"`;\n\t}\n\n\tif (name === 'has' && hasNestedHas(container)) {\n\t\treturn '\":has()\" is invalid within \":has()\"';\n\t}\n\n\tif (compoundArgumentPseudoSelectors.has(name) && hasArgumentCombinator(container)) {\n\t\treturn `combinators are invalid within \"${formatPseudoName(container)}\"`;\n\t}\n\n\treturn undefined;\n}",
+  "metrics": {
+   "sloc": 12,
+   "cc": 6,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 6,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8732,
+   "er": 1,
+   "C_norm": 0.8222,
+   "C_score": 1.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_229_enter",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "enter",
+  "line": 229,
+  "endLine": 239,
+  "kind": "ObjectMethod",
+  "isAsync": false,
+  "fnStart": 6398,
+  "fnEnd": 6593,
+  "bodyStart": 6410,
+  "bodyEnd": 6593,
+  "sigText": "enter(node)",
+  "doc": "@param {CssNode} node",
+  "bodyText": "{\n\t\t\tif (node === hasNode) return;\n\n\t\t\tif (node.type !== 'PseudoClassSelector') return;\n\n\t\t\tif (node.name.toLowerCase() === 'has') {\n\t\t\t\tfound = true;\n\n\t\t\t\treturn walk.break;\n\t\t\t}\n\t\t}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8319,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 0.5,
+   "O_score": 1,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_249_hasArgumentCombinator",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "hasArgumentCombinator",
+  "line": 249,
+  "endLine": 255,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6715,
+  "fnEnd": 6939,
+  "bodyStart": 6757,
+  "bodyEnd": 6939,
+  "sigText": "function hasArgumentCombinator(container)",
+  "doc": "@param {PseudoClassSelector | PseudoElementSelector} container\n@returns {boolean}",
+  "bodyText": "{\n\tconst argument = container.children?.first;\n\n\tif (!argument || argument.type !== 'Selector') return false;\n\n\treturn argument.children.some((node) => node.type === 'Combinator');\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9478,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_267_checkTopLevelSelector",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "checkTopLevelSelector",
+  "line": 267,
+  "endLine": 299,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7278,
+  "fnEnd": 8199,
+  "bodyStart": 7349,
+  "bodyEnd": 8199,
+  "sigText": "function checkTopLevelSelector(selectorNode, selectorSource, complain)",
+  "doc": "Combinators and further pseudo-elements after a pseudo-element are invalid\nsee https://drafts.csswg.org/selectors/#pseudo-element-structure and\nhttps://drafts.csswg.org/selectors/#sub-pseudo-elements\n\n@param {Selector} selectorNode\n@param {string} selectorSource\n@param {Complain} complain\n@returns {void}",
+  "bodyText": "{\n\tif (!mayIncludeRegexes.pseudoElement.test(selectorSource)) return;\n\n\tif (selectorNode.children.some((node) => node.type === 'NestingSelector')) return;\n\n\t/** @type {PseudoElementSelector | undefined} */\n\tlet lastPseudoElement;\n\t/** @type {CssNode | undefined} */\n\tlet previousNode;\n\n\tfor (const node of selectorNode.children) {\n\t\tif (node.type === 'PseudoElementSelector') {\n\t\t\tif (\n\t\t\t\tpreviousNode?.type === 'PseudoElementSelector' &&\n\t\t\t\tisInvalidSubPseudoElement(previousNode, node)\n\t\t\t) {\n\t\t\t\tcomplain(\n\t\t\t\t\t`\"${formatPseudoName(node)}\" is invalid after \"${formatPseudoName(previousNode)}\"`,\n\t\t\t\t);\n\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tlastPseudoElement = node;\n\t\t} else if (node.type === 'Combinator' && lastPseudoElement) {\n\t\t\tcomplain(`combinators are invalid after \"${formatPseudoName(lastPseudoElement)}\"`);\n\n\t\t\treturn;\n\t\t}\n\n\t\tpreviousNode = node;\n\t}\n}",
+  "metrics": {
+   "sloc": 24,
+   "cc": 9,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7011,
+   "er": 1,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.3571,
+   "BC_score": 9,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_309_isInvalidSubPseudoElement",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "isInvalidSubPseudoElement",
+  "line": 309,
+  "endLine": 315,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 8458,
+  "fnEnd": 8674,
+  "bodyStart": 8508,
+  "bodyEnd": 8674,
+  "sigText": "function isInvalidSubPseudoElement(first, second)",
+  "doc": "Whether `second`, compounded to `first`, is not a defined sub-pseudo-element\nsee https://drafts.csswg.org/selectors/#sub-pseudo-elements\n\n@param {PseudoElementSelector} first\n@param {PseudoElementSelector} second\n@returns {boolean}",
+  "bodyText": "{\n\tif (elementBackedPseudoElements.has(first.name.toLowerCase())) return false;\n\n\tif (subPseudoElements.has(second.name.toLowerCase())) return false;\n\n\treturn true;\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.9152,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_323_checkDirPseudoClasses",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "checkDirPseudoClasses",
+  "line": 323,
+  "endLine": 338,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 8801,
+  "fnEnd": 9259,
+  "bodyStart": 8872,
+  "bodyEnd": 9259,
+  "sigText": "function checkDirPseudoClasses(selectorNode, selectorSource, complain)",
+  "doc": "@param {Selector} selectorNode\n@param {string} selectorSource\n@param {Complain} complain\n@returns {void}",
+  "bodyText": "{\n\tif (!mayIncludeRegexes.dirPseudoClass.test(selectorSource)) return;\n\n\twalk(selectorNode, {\n\t\t/** @param {CssNode} node */\n\t\tenter(node) {\n\t\t\tif (node.type !== 'PseudoClassSelector') return;\n\n\t\t\tif (node.name.toLowerCase() !== 'dir') return;\n\n\t\t\tif (isValidDirPseudoClass(node)) return;\n\n\t\t\tcomplain(`expected ${expectedDirIdentifiers} within \"${formatPseudoName(node)}\"`);\n\t\t},\n\t});\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 5,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 3,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7378,
+   "er": 1,
+   "C_norm": 0.7444,
+   "C_score": 0.7,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-invalid_index.mjs_328_enter",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-invalid/index.mjs",
+  "fileHash": "b9ea7dfcb5f4960717833555289ad98cc7990182",
+  "name": "enter",
+  "line": 328,
+  "endLine": 336,
+  "kind": "ObjectMethod",
+  "isAsync": false,
+  "fnStart": 8999,
+  "fnEnd": 9251,
+  "bodyStart": 9011,
+  "bodyEnd": 9251,
+  "sigText": "enter(node)",
+  "doc": "@param {CssNode} node",
+  "bodyText": "{\n\t\t\tif (node.type !== 'PseudoClassSelector') return;\n\n\t\t\tif (node.name.toLowerCase() !== 'dir') return;\n\n\t\t\tif (isValidDirPseudoClass(node)) return;\n\n\t\t\tcomplain(`expected ${expectedDirIdentifiers} within \"${formatPseudoName(node)}\"`);\n\t\t}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7548,
+   "er": 0,
+   "C_norm": 0.7333,
+   "C_score": 0.6,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788097136,
+   "maxTime": 1788097136,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_141_checkUnrepresentablePseudoElements",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "checkUnrepresentablePseudoElements",
+  "line": 141,
+  "endLine": 177,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4251,
+  "fnEnd": 5087,
+  "bodyStart": 4363,
+  "bodyEnd": 5087,
+  "sigText": "function checkUnrepresentablePseudoElements({\n\tselector,\n\tresolvedSelectors,\n\tnested,\n\tmayHavePseudoElement,\n})",
+  "doc": "Pseudo-elements cannot be represented by `:is()`, `:where()` or `&`;\nsee https://drafts.csswg.org/selectors/#matches\n\n@param {CheckContext} context\n@returns {string | undefined}",
+  "bodyText": "{\n\tif (!mayHavePseudoElement) return undefined;\n\n\t/** @type {string | undefined} */\n\tlet reason;\n\n\tselector.walkPseudos((pseudoNode) => {\n\t\tif (reason) return false;\n\n\t\tif (!selectorParser.isPseudoElement(pseudoNode)) return;\n\n\t\tconst ancestors = getPseudoClassAncestors(pseudoNode);\n\n\t\tif (ancestors.some(isNegationOrRelationalPseudoClass)) return;\n\n\t\tconst [nearest] = ancestors;\n\n\t\tif (!nearest) return;\n\n\t\tconst nearestName = normalizePseudoName(nearest.value);\n\n\t\tif (forgivingPseudoClasses.has(nearestName)) {\n\t\t\treason = `pseudo-elements cannot be represented by \":${nearestName}()\"`;\n\n\t\t\treturn false;\n\t\t}\n\t});\n\n\tif (reason || !nested) return reason;\n\n\treturn findUnrepresentableNestingSelector(resolvedSelectors);\n}",
+  "metrics": {
+   "sloc": 19,
+   "cc": 9,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 3,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7838,
+   "er": 0,
+   "C_norm": 0.4111,
+   "C_score": -2.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4286,
+   "BC_score": 8,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_186_findUnrepresentableNestingSelector",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "findUnrepresentableNestingSelector",
+  "line": 186,
+  "endLine": 211,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5292,
+  "fnEnd": 6009,
+  "bodyStart": 5355,
+  "bodyEnd": 6009,
+  "sigText": "function findUnrepresentableNestingSelector(resolvedSelectors)",
+  "doc": "The nesting selector cannot represent pseudo-elements\nsee https://drafts.csswg.org/css-nesting/#nest-selector\n\n@param {SelectorRoot} resolvedSelectors\n@returns {string | undefined}",
+  "bodyText": "{\n\t/** @type {string | undefined} */\n\tlet reason;\n\n\tresolvedSelectors.walkPseudos((pseudoNode) => {\n\t\tif (reason) return false;\n\n\t\tif (!selectorParser.isPseudoClass(pseudoNode)) return;\n\n\t\tif (!forgivingPseudoClasses.has(normalizePseudoName(pseudoNode.value))) return;\n\n\t\tif (getPseudoClassAncestors(pseudoNode).some(isNegationOrRelationalPseudoClass)) return;\n\n\t\tconst someSelectorContainsPseudoElement = pseudoNode.nodes.some((selectorNode) =>\n\t\t\tselectorNode.nodes.some(selectorParser.isPseudoElement),\n\t\t);\n\n\t\tif (!someSelectorContainsPseudoElement) return;\n\n\t\treason = '\"&\" cannot represent pseudo-elements';\n\n\t\treturn false;\n\t});\n\n\treturn reason;\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 6,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 2,
+    "file": 2,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.816,
+   "er": 0,
+   "C_norm": 0.4222,
+   "C_score": -2.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_220_checkShadow",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "checkShadow",
+  "line": 220,
+  "endLine": 269,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6226,
+  "fnEnd": 7475,
+  "bodyStart": 6288,
+  "bodyEnd": 7475,
+  "sigText": "function checkShadow({ resolvedSelectors, resolvedSelector })",
+  "doc": "The shadow host is featureless and has no selectable ancestors or siblings\nsee https://drafts.csswg.org/css-shadow-1/#host-selector\n\n@param {CheckContext} context\n@returns {string | undefined}",
+  "bodyText": "{\n\tif (!mayIncludeRegexes.hostPseudoClass.test(resolvedSelector)) return undefined;\n\n\t/** @type {string | undefined} */\n\tlet reason;\n\n\tresolvedSelectors.walkPseudos((pseudoNode) => {\n\t\tif (reason) return false;\n\n\t\tconst name = normalizePseudoName(pseudoNode.value);\n\n\t\tif (name === 'slotted' && selectorParser.isPseudoElement(pseudoNode)) {\n\t\t\tif (containsHostPseudoClass(pseudoNode)) {\n\t\t\t\treason = 'slotted elements are never the shadow host';\n\t\t\t}\n\n\t\t\treturn false;\n\t\t}\n\n\t\tif (name !== 'host' || !selectorParser.isPseudoClass(pseudoNode)) return;\n\n\t\tif (getPseudoClassAncestors(pseudoNode).some(isNegationOrRelationalPseudoClass)) {\n\t\t\treturn;\n\t\t}\n\n\t\tconst parentSelector = pseudoNode.parent;\n\n\t\tif (!parentSelector) return;\n\n\t\tfor (const sibling of parentSelector.nodes) {\n\t\t\tif (sibling === pseudoNode) break;\n\n\t\t\tif (selectorParser.isCombinator(sibling)) {\n\t\t\t\treason = 'the shadow host has no ancestors or siblings in its shadow tree';\n\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\n\t\tconst featureSibling = findCompoundFeatureSibling(pseudoNode);\n\n\t\tif (featureSibling) {\n\t\t\treason = `\"${String(featureSibling).trim()}\" never matches the shadow host`;\n\n\t\t\treturn false;\n\t\t}\n\t});\n\n\treturn reason;\n}",
+  "metrics": {
+   "sloc": 33,
+   "cc": 14,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 3,
+    "file": 4,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7009,
+   "er": 0,
+   "C_norm": 0.4,
+   "C_score": -2.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.0357,
+   "BC_score": 13.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4706,
+   "EL_score": 4.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_278_checkPseudoClassingPseudoElements",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "checkPseudoClassingPseudoElements",
+  "line": 278,
+  "endLine": 306,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7684,
+  "fnEnd": 8474,
+  "bodyStart": 7789,
+  "bodyEnd": 8474,
+  "sigText": "function checkPseudoClassingPseudoElements({\n\tresolvedSelector,\n\tmayHavePseudoElement,\n\tgetCompounds,\n})",
+  "doc": "Tree-structural pseudo-classes must never match pseudo-elements;\nsee https://drafts.csswg.org/selectors/#structural-pseudos\n\n@param {CheckContext} context\n@returns {string | undefined}",
+  "bodyText": "{\n\tif (!mayHavePseudoElement) return undefined;\n\n\tif (!mayIncludeRegexes.treeStructuralPseudoClass.test(resolvedSelector)) return undefined;\n\n\tfor (const compoundNodes of getCompounds()) {\n\t\tconst [firstNode] = compoundNodes;\n\n\t\tif (!selectorParser.isPseudoElement(firstNode)) continue;\n\n\t\tif (elementRepresentingPseudoElements.has(normalizePseudoName(firstNode.value))) continue;\n\n\t\tconst structuralPseudo = compoundNodes.find(\n\t\t\t(node) =>\n\t\t\t\tselectorParser.isPseudoClass(node) &&\n\t\t\t\ttreeStructuralPseudoClasses.has(normalizePseudoName(node.value)),\n\t\t);\n\n\t\tif (structuralPseudo) {\n\t\t\treturn `\"${structuralPseudo.value}\" never matches pseudo-elements`;\n\t\t}\n\t}\n\n\treturn undefined;\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 2,
+    "file": 0,
+    "project": 5
+   }
+  },
+  "human": {
+   "cts": 0.7535,
+   "er": 0,
+   "C_norm": 0.2222,
+   "C_score": -4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_315_checkApplicableElements",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "checkApplicableElements",
+  "line": 315,
+  "endLine": 354,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 8688,
+  "fnEnd": 10034,
+  "bodyStart": 8757,
+  "bodyEnd": 10034,
+  "sigText": "function checkApplicableElements({ resolvedSelector, getCompounds })",
+  "doc": "Some pseudo-classes only match specific elements;\nsee https://html.spec.whatwg.org/multipage/semantics-other.html#pseudo-classes\n\n@param {CheckContext} context\n@returns {string | undefined}",
+  "bodyText": "{\n\tif (!mayIncludeRegexes.applicableElementPseudoClass.test(resolvedSelector)) return undefined;\n\n\tfor (const compoundNodes of getCompounds()) {\n\t\tconst [firstNode] = compoundNodes;\n\n\t\tif (selectorParser.isPseudoElement(firstNode)) continue;\n\n\t\tconst applicableElementPseudos = compoundNodes.flatMap((node) => {\n\t\t\tif (!selectorParser.isPseudoClass(node)) return [];\n\n\t\t\tconst elements = applicableElementsByPseudoClass.get(normalizePseudoName(node.value));\n\n\t\t\treturn elements ? [{ node, elements }] : [];\n\t\t});\n\n\t\tif (applicableElementPseudos.length === 0) continue;\n\n\t\tconst tagNode = compoundNodes.find(selectorParser.isTag);\n\t\tconst tagName = tagNode && getHtmlTypeSelectorName(tagNode);\n\n\t\tif (tagNode && tagName) {\n\t\t\tfor (const { node, elements } of applicableElementPseudos) {\n\t\t\t\tif (!elements.has(tagName)) {\n\t\t\t\t\treturn `\"${node.value}\" never matches \"${tagNode.value}\" elements`;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tfor (const [firstIndex, firstEntry] of applicableElementPseudos.entries()) {\n\t\t\tfor (const secondEntry of applicableElementPseudos.slice(firstIndex + 1)) {\n\t\t\t\tif (firstEntry.elements.isDisjointFrom(secondEntry.elements)) {\n\t\t\t\t\treturn `\"${firstEntry.node.value}\" and \"${secondEntry.node.value}\" never match the same element`;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn undefined;\n}",
+  "metrics": {
+   "sloc": 30,
+   "cc": 15,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 3,
+    "file": 1,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.7015,
+   "er": 0,
+   "C_norm": 0.3222,
+   "C_score": -3.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 15.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1790834787,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_368_getPseudoClassAncestors",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "getPseudoClassAncestors",
+  "line": 368,
+  "endLine": 381,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 10283,
+  "fnEnd": 10622,
+  "bodyStart": 10322,
+  "bodyEnd": 10622,
+  "sigText": "function getPseudoClassAncestors(node)",
+  "doc": "@param {Node} node\n@returns {Array<Pseudo>}",
+  "bodyText": "{\n\t/** @type {Array<Pseudo>} */\n\tconst ancestors = [];\n\n\t/** @type {Container | Selector | undefined} */\n\tlet selector = node.parent;\n\n\twhile (selector && selectorParser.isPseudoClass(selector.parent)) {\n\t\tancestors.push(selector.parent);\n\t\tselector = selector.parent.parent;\n\t}\n\n\treturn ancestors;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9236,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_399_findCompoundFeatureSibling",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "findCompoundFeatureSibling",
+  "line": 399,
+  "endLine": 421,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 10977,
+  "fnEnd": 11434,
+  "bodyStart": 11019,
+  "bodyEnd": 11434,
+  "sigText": "function findCompoundFeatureSibling(node)",
+  "doc": "@param {Node} node\n@returns {Node | undefined}",
+  "bodyText": "{\n\tlet sibling = node.prev();\n\n\twhile (sibling && !selectorParser.isCombinator(sibling)) {\n\t\tif (isFeatureSelector(sibling)) return sibling;\n\n\t\tsibling = sibling.prev();\n\t}\n\n\tsibling = node.next();\n\n\twhile (\n\t\tsibling &&\n\t\t!selectorParser.isCombinator(sibling) &&\n\t\t!selectorParser.isPseudoElement(sibling)\n\t) {\n\t\tif (isFeatureSelector(sibling)) return sibling;\n\n\t\tsibling = sibling.next();\n\t}\n\n\treturn undefined;\n}",
+  "metrics": {
+   "sloc": 17,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 3,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8307,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_427_isFeatureSelector",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "isFeatureSelector",
+  "line": 427,
+  "endLine": 435,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11488,
+  "fnEnd": 11727,
+  "bodyStart": 11521,
+  "bodyEnd": 11727,
+  "sigText": "function isFeatureSelector(node)",
+  "doc": "@param {Node} node\n@returns {boolean}",
+  "bodyText": "{\n\tif (selectorParser.isTag(node)) return isStandardSyntaxTypeSelector(node);\n\n\treturn (\n\t\tselectorParser.isClassName(node) ||\n\t\tselectorParser.isIdentifier(node) ||\n\t\tselectorParser.isAttribute(node)\n\t);\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 4,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8639,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_selector-no-unmatchable_index.mjs_441_getHtmlTypeSelectorName",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/selector-no-unmatchable/index.mjs",
+  "fileHash": "8f5cff79dc88587101477f6569062c3ace494739",
+  "name": "getHtmlTypeSelectorName",
+  "line": 441,
+  "endLine": 449,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11791,
+  "fnEnd": 12031,
+  "bodyStart": 11830,
+  "bodyEnd": 12031,
+  "sigText": "function getHtmlTypeSelectorName(node)",
+  "doc": "@param {Tag} node\n@returns {string | undefined}",
+  "bodyText": "{\n\tif (node.namespace) return undefined;\n\n\tif (!isStandardSyntaxTypeSelector(node)) return undefined;\n\n\tconst name = node.value.toLowerCase();\n\n\treturn htmlTypeSelectors.has(name) ? name : undefined;\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.8891,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787729676,
+   "maxTime": 1787729676,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_value-type-custom-property-required-list_index.mjs_215_findCachedFragments",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+  "fileHash": "919827ed146c09895d5105ec6f0b38d721e8bc5b",
+  "name": "findCachedFragments",
+  "line": 215,
+  "endLine": 225,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7200,
+  "fnEnd": 7547,
+  "bodyStart": 7242,
+  "bodyEnd": 7547,
+  "sigText": "function findCachedFragments(prop, value)",
+  "doc": "@param {string} prop\n@param {string} value\n@returns {Fragment[] | undefined}",
+  "bodyText": "{\n\t\t\tconst cacheKey = `${typesKey}|${prop}:${value}`;\n\n\t\t\tif (fragmentsCache.has(cacheKey)) return fragmentsCache.get(cacheKey);\n\n\t\t\tconst fragments = findFragments(prop, value, lexer, types);\n\n\t\t\tif (fragmentsCache.size < MAX_CACHE_SIZE) fragmentsCache.set(cacheKey, fragments);\n\n\t\t\treturn fragments;\n\t\t}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 9,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8738,
+   "er": 1,
+   "C_norm": 0.7889,
+   "C_score": 1.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4706,
+   "EL_score": 4.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791714742,
+   "maxTime": 1791714742,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_value-type-custom-property-required-list_index.mjs_278_findCalcValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+  "fileHash": "919827ed146c09895d5105ec6f0b38d721e8bc5b",
+  "name": "findCalcValues",
+  "line": 278,
+  "endLine": 301,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 9077,
+  "fnEnd": 9622,
+  "bodyStart": 9133,
+  "bodyEnd": 9622,
+  "sigText": "function findCalcValues(cssTreeValueNode, lexer, types)",
+  "doc": "The `<calc-value>`s of the given types within the math functions of a value\n\n@param {CssNode} cssTreeValueNode\n@param {Lexer} lexer\n@param {Set<string>} types\n@returns {Fragment[]}",
+  "bodyText": "{\n\t/** @type {Fragment[]} */\n\tconst fragments = [];\n\n\twalk(cssTreeValueNode, {\n\t\t/**\n\t\t * @this {WalkContext}\n\t\t * @param {CssNode} node\n\t\t */\n\t\tenter(node) {\n\t\t\tif (!this.function || !isMathFunctionNode(this.function)) return;\n\n\t\t\tif (!isCalcValueNode(node) || !node.loc) return;\n\n\t\t\tfor (const type of types) {\n\t\t\t\tif (lexer.matchType(type, node).matched) {\n\t\t\t\t\tfragments.push(createFragment(type, node.loc.start.offset, node.loc.end.offset));\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t});\n\n\treturn fragments;\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 7,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8794,
+   "er": 1,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791714742,
+   "maxTime": 1793629096,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_value-type-custom-property-required-list_index.mjs_287_enter",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+  "fileHash": "919827ed146c09895d5105ec6f0b38d721e8bc5b",
+  "name": "enter",
+  "line": 287,
+  "endLine": 297,
+  "kind": "ObjectMethod",
+  "isAsync": false,
+  "fnStart": 9278,
+  "fnEnd": 9594,
+  "bodyStart": 9290,
+  "bodyEnd": 9594,
+  "sigText": "enter(node)",
+  "doc": "@this {WalkContext}\n@param {CssNode} node",
+  "bodyText": "{\n\t\t\tif (!this.function || !isMathFunctionNode(this.function)) return;\n\n\t\t\tif (!isCalcValueNode(node) || !node.loc) return;\n\n\t\t\tfor (const type of types) {\n\t\t\t\tif (lexer.matchType(type, node).matched) {\n\t\t\t\t\tfragments.push(createFragment(type, node.loc.start.offset, node.loc.end.offset));\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 7,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6991,
+   "er": 0,
+   "C_norm": 0.7111,
+   "C_score": 0.4,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791714742,
+   "maxTime": 1793629096,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_value-type-custom-property-required-list_index.mjs_333_addEnclosingFunctions",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+  "fileHash": "919827ed146c09895d5105ec6f0b38d721e8bc5b",
+  "name": "addEnclosingFunctions",
+  "line": 333,
+  "endLine": 346,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 10379,
+  "fnEnd": 10712,
+  "bodyStart": 10439,
+  "bodyEnd": 10712,
+  "sigText": "function addEnclosingFunctions(fragments, cssTreeValueNode)",
+  "doc": "@param {Fragment[]} fragments\n@param {CssNode} cssTreeValueNode",
+  "bodyText": "{\n\twalk(cssTreeValueNode, {\n\t\tvisit: 'Function',\n\t\tenter(node) {\n\t\t\tif (!node.loc) return;\n\n\t\t\tfor (const fragment of fragments) {\n\t\t\t\tif (isWithinRange(fragment, node.loc.start.offset, node.loc.end.offset)) {\n\t\t\t\t\tfragment.functions.push(node.name);\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t});\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.757,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791714742,
+   "maxTime": 1793629096,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_value-type-custom-property-required-list_index.mjs_355_withSourceRanges",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+  "fileHash": "919827ed146c09895d5105ec6f0b38d721e8bc5b",
+  "name": "withSourceRanges",
+  "line": 355,
+  "endLine": 366,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 10962,
+  "fnEnd": 11290,
+  "bodyStart": 11007,
+  "bodyEnd": 11290,
+  "sigText": "function withSourceRanges(fragments, tokens)",
+  "doc": "Map the fragments of the stringified tokens back to the source\n\n@param {Fragment[]} fragments\n@param {import('@csstools/css-tokenizer').CSSToken[]} tokens\n@returns {Fragment[]} without those that don't start and end at tokens",
+  "bodyText": "{\n\t/** @type {Fragment[]} */\n\tconst sourceFragments = [];\n\n\tfor (const fragment of fragments) {\n\t\tconst range = getSourceRange(tokens, [fragment.start, fragment.end]);\n\n\t\tif (range) sourceFragments.push({ ...fragment, start: range[0], end: range[1] });\n\t}\n\n\treturn sourceFragments;\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9343,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791714742,
+   "maxTime": 1791714742,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_value-type-custom-property-required-list_index.mjs_376_getDeclaredCustomPropertyValues",
+  "repo": "stylelint__stylelint",
+  "set": "post-cutoff",
+  "file": "lib/rules/value-type-custom-property-required-list/index.mjs",
+  "fileHash": "919827ed146c09895d5105ec6f0b38d721e8bc5b",
+  "name": "getDeclaredCustomPropertyValues",
+  "line": 376,
+  "endLine": 392,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11550,
+  "fnEnd": 12063,
+  "bodyStart": 11613,
+  "bodyEnd": 12063,
+  "sigText": "function getDeclaredCustomPropertyValues(root, referenceRoots)",
+  "doc": "The reference roots' values, then the root's, in source order. A root declaring none gets the\nshared reference map, so the result mustn't be mutated\n\n@param {Root} root\n@param {Root[]} referenceRoots\n@returns {Map<string, string[]>}",
+  "bodyText": "{\n\tconst referenceValues = getCustomPropertyValuesMemo(referenceRoots);\n\n\tif (isRootEmbeddedInSomeReferenceRoots(root, referenceRoots)) return referenceValues;\n\n\tconst ownValues = getCustomPropertyValues([root]);\n\n\tif (ownValues.size === 0) return referenceValues;\n\n\tconst declared = new Map(referenceValues);\n\n\tfor (const [name, values] of ownValues) {\n\t\tdeclared.set(name, [...(referenceValues.get(name) ?? []), ...values]);\n\t}\n\n\treturn declared;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.8848,
+   "er": 1,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792346492,
+   "maxTime": 1793706855,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ }
+]
