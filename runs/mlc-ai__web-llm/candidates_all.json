@@ -1,0 +1,928 @@
+[
+ {
+  "id": "src_artifact_manifest.ts_638_resolveGenerationExports",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/artifact_manifest.ts",
+  "fileHash": "c4d2b7dd55266950fa4da3ca1b63ba480660107c",
+  "name": "resolveGenerationExports",
+  "line": 638,
+  "endLine": 662,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 17692,
+  "fnEnd": 18557,
+  "bodyStart": 17783,
+  "bodyEnd": 18557,
+  "sigText": "function resolveGenerationExports(\n  exports: Record<string, string>,\n): GenerationExports",
+  "doc": "Pick the pair WebLLM calls. The token pair is preferred when both are declared.",
+  "bodyText": "{\n  const declared: GenerationExports[] = [];\n  for (const inputs of [\"tokens\", \"embeds\"] as const) {\n    const prefill = exports[`prefill_${inputs}`];\n    const decode = exports[`decode_${inputs}`];\n    if (prefill !== undefined && decode !== undefined) {\n      declared.push({ inputs, prefill, decode });\n    } else if (prefill !== undefined || decode !== undefined) {\n      fail(\n        \"artifact contract\",\n        `executor declares only one of prefill_${inputs} and decode_${inputs}`,\n      );\n    }\n  }\n  if (declared.length === 0) {\n    fail(\n      \"artifact contract\",\n      \"executor must declare a complete pair of prefill and decode roles: \" +\n        \"prefill_tokens with decode_tokens, or prefill_embeds with decode_embeds\",\n    );\n  }\n  return declared[0];\n}",
+  "metrics": {
+   "sloc": 23,
+   "cc": 7,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8134,
+   "er": 1,
+   "C_norm": 0.3111,
+   "C_score": -3.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790737550,
+   "maxTime": 1790737550,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_artifact_manifest.ts_783_loadModelPackageManifest",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/artifact_manifest.ts",
+  "fileHash": "c4d2b7dd55266950fa4da3ca1b63ba480660107c",
+  "name": "loadModelPackageManifest",
+  "line": 783,
+  "endLine": 798,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 22364,
+  "fnEnd": 22807,
+  "bodyStart": 22459,
+  "bodyEnd": 22807,
+  "sigText": "export async function loadModelPackageManifest(\n  data: ArrayBuffer,\n): Promise<ModelPackageManifest>",
+  "doc": "Parse a downloaded manifest and check its interface_id against its tasks.",
+  "bodyText": "{\n  let value: unknown;\n  try {\n    value = JSON.parse(new TextDecoder().decode(data));\n  } catch (error) {\n    throw new ArtifactManifestError(\n      `${MODEL_PACKAGE_MANIFEST_FILENAME}: invalid JSON`,\n      { cause: error },\n    );\n  }\n  const manifest = parseModelPackageManifest(value);\n  await verifyInterfaceId(manifest);\n  return manifest;\n}",
+  "metrics": {
+   "sloc": 14,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 3,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7638,
+   "er": 1,
+   "C_norm": 0.1889,
+   "C_score": -4.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8929,
+   "BC_score": 1.5,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790737550,
+   "maxTime": 1790737550,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/artifact_manifest.test.ts"
+  ]
+ },
+ {
+  "id": "src_audio.ts_63_readExtensibleFormat",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/audio.ts",
+  "fileHash": "2894d3ac07a3f46e19e8c921aa4f200a274459bf",
+  "name": "readExtensibleFormat",
+  "line": 63,
+  "endLine": 83,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1721,
+  "fnEnd": 2419,
+  "bodyStart": 1840,
+  "bodyEnd": 2419,
+  "sigText": "function readExtensibleFormat(\n  view: DataView,\n  payload: number,\n  size: number,\n  bitsPerSample: number,\n): number",
+  "doc": "Returns the format tag carried by an extensible fmt chunk. Subformats\noutside the known GUID family map to the extensible tag itself so the\ncaller rejects them.",
+  "bodyText": "{\n  if (size < 40 || view.getUint16(payload + 16, true) < 22) {\n    audioError(\"WAV extensible fmt chunk is truncated\");\n  }\n  const validBitsPerSample = view.getUint16(payload + 18, true);\n  if (validBitsPerSample < 1 || validBitsPerSample > bitsPerSample) {\n    audioError(\"WAV valid bits per sample must fit the container bit depth\");\n  }\n  const guid = payload + 24;\n  for (let i = 0; i < SUBFORMAT_GUID_TAIL.length; ++i) {\n    if (view.getUint8(guid + 4 + i) !== SUBFORMAT_GUID_TAIL[i]) {\n      return WAVE_FORMAT_EXTENSIBLE;\n    }\n  }\n  return view.getUint32(guid, true);\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 7,
+   "params": 4
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8837,
+   "er": 1,
+   "C_norm": 0.9444,
+   "C_score": 2.5,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790737550,
+   "maxTime": 1790737550,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_audio.ts_86_canonicalLength",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/audio.ts",
+  "fileHash": "2894d3ac07a3f46e19e8c921aa4f200a274459bf",
+  "name": "canonicalLength",
+  "line": 86,
+  "endLine": 97,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2497,
+  "fnEnd": 2769,
+  "bodyStart": 2599,
+  "bodyEnd": 2769,
+  "sigText": "function canonicalLength(\n  frameCount: number,\n  sourceRate: number,\n  targetRate: number,\n): number",
+  "doc": "Number of samples a recording has once resampled to the target rate.",
+  "bodyText": "{\n  if (frameCount === 0) {\n    return 0;\n  }\n  return sourceRate === targetRate\n    ? frameCount\n    : Math.max(1, Math.round((frameCount * targetRate) / sourceRate));\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 3
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9796,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790737550,
+   "maxTime": 1790737550,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_audio.ts_247_lowPassKernel",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/audio.ts",
+  "fileHash": "2894d3ac07a3f46e19e8c921aa4f200a274459bf",
+  "name": "lowPassKernel",
+  "line": 247,
+  "endLine": 263,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7760,
+  "fnEnd": 8274,
+  "bodyStart": 7849,
+  "bodyEnd": 8274,
+  "sigText": "function lowPassKernel(\n  sourceRate: number,\n  targetRate: number,\n  maxHalf: number,\n)",
+  "doc": "Hann windowed sinc kernel for the low-pass applied before downsampling. The\ncutoff sits at 90% of the target Nyquist and the kernel spans 32 target\nsamples on each side, so the transition band ends near the target Nyquist\nfor any ratio. Returns the taps on one side, so the kernel has 2 * half + 1\nentries, and never more than the recording is long.",
+  "bodyText": "{\n  const step = sourceRate / targetRate;\n  const cutoff = 0.45 / step;\n  const half = Math.min(Math.ceil(32 * step), maxHalf);\n  const kernel = new Float32Array(2 * half + 1);\n  for (let t = -half; t <= half; ++t) {\n    const x = 2 * Math.PI * cutoff * t;\n    const sinc = x === 0 ? 1 : Math.sin(x) / x;\n    kernel[t + half] =\n      sinc * (0.5 + 0.5 * Math.cos((Math.PI * t) / (half + 1)));\n  }\n  return { kernel, half };\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 3,
+   "params": 3
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9478,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790737550,
+   "maxTime": 1790737550,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_audio.ts_269_filteredAt",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/audio.ts",
+  "fileHash": "2894d3ac07a3f46e19e8c921aa4f200a274459bf",
+  "name": "filteredAt",
+  "line": 269,
+  "endLine": 285,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 8441,
+  "fnEnd": 8836,
+  "bodyStart": 8550,
+  "bodyEnd": 8836,
+  "sigText": "function filteredAt(\n  samples: Float32Array,\n  kernel: Float32Array,\n  half: number,\n  n: number,\n): number",
+  "doc": "The low-passed value at one source index, normalized by the taps that fall\ninside the recording so that a constant signal stays constant at the edges.",
+  "bodyText": "{\n  const first = Math.max(0, n - half);\n  const last = Math.min(samples.length - 1, n + half);\n  let sum = 0;\n  let gain = 0;\n  for (let k = first; k <= last; ++k) {\n    const weight = kernel[k - n + half];\n    sum += samples[k] * weight;\n    gain += weight;\n  }\n  return sum / gain;\n}",
+  "metrics": {
+   "sloc": 12,
+   "cc": 2,
+   "params": 4
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9739,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790737550,
+   "maxTime": 1790737550,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_streaming.ts_24_managedAsyncIterable",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/streaming.ts",
+  "fileHash": "cb91c833a83437e7555f1a31b3456968453b5798",
+  "name": "managedAsyncIterable",
+  "line": 24,
+  "endLine": 72,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 591,
+  "fnEnd": 1765,
+  "bodyStart": 718,
+  "bodyEnd": 1765,
+  "sigText": "export function managedAsyncIterable<T>(\n  source: AsyncGenerator<T, void, void>,\n  cleanup: () => Promise<void>,\n): AsyncIterable<T>",
+  "doc": "Ensure return() releases resources even before an async generator starts.",
+  "bodyText": "{\n  let closed = false;\n  const close = onceAsync(async () => {\n    closed = true;\n    await cleanup();\n  });\n  const iterator: AsyncIterableIterator<T> = {\n    async next(): Promise<IteratorResult<T, void>> {\n      if (closed) {\n        return { done: true, value: undefined };\n      }\n      try {\n        const result = await source.next();\n        if (result.done) {\n          await close();\n        }\n        return result;\n      } catch (err) {\n        await close();\n        throw err;\n      }\n    },\n    async return(): Promise<IteratorResult<T, void>> {\n      try {\n        await source.return(undefined);\n      } finally {\n        await close();\n      }\n      return { done: true, value: undefined };\n    },\n    async throw(err?: unknown): Promise<IteratorResult<T, void>> {\n      try {\n        if (source.throw !== undefined) {\n          return await source.throw(err);\n        }\n        throw err;\n      } finally {\n        await close();\n      }\n    },\n    [Symbol.asyncIterator]() {\n      return this;\n    },\n  };\n  return iterator;\n}",
+  "metrics": {
+   "sloc": 46,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.66,
+   "er": 1,
+   "C_norm": 0,
+   "C_score": -9.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 0,
+   "AC_score": 8,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_streaming.ts_75_lazyAsyncIterable",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/streaming.ts",
+  "fileHash": "cb91c833a83437e7555f1a31b3456968453b5798",
+  "name": "lazyAsyncIterable",
+  "line": 75,
+  "endLine": 123,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1852,
+  "fnEnd": 3229,
+  "bodyStart": 1947,
+  "bodyEnd": 3229,
+  "sigText": "export function lazyAsyncIterable<T>(\n  factory: () => Promise<AsyncIterable<T>>,\n): AsyncIterable<T>",
+  "doc": "Defer constructing a resource-owning stream until its first operation.",
+  "bodyText": "{\n  let sourcePromise: Promise<AsyncIterator<T>> | undefined;\n  let closed = false;\n  const getSource = (): Promise<AsyncIterator<T>> => {\n    sourcePromise ??= factory().then((source) =>\n      source[Symbol.asyncIterator](),\n    );\n    return sourcePromise;\n  };\n  const iterator: AsyncIterableIterator<T> = {\n    async next(): Promise<IteratorResult<T, void>> {\n      if (closed) {\n        return { done: true, value: undefined };\n      }\n      try {\n        const result = await (await getSource()).next();\n        closed = result.done === true;\n        return result;\n      } catch (err) {\n        closed = true;\n        throw err;\n      }\n    },\n    async return(): Promise<IteratorResult<T, void>> {\n      closed = true;\n      if (sourcePromise !== undefined) {\n        const source = await sourcePromise;\n        await source.return?.();\n      }\n      return { done: true, value: undefined };\n    },\n    async throw(err?: unknown): Promise<IteratorResult<T, void>> {\n      closed = true;\n      if (sourcePromise !== undefined) {\n        const source = await sourcePromise;\n        if (source.throw !== undefined) {\n          return source.throw(err);\n        }\n      }\n      throw err;\n    },\n    [Symbol.asyncIterator]() {\n      return this;\n    },\n  };\n  return iterator;\n}",
+  "metrics": {
+   "sloc": 47,
+   "cc": 6,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6582,
+   "er": 1,
+   "C_norm": 0,
+   "C_score": -14,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6071,
+   "BC_score": 5.5,
+   "AC_norm": 0,
+   "AC_score": 7,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_support.ts_464_planImageResize",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/support.ts",
+  "fileHash": "cd63a5ce576d115d67a58667608089a044ba8d94",
+  "name": "planImageResize",
+  "line": 464,
+  "endLine": 484,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 15493,
+  "fnEnd": 16063,
+  "bodyStart": 15608,
+  "bodyEnd": 16063,
+  "sigText": "export function planImageResize(\n  sourceWidth: number,\n  sourceHeight: number,\n  resize: ImageResize,\n): ImageResizePlan",
+  "doc": "Plan a manifest resize. `stretch` draws at the target size. `center_crop`\nscales uniformly until the image covers the target, then keeps the center.",
+  "bodyText": "{\n  if (resize.mode === \"stretch\") {\n    return { width: resize.width, height: resize.height, left: 0, top: 0 };\n  }\n  const scale = Math.max(\n    resize.height / sourceHeight,\n    resize.width / sourceWidth,\n  );\n  const width = Math.round(sourceWidth * scale);\n  const height = Math.round(sourceHeight * scale);\n  return {\n    width,\n    height,\n    left: Math.floor((width - resize.width) / 2),\n    top: Math.floor((height - resize.height) / 2),\n  };\n}",
+  "metrics": {
+   "sloc": 17,
+   "cc": 2,
+   "params": 3
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9655,
+   "er": 1,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791011201,
+   "maxTime": 1791011201,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/util.test.ts"
+  ]
+ },
+ {
+  "id": "src_resumable_crc32c.ts_11_crc32c",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/crc32c.ts",
+  "fileHash": "7d00dd521e58c0001d94341597f87887ebbd8155",
+  "name": "crc32c",
+  "line": 11,
+  "endLine": 17,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 299,
+  "fnEnd": 490,
+  "bodyStart": 341,
+  "bodyEnd": 490,
+  "sigText": "export function crc32c(data: Uint8Array): number",
+  "doc": "CRC32C shared by journal records and checkpoint payloads.",
+  "bodyText": "{\n  let crc = 0xffffffff;\n  for (const value of data) {\n    crc = table[(crc ^ value) & 0xff] ^ (crc >>> 8);\n  }\n  return (crc ^ 0xffffffff) >>> 0;\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9481,
+   "er": 1,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/resumable_checkpoint_writer.test.ts",
+   "tests/resumable_crc32c.test.ts"
+  ]
+ },
+ {
+  "id": "src_resumable_journal.ts_326_repairJournalTail",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/journal.ts",
+  "fileHash": "624e02ae6cdcc16d83ffef9696230a2084dfebc9",
+  "name": "repairJournalTail",
+  "line": 326,
+  "endLine": 348,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 9626,
+  "fnEnd": 10212,
+  "bodyStart": 9730,
+  "bodyEnd": 10212,
+  "sigText": "export async function repairJournalTail(\n  store: OPFSFileStore,\n  path: string,\n): Promise<JournalScanResult>",
+  "doc": "Truncate a torn or corrupt journal tail while retaining every validated\nrecord before it. Callers must hold the session lock while repairing.",
+  "bodyText": "{\n  const release = await store.lock(journalLockPath(path));\n  try {\n    const data = await store.read(path);\n    if (data === undefined) {\n      return { records: [], validBytes: 0 };\n    }\n    const scan = scanJournalRecords(data);\n    if (scan.stoppedReason === undefined) {\n      return scan;\n    }\n    await store.write(path, data.slice(0, scan.validBytes));\n    return {\n      records: scan.records,\n      validBytes: scan.validBytes,\n    };\n  } finally {\n    release();\n  }\n}",
+  "metrics": {
+   "sloc": 20,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7715,
+   "er": 1,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/resumable_journal.test.ts"
+  ]
+ },
+ {
+  "id": "src_resumable_session_probe.ts_7_probeReplayState",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/session_probe.ts",
+  "fileHash": "1297ca243ac9ed7e422ac4d717bfb71685cb8c81",
+  "name": "probeReplayState",
+  "line": 7,
+  "endLine": 65,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 306,
+  "fnEnd": 2275,
+  "bodyStart": 385,
+  "bodyEnd": 2275,
+  "sigText": "export function probeReplayState(\n  state: ResumableReplayState,\n): ResumeProbeResult",
+  "doc": "Present recovery eligibility from the same snapshot used for replay.",
+  "bodyText": "{\n  const result: ResumeProbeResult = {\n    sessionId: state.sessionId,\n    modelId: state.modelId,\n    emittedTokens: state.emittedTokens,\n    processedSeqLen: state.processedSeqLen,\n    resumable: false,\n    recoveryMode: state.emittedTokens > 0 ? \"text_only\" : \"none\",\n  };\n  const stopped = state.scanStoppedReason;\n  if (state.recordCount === 0) {\n    return {\n      ...result,\n      reason:\n        stopped === undefined\n          ? \"missing journal records\"\n          : `journal scan stopped at ${stopped}`,\n    };\n  }\n  if (stopped !== undefined) {\n    return {\n      ...result,\n      reason: `journal scan stopped at ${stopped}; token replay unavailable`,\n    };\n  }\n  if (state.finished) {\n    return { ...result, recoveryMode: \"none\", reason: \"generation finished\" };\n  }\n  let reason: string | undefined;\n  if (!state.hasPromptTokens) {\n    reason = \"missing prompt token record; token replay unavailable\";\n  } else if (!state.hasGenerationConfig) {\n    reason = \"missing generation config record; token replay unavailable\";\n  } else if (!state.hasResumableGenerationConfig) {\n    reason = \"missing resumable generation config; continuation unavailable\";\n  } else if (state.hasUnsupportedGrammarReplay) {\n    reason = \"unsupported grammar replay; token replay unavailable\";\n  } else if (\n    state.emittedTokens > 0 &&\n    state.generatedTokens.at(-1)?.rngState === undefined\n  ) {\n    reason = \"missing RNG state; token replay unavailable\";\n  } else if (state.modelId === \"\") {\n    reason = \"missing model id; token replay unavailable\";\n  }\n  if (reason !== undefined) return { ...result, reason };\n  return {\n    ...result,\n    resumable: true,\n    recoveryMode: \"token_replay\",\n    reason: state.aborted\n      ? \"generation aborted\"\n      : state.engineErrorMessage !== undefined\n        ? `engine error: ${state.engineErrorMessage}`\n        : \"generation incomplete\",\n  };\n}",
+  "metrics": {
+   "sloc": 57,
+   "cc": 16,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7843,
+   "er": 1,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 17.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_resumable_session_store.ts_224_repairSession",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/session_store.ts",
+  "fileHash": "6ebbd90186057dbdd7f669ffe510569e3d97888e",
+  "name": "repairSession",
+  "line": 224,
+  "endLine": 232,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 6338,
+  "fnEnd": 6718,
+  "bodyStart": 6431,
+  "bodyEnd": 6718,
+  "sigText": "async repairSession(\n    session: ResumableSessionHandle,\n  ): Promise<ResumableReplayState>",
+  "doc": "Repair and maintain an idle session. Caller must hold its lifetime lock.",
+  "bodyText": "{\n    await repairJournalTail(this.files, session.paths.journalPath);\n    await this.pruneCommittedCheckpoints(session.sessionId);\n    const state = await readResumableReplayState(this.files, session);\n    if (state.finished) await this.deleteKV(session.sessionId);\n    return state;\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.734,
+   "er": 0,
+   "C_norm": 0.4444,
+   "C_score": -2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0,
+   "AC_score": 4,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_resumable_session_store.ts_235_inspectSession",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/session_store.ts",
+  "fileHash": "6ebbd90186057dbdd7f669ffe510569e3d97888e",
+  "name": "inspectSession",
+  "line": 235,
+  "endLine": 251,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 6808,
+  "fnEnd": 7313,
+  "bodyStart": 6902,
+  "bodyEnd": 7313,
+  "sigText": "async inspectSession(\n    session: ResumableSessionHandle,\n  ): Promise<ResumableReplayState>",
+  "doc": "Active sessions are read without mutation; idle sessions are repaired first.",
+  "bodyText": "{\n    let release: (() => void) | undefined;\n    try {\n      release = await this.files.tryLock(session.paths.lockPath);\n    } catch (err) {\n      if (!(err instanceof CrossContextLockUnavailableError)) throw err;\n    }\n    if (release === undefined)\n      return readResumableReplayState(this.files, session);\n    try {\n      return await this.repairSession(session);\n    } finally {\n      release();\n    }\n  }",
+  "metrics": {
+   "sloc": 15,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7033,
+   "er": 0,
+   "C_norm": 0.4444,
+   "C_score": -2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/browser/resumable_faults_webgpu.spec.js",
+   "tests/browser/resumable_lifecycle_webgpu.spec.js"
+  ]
+ },
+ {
+  "id": "src_resumable_session_store.ts_346_reconcileCheckpoints",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/session_store.ts",
+  "fileHash": "6ebbd90186057dbdd7f669ffe510569e3d97888e",
+  "name": "reconcileCheckpoints",
+  "line": 346,
+  "endLine": 361,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 10339,
+  "fnEnd": 10944,
+  "bodyStart": 10429,
+  "bodyEnd": 10944,
+  "sigText": "async reconcileCheckpoints(\n    sessionId: string,\n  ): Promise<ResumableCheckpointRef[]>",
+  "doc": "Remove incomplete checkpoints and complete directories lacking a commit.",
+  "bodyText": "{\n    const { commits, checkpointIds } =\n      await this.readCheckpointIndex(sessionId);\n    const removed: ResumableCheckpointRef[] = [];\n    for (const checkpointId of checkpointIds) {\n      const ref = this.getCheckpointRef(sessionId, checkpointId);\n      const complete = (await this.files.read(ref.completePath)) !== undefined;\n      if (!complete || !commits.has(checkpointId)) {\n        await this.files.remove(ref.path, { recursive: true });\n        removed.push(ref);\n      }\n    }\n    return removed;\n  }",
+  "metrics": {
+   "sloc": 14,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7729,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_resumable_session_store.ts_364_pruneCommittedCheckpoints",
+  "repo": "mlc-ai__web-llm",
+  "set": "post-cutoff",
+  "file": "src/resumable/session_store.ts",
+  "fileHash": "6ebbd90186057dbdd7f669ffe510569e3d97888e",
+  "name": "pruneCommittedCheckpoints",
+  "line": 364,
+  "endLine": 403,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 11047,
+  "fnEnd": 12608,
+  "bodyStart": 11158,
+  "bodyEnd": 12608,
+  "sigText": "async pruneCommittedCheckpoints(\n    sessionId: string,\n    retain = 2,\n  ): Promise<ResumableCheckpointRef[]>",
+  "doc": "Under the session lock, retain the newest valid commits and remove all other directories.",
+  "bodyText": "{\n    if (!Number.isInteger(retain) || retain < 0) {\n      throw new Error(\"Checkpoint retention count must be non-negative.\");\n    }\n    const { commits, checkpointIds } =\n      await this.readCheckpointIndex(sessionId);\n    const keep = new Set<string>();\n    for (const commit of [...commits.values()].reverse()) {\n      if (keep.size === retain) break;\n      if (!checkpointIds.includes(commit.checkpointId)) continue;\n      const ref = this.getCheckpointRef(sessionId, commit.checkpointId);\n      try {\n        const payload = await readResumableCheckpointPayload(this.files, ref);\n        if (\n          payload !== undefined &&\n          payload.meta.processedSeqLen === commit.processedSeqLen &&\n          (commit.layoutHash === undefined ||\n            payload.meta.layoutHash === commit.layoutHash)\n        ) {\n          keep.add(commit.checkpointId);\n        }\n      } catch (err) {\n        // Do not delete checkpoints on a transient I/O failure.\n        if (!(err instanceof InvalidCheckpointError)) throw err;\n        log.warn(`Ignoring invalid KV checkpoint ${commit.checkpointId}:`, err);\n      }\n    }\n    const removed: ResumableCheckpointRef[] = [];\n    for (const checkpointId of checkpointIds) {\n      if (!keep.has(checkpointId)) {\n        const ref = this.getCheckpointRef(sessionId, checkpointId);\n        await this.files.remove(ref.path, { recursive: true });\n        removed.push(ref);\n      }\n    }\n    return removed;\n  }",
+  "metrics": {
+   "sloc": 36,
+   "cc": 14,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 5,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.4739,
+   "er": 0,
+   "C_norm": 0.6111,
+   "C_score": -0.5,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 14.5,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.025
+  },
+  "blame": {
+   "minTime": 1789292662,
+   "maxTime": 1789292662,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/resumable_session_store.test.ts"
+  ]
+ }
+]

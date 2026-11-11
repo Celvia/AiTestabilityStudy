@@ -1,0 +1,125 @@
+{
+  "repo": "mlc-ai__web-llm",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 530,
+    "2_named": 467,
+    "3_nontrivial_5plus_lines_branch_or_loop": 303,
+    "4_post_cutoff": 162,
+    "5_no_ai_commit_trace": 162,
+    "6_has_doc_comment (scout: test coverage not checked)": 17
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 7,
+    "project": 4,
+    "self_contained": 4,
+    "library": 2
+  },
+  "qualifyingBeforeTestFilter": 17,
+  "functions": [
+    {
+      "file": "src/artifact_manifest.ts",
+      "name": "resolveGenerationExports",
+      "line": 638,
+      "context": "file"
+    },
+    {
+      "file": "src/artifact_manifest.ts",
+      "name": "loadModelPackageManifest",
+      "line": 783,
+      "context": "project"
+    },
+    {
+      "file": "src/audio.ts",
+      "name": "readExtensibleFormat",
+      "line": 63,
+      "context": "file"
+    },
+    {
+      "file": "src/audio.ts",
+      "name": "canonicalLength",
+      "line": 86,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/audio.ts",
+      "name": "lowPassKernel",
+      "line": 247,
+      "context": "library"
+    },
+    {
+      "file": "src/audio.ts",
+      "name": "filteredAt",
+      "line": 269,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/llm_chat.ts",
+      "name": "getSupportedInputKinds",
+      "line": 1100,
+      "context": "file"
+    },
+    {
+      "file": "src/streaming.ts",
+      "name": "managedAsyncIterable",
+      "line": 24,
+      "context": "file"
+    },
+    {
+      "file": "src/streaming.ts",
+      "name": "lazyAsyncIterable",
+      "line": 75,
+      "context": "library"
+    },
+    {
+      "file": "src/support.ts",
+      "name": "planImageResize",
+      "line": 464,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/resumable/crc32c.ts",
+      "name": "crc32c",
+      "line": 11,
+      "context": "file"
+    },
+    {
+      "file": "src/resumable/journal.ts",
+      "name": "repairJournalTail",
+      "line": 326,
+      "context": "file"
+    },
+    {
+      "file": "src/resumable/session_probe.ts",
+      "name": "probeReplayState",
+      "line": 7,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/resumable/session_store.ts",
+      "name": "repairSession",
+      "line": 224,
+      "context": "project"
+    },
+    {
+      "file": "src/resumable/session_store.ts",
+      "name": "inspectSession",
+      "line": 235,
+      "context": "project"
+    },
+    {
+      "file": "src/resumable/session_store.ts",
+      "name": "reconcileCheckpoints",
+      "line": 346,
+      "context": "file"
+    },
+    {
+      "file": "src/resumable/session_store.ts",
+      "name": "pruneCommittedCheckpoints",
+      "line": 364,
+      "context": "project"
+    }
+  ]
+}
