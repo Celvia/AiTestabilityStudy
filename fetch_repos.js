@@ -42,9 +42,9 @@ const MAX_PAGES = 33;                // 33 x 30 = up to 990 per language (GitHub
 const MIN_POST_CUTOFF_COMMITS = 20;  // 'mature' only: the project must still be active
 const MAX_AI_COMMIT_RATIO = 0.10;    // reject if >10% of commits since the cutoff name an AI co-author
 const MIN_FUNCTIONS = 5;             // reject if select.js --scout finds fewer usable functions
-const TARGET_FUNCTIONS = 200;        // stop when accepted projects add up to this many functions (scout count)
-const MAX_ACCEPTED = 15;             // ...or when this many projects are accepted
-const MAX_CHECKED = 500;             // ...or when this many projects have been screened in total (all runs together)
+const TARGET_FUNCTIONS = 500;        // stop when accepted projects add up to this many functions (scout count)
+const MAX_ACCEPTED = 25;             // ...or when this many projects are accepted
+const MAX_CHECKED = 900;             // ...or when this many projects have been screened in total (all runs together)
 const SCOUT_TIMEOUT_MIN = 30;        // big projects can take a while
 
 const ROOT = __dirname;
