@@ -1,0 +1,656 @@
+[
+ {
+  "id": "source_index.ts_17_createRequest",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/index.ts",
+  "fileHash": "a23871da44c56341694bd808670d71bc83b78ae1",
+  "name": "createRequest",
+  "line": 17,
+  "endLine": 31,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 695,
+  "fnEnd": 1377,
+  "bodyStart": 757,
+  "bodyEnd": 1377,
+  "sigText": "const createRequest = (input: Input, getOptions: () => Options): ResponsePromise =>",
+  "doc": "Errors while setting up the request, such as invalid options or a throwing `init` hook, reject the returned promise instead of throwing, the same way `fetch()` reports them, so callers only have one error channel to handle.",
+  "bodyText": "{\n\ttry {\n\t\treturn Ky.create(input, getOptions());\n\t} catch (error: unknown) {\n\t\t// eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- A hook can throw any value, and it must be preserved exactly.\n\t\tconst result = Promise.reject(error) as ResponsePromise;\n\t\t// Matches `Ky.create()`, which only exposes `.bytes()` when the environment implements it.\n\t\tfor (const type of getSupportedResponseTypes()) {\n\t\t\t// Returning the same promise marks it as handled, so a body method call does not also report an unhandled rejection.\n\t\t\tresult[type] = async () => result as never;\n\t\t}\n\n\t\treturn result;\n\t}\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.865,
+   "er": 1,
+   "C_norm": 0.6222,
+   "C_score": -0.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791400554,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_core_Ky.ts_83_cancelReturnedBody",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/core/Ky.ts",
+  "fileHash": "ee936a447d66503397509194afc2cee8e9c181d6",
+  "name": "cancelReturnedBody",
+  "line": 83,
+  "endLine": 87,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 2925,
+  "fnEnd": 3024,
+  "bodyStart": 2951,
+  "bodyEnd": 3024,
+  "sigText": "const cancelReturnedBody = (value: unknown): void =>",
+  "doc": "Only a returned request or response has a body to release.",
+  "bodyText": "{\n\tif (isResponse(value) || isRequest(value)) {\n\t\tcancelBody(value);\n\t}\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.7322,
+   "er": 0,
+   "C_norm": 0.4444,
+   "C_score": -2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791485115,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_core_Ky.ts_202_validateTimeoutOption",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/core/Ky.ts",
+  "fileHash": "ee936a447d66503397509194afc2cee8e9c181d6",
+  "name": "validateTimeoutOption",
+  "line": 202,
+  "endLine": 215,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 6797,
+  "fnEnd": 7225,
+  "bodyStart": 6857,
+  "bodyEnd": 7225,
+  "sigText": "const validateTimeoutOption = (value: unknown, name: 'timeout' | 'totalTimeout'): void =>",
+  "doc": "Both timeout options are milliseconds or `false`. A `NaN` or negative value used to reach `setTimeout()`, which silently clamps it to ~1ms, or to be ignored entirely when `totalTimeout` was not a number.",
+  "bodyText": "{\n\tif (value === false) {\n\t\treturn;\n\t}\n\n\tif (!isNonNegativeNumber(value)) {\n\t\tthrow new TypeError(`The \\`${name}\\` option must be a non-negative number or \\`false\\``);\n\t}\n\n\t// `Infinity` lands here too, since it is not a usable delay either.\n\tif (value > maxSafeTimeout) {\n\t\tthrow new RangeError(`The \\`${name}\\` option cannot be greater than ${maxSafeTimeout}`);\n\t}\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.7537,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791400554,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_core_Ky.ts_221_validateCallbackOptions",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/core/Ky.ts",
+  "fileHash": "ee936a447d66503397509194afc2cee8e9c181d6",
+  "name": "validateCallbackOptions",
+  "line": 221,
+  "endLine": 232,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 7724,
+  "fnEnd": 8246,
+  "bodyStart": 7768,
+  "bodyEnd": 8246,
+  "sigText": "const validateCallbackOptions = (options: Record<string, unknown>): void =>",
+  "doc": "These callbacks are called directly, so a non-function value otherwise surfaces as a runtime error naming Ky's own internals rather than the option the caller set.",
+  "bodyText": "{\n\tfor (const key of ['parseJson', 'stringifyJson', 'fetch', 'onDownloadProgress', 'onUploadProgress'] as const) {\n\t\tif (options[key] !== undefined && typeof options[key] !== 'function') {\n\t\t\tthrow new TypeError(`The \\`${key}\\` option must be a function`);\n\t\t}\n\t}\n\n\tconst {throwHttpErrors} = options;\n\tif (typeof throwHttpErrors !== 'boolean' && typeof throwHttpErrors !== 'function') {\n\t\tthrow new TypeError('The `throwHttpErrors` option must be a boolean or a function');\n\t}\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 6,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7375,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6071,
+   "BC_score": 5.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791400554,
+   "maxTime": 1791400567,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_utils_body.ts_15_cancelBody",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/body.ts",
+  "fileHash": "89d54b4c7944d493f165cc435cf1829249215051",
+  "name": "cancelBody",
+  "line": 15,
+  "endLine": 20,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1093,
+  "fnEnd": 1283,
+  "bodyStart": 1169,
+  "bodyEnd": 1283,
+  "sigText": "export const cancelBody = (value: Request | Response | undefined, keep?: Request | Response): void =>",
+  "doc": "Cancels the body of a request or response that is no longer used, unless `keep` still reads the same stream.\n\nFire-and-forget: cancellation failures from already-locked or already-consumed streams are ignored, and the cancellation is not awaited since a clone leaves extra tee branches that keep the cancel promise pending per the Streams spec.",
+  "bodyText": "{\n\tconst body = value?.body;\n\tif (body && body !== keep?.body) {\n\t\tvoid body.cancel().catch(() => undefined);\n\t}\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6304,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791485115,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_utils_body.ts_149_value",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/body.ts",
+  "fileHash": "89d54b4c7944d493f165cc435cf1829249215051",
+  "name": "value",
+  "line": 149,
+  "endLine": 157,
+  "kind": "ObjectMethod",
+  "isAsync": false,
+  "fnStart": 6959,
+  "fnEnd": 7248,
+  "bodyStart": 6967,
+  "bodyEnd": 7248,
+  "sigText": "value()",
+  "doc": "Native `clone()` creates a new `Response`, which would drop them again.\nKeep the shim replaceable like `Response.prototype.clone` for instrumentation and mocks.",
+  "bodyText": "{\n\t\t\t\tconst clone = nativeClone();\n\t\t\t\t// Cloning replaces the original body too, so retain the error accessor on both branches.\n\t\t\t\tif (response.body && getError) {\n\t\t\t\t\tresponseSizeErrors.set(response.body, getError);\n\t\t\t\t}\n\n\t\t\t\treturn copyResponseMetadata(clone, response);\n\t\t\t}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.852,
+   "er": 0,
+   "C_norm": 0.5778,
+   "C_score": -0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789391808,
+   "maxTime": 1791400579,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/body-size.ts",
+   "test/context.ts",
+   "test/error-data.ts",
+   "test/errors.ts",
+   "test/fetch.ts",
+   "test/formdata-searchparams.ts",
+   "test/headers.ts",
+   "test/hooks.ts",
+   "test/http-error.ts",
+   "test/http-metadata.ts",
+   "test/http-redirects.ts",
+   "test/http-semantics.ts",
+   "test/main.ts",
+   "test/merge.ts",
+   "test/request-body-serialization.ts",
+   "test/request-construction.ts",
+   "test/resilience.ts",
+   "test/response-consumption.ts",
+   "test/response-handling.ts",
+   "test/response-size.ts",
+   "test/retry-decisions.ts",
+   "test/retry-options.ts",
+   "test/retry-timing.ts",
+   "test/retry.ts",
+   "test/stream.ts",
+   "test/validation.ts"
+  ]
+ },
+ {
+  "id": "source_utils_body.ts_167_wrappableBody",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/body.ts",
+  "fileHash": "89d54b4c7944d493f165cc435cf1829249215051",
+  "name": "wrappableBody",
+  "line": 167,
+  "endLine": 174,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 7786,
+  "fnEnd": 8008,
+  "bodyStart": 7850,
+  "bodyEnd": 8008,
+  "sigText": "const wrappableBody = (response: Response): ReadableStream<Uint8Array> | undefined =>",
+  "doc": "The body of a response the two wrappers below can pipe through, or `undefined` when they must leave it alone. A body an `afterResponse` hook already read, or locked with a reader, would otherwise fail with \"The ReadableStream is locked\" instead of the native \"Body is unusable\" error that names the actual mistake. A null body status cannot be given a replacement body at all, and there is nothing left to report once the body is gone.",
+  "bodyText": "{\n\tconst {body} = response;\n\tif (!body || response.bodyUsed || body.locked || nullBodyStatuses.has(response.status)) {\n\t\treturn undefined;\n\t}\n\n\treturn body;\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8698,
+   "er": 0,
+   "C_norm": 0.4333,
+   "C_score": -2.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791400567,
+   "maxTime": 1791400567,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_utils_merge.ts_129_cloneDeep",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/merge.ts",
+  "fileHash": "81cd50b0ef612a20f368f9094b8158169d7474a2",
+  "name": "cloneDeep",
+  "line": 129,
+  "endLine": 167,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 4946,
+  "fnEnd": 6030,
+  "bodyStart": 5043,
+  "bodyEnd": 6030,
+  "sigText": "export const cloneDeep = <T>(value: T, seen: WeakMap<Record<string, unknown> | unknown[], unknown> = new WeakMap()): T =>",
+  "doc": "Recursively clone plain objects and arrays so that `init`-hook mutations to nested `json` or `context` values do not leak into the next request. Non-plain values (functions, class instances, `Date`, `URLSearchParams`, …) are kept by reference, matching how option merging treats them as whole values. The `seen` map keeps shared and cyclic references intact.",
+  "bodyText": "{\n\tif (!isMergeable(value)) {\n\t\treturn value;\n\t}\n\n\tconst existingCopy = seen.get(value);\n\tif (existingCopy) {\n\t\treturn existingCopy as T;\n\t}\n\n\tif (Array.isArray(value)) {\n\t\tconst copy: unknown[] = [];\n\t\tseen.set(value, copy);\n\t\tfor (const item of value) {\n\t\t\tcopy.push(cloneDeep(item, seen));\n\t\t}\n\n\t\treturn copy as T;\n\t}\n\n\t// Preserve a null prototype, which callers use to avoid inheriting from `Object.prototype`.\n\tconst copy: Record<string, unknown> = Object.getPrototypeOf(value) === null ? Object.create(null) : {};\n\tseen.set(value, copy);\n\tfor (const key of Reflect.ownKeys(value)) {\n\t\tif (!Object.prototype.propertyIsEnumerable.call(value, key)) {\n\t\t\tcontinue;\n\t\t}\n\n\t\t// Define instead of assign so a `__proto__` key becomes an own property rather than changing the prototype.\n\t\tObject.defineProperty(copy, key, {\n\t\t\tvalue: cloneDeep((value as Record<PropertyKey, unknown>)[key], seen),\n\t\t\twritable: true,\n\t\t\tenumerable: true,\n\t\t\tconfigurable: true,\n\t\t});\n\t}\n\n\treturn copy as T;\n}",
+  "metrics": {
+   "sloc": 31,
+   "cc": 8,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7554,
+   "er": 0,
+   "C_norm": 0,
+   "C_score": -6.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789171944,
+   "maxTime": 1791400203,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_utils_merge.ts_188_mergeHeaderContainers",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/merge.ts",
+  "fileHash": "81cd50b0ef612a20f368f9094b8158169d7474a2",
+  "name": "mergeHeaderContainers",
+  "line": 188,
+  "endLine": 196,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 7410,
+  "fnEnd": 7757,
+  "bodyStart": 7498,
+  "bodyEnd": 7757,
+  "sigText": "export const mergeHeaderContainers = (source1: KyHeadersInit, source2: KyHeadersInit): Record<string, string | undefined> =>",
+  "doc": "Header names are case-insensitive, so they are normalized to lowercase (like `Headers` does) so that overrides and `undefined` deletions match regardless of how the name was spelled and `init` hooks can rely on lowercase keys.\nAn `undefined` value is kept as a deletion marker so it can still remove a header inherited from a `Request` input when the request is created.",
+  "bodyText": "{\n\tconst result = new Map<string, string | undefined>();\n\n\tfor (const [key, value] of [...Object.entries(toHeaderObject(source1)), ...Object.entries(toHeaderObject(source2))]) {\n\t\tresult.set(key.toLowerCase(), value);\n\t}\n\n\treturn Object.fromEntries(result);\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.934,
+   "er": 0,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789171944,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_utils_merge.ts_238_resolveItemMarkers",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/merge.ts",
+  "fileHash": "81cd50b0ef612a20f368f9094b8158169d7474a2",
+  "name": "resolveItemMarkers",
+  "line": 238,
+  "endLine": 250,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 9927,
+  "fnEnd": 10500,
+  "bodyStart": 10053,
+  "bodyEnd": 10500,
+  "sigText": "const resolveItemMarkers = (value: Record<string, unknown> | unknown[], resolveItem: (item: unknown) => unknown): Record<string, unknown> | unknown[] =>",
+  "doc": "Copies the array or object only when an item actually changes, so an untouched value keeps its identity. A hole in a sparse array is skipped, which is fine since it holds no wrapper.",
+  "bodyText": "{\n\tlet resolved: Record<string, unknown> | unknown[] | undefined;\n\tfor (const [key, item] of Object.entries(value)) {\n\t\tconst replacement = resolveItem(item);\n\t\tif (replacement !== item) {\n\t\t\tresolved ??= Array.isArray(value) ? [...value] : {...value};\n\t\t\t// An array index is written through its string key, the same way `Object.entries()` gave it.\n\t\t\t(resolved as Record<string, unknown>)[key] = replacement;\n\t\t}\n\t}\n\n\treturn resolved ?? value;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8588,
+   "er": 0,
+   "C_norm": 0.3333,
+   "C_score": -3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791400321,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "source_utils_merge.ts_256_resolveReplaceMarkers",
+  "repo": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "file": "source/utils/merge.ts",
+  "fileHash": "81cd50b0ef612a20f368f9094b8158169d7474a2",
+  "name": "resolveReplaceMarkers",
+  "line": 256,
+  "endLine": 271,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 11245,
+  "fnEnd": 11654,
+  "bodyStart": 11307,
+  "bodyEnd": 11654,
+  "sigText": "const resolveReplaceMarkers = (value: unknown, resolved: Map<unknown, unknown>): unknown =>",
+  "doc": "`replaceOption()` can wrap a value at any depth of a deep-merged option, but a wrapper is only unwrapped where a merge actually runs, so a wrapper on a key with no parent value kept its `{value}` envelope. This resolves the leftovers in one pass, copying only the branches that actually contained a wrapper so every other value keeps its identity. `resolved` maps each visited value to its result, so a value shared by two branches is walked once and stays shared, and a cyclic option cannot recurse forever: a value still being resolved maps to itself.",
+  "bodyText": "{\n\tif (!isMergeable(value)) {\n\t\treturn value;\n\t}\n\n\tif (resolved.has(value)) {\n\t\treturn resolved.get(value);\n\t}\n\n\tresolved.set(value, value);\n\tconst resolveItem = (item: unknown) => resolveReplaceMarkers(getReplaceState(item).value, resolved);\n\tconst result = resolveItemMarkers(value, resolveItem);\n\tresolved.set(value, result);\n\n\treturn result;\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9238,
+   "er": 0,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791400321,
+   "maxTime": 1791485115,
+   "postShare": 1,
+   "commits": 4
+  },
+  "testFiles": []
+ }
+]

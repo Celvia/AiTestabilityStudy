@@ -1,0 +1,88 @@
+{
+  "repo": "sindresorhus__ky",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 111,
+    "2_named": 64,
+    "3_nontrivial_5plus_lines_branch_or_loop": 50,
+    "4_post_cutoff": 14,
+    "5_no_ai_commit_trace": 14,
+    "6_has_doc_comment (scout: test coverage not checked)": 11
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 3,
+    "self_contained": 3,
+    "file": 5
+  },
+  "qualifyingBeforeTestFilter": 11,
+  "functions": [
+    {
+      "file": "source/index.ts",
+      "name": "createRequest",
+      "line": 17,
+      "context": "project"
+    },
+    {
+      "file": "source/core/Ky.ts",
+      "name": "cancelReturnedBody",
+      "line": 83,
+      "context": "project"
+    },
+    {
+      "file": "source/core/Ky.ts",
+      "name": "validateTimeoutOption",
+      "line": 202,
+      "context": "project"
+    },
+    {
+      "file": "source/core/Ky.ts",
+      "name": "validateCallbackOptions",
+      "line": 221,
+      "context": "self_contained"
+    },
+    {
+      "file": "source/utils/body.ts",
+      "name": "cancelBody",
+      "line": 15,
+      "context": "self_contained"
+    },
+    {
+      "file": "source/utils/body.ts",
+      "name": "value",
+      "line": 149,
+      "context": "file"
+    },
+    {
+      "file": "source/utils/body.ts",
+      "name": "wrappableBody",
+      "line": 167,
+      "context": "file"
+    },
+    {
+      "file": "source/utils/merge.ts",
+      "name": "cloneDeep",
+      "line": 129,
+      "context": "file"
+    },
+    {
+      "file": "source/utils/merge.ts",
+      "name": "mergeHeaderContainers",
+      "line": 188,
+      "context": "file"
+    },
+    {
+      "file": "source/utils/merge.ts",
+      "name": "resolveItemMarkers",
+      "line": 238,
+      "context": "self_contained"
+    },
+    {
+      "file": "source/utils/merge.ts",
+      "name": "resolveReplaceMarkers",
+      "line": 256,
+      "context": "file"
+    }
+  ]
+}

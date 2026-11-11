@@ -1,0 +1,39 @@
+{
+  "name": "sindresorhus__ky",
+  "set": "post-cutoff",
+  "repoDir": "./repos/sindresorhus__ky",
+  "runDir": "./runs/sindresorhus__ky",
+  "analyzerDir": "../JSTestabilityStudy",
+  "boundsFile": "../JSTestabilityStudy/outputs/outputs_v4/global_bounds.json",
+  "srcGlobs": [
+    "source/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"
+  ],
+  "testGlobs": [
+    "**/test/**/*",
+    "**/tests/**/*",
+    "**/__tests__/**/*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/fixtures/**/*"
+  ],
+  "testCommand": "npx ava --concurrency=1 \"test/*.ts\" \"!test/browser.ts\"",
+  "affectedTestCommand": null,
+  "compileCommand": "npx tsc --noEmit -p tsconfig.json",
+  "coverageCommand": "npx --yes c8 --reporter=json --reports-dir=coverage --include \"source/**\" npx ava --concurrency=1 \"test/*.ts\" \"!test/browser.ts\"",
+  "coverageFile": "coverage/coverage-final.json",
+  "coverageBy": "statements",
+  "cutoffDate": "2026-07-01",
+  "bufferDays": 31,
+  "sampleSize": 150,
+  "seed": 42,
+  "conditions": [
+    "baseline"
+  ],
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "maxTokens": 8000
+  },
+  "_todo": "Guessed from the \"ava\" test runner. Before the full run: npm install && npm test in repos/sindresorhus__ky, then check testCommand / compileCommand / coverageCommand."
+}

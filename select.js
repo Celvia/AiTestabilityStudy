@@ -52,10 +52,15 @@ function main() {
       // Coverage files use full OS paths (C:\...\src\x.ts on Windows); normalize to "src/x.ts" like fast-glob.
       const rel = path.relative(path.resolve(cfg.repoDir), path.resolve(absFile)).split(path.sep).join('/').replace(/\\/g, '/');
       const set = covered.get(rel) || new Set();
-      for (const [k, info] of Object.entries(fc.fnMap || {})) {
-        if ((fc.f[k] || 0) > 0) {
-          set.add(info.loc.start.line);
-          if (info.decl) set.add(info.decl.start.line);
+      if (cfg.coverageBy === 'statements') {
+      // Some c8 + TypeScript setups (e.g. tsx) leave arrow functions out of fnMap; statements are still mapped.
+      for (const [k, info] of Object.entries(fc.statementMap || {})) if ((fc.s[k] || 0) > 0) set.add(info.start.line);
+      } else {
+        for (const [k, info] of Object.entries(fc.fnMap || {})) {
+          if ((fc.f[k] || 0) > 0) {
+            set.add(info.loc.start.line);
+            if (info.decl) set.add(info.decl.start.line);
+          }
         }
       }
       covered.set(rel, set);
@@ -116,7 +121,11 @@ function main() {
       bump('5_no_ai_commit_trace');
       if (!scout) {
         const cs = covered.get(rel);
-        if (!cs || !cs.has(fn.line)) continue;
+        // 'statements': executed if a statement INSIDE the body ran (not the declaration on the first line).
+        const ran = cfg.coverageBy === 'statements'
+          ? !!cs && [...cs].some((l) => l > fn.line && l < fn.endLine)
+          : !!cs && cs.has(fn.line);
+        if (!ran) continue;
         bump('6_executed_by_passing_test');
       }
       if (cfg.requireDocOrSpec && !fn.doc) continue;
