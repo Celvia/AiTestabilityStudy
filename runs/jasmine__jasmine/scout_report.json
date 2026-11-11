@@ -1,0 +1,32 @@
+{
+  "repo": "jasmine__jasmine",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 2302,
+    "2_named": 1904,
+    "3_nontrivial_5plus_lines_branch_or_loop": 874,
+    "4_post_cutoff": 12,
+    "5_no_ai_commit_trace": 12,
+    "6_has_doc_comment (scout: test coverage not checked)": 2
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 2
+  },
+  "qualifyingBeforeTestFilter": 2,
+  "functions": [
+    {
+      "file": "src/core/diffAwareTruncate.js",
+      "name": "diffAwareTruncate",
+      "line": 8,
+      "context": "file"
+    },
+    {
+      "file": "lib/jasmine-core/jasmine.js",
+      "name": "diffAwareTruncate",
+      "line": 3864,
+      "context": "file"
+    }
+  ]
+}

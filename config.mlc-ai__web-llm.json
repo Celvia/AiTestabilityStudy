@@ -33,6 +33,5 @@
     "model": "claude-sonnet-5-5",
     "effort": "medium",
     "maxTokens": 8000
-  },
-  "_todo": "Guessed from the \"jest\" test runner. Before the full run: npm install && npm test in repos/mlc-ai__web-llm, then check testCommand / compileCommand / coverageCommand."
+  }
 }

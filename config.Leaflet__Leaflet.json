@@ -33,6 +33,5 @@
     "model": "claude-sonnet-5-5",
     "effort": "medium",
     "maxTokens": 8000
-  },
-  "_todo": "Guessed from the \"vitest\" test runner. Before the full run: npm install && npm test in repos/Leaflet__Leaflet, then check testCommand / compileCommand / coverageCommand."
+  }
 }

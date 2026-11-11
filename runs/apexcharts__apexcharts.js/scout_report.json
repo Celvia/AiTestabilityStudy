@@ -1,0 +1,4383 @@
+{
+  "repo": "apexcharts__apexcharts.js",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 4060,
+    "2_named": 3156,
+    "3_nontrivial_5plus_lines_branch_or_loop": 2200,
+    "4_post_cutoff": 781,
+    "5_no_ai_commit_trace": 776,
+    "6_has_doc_comment (scout: test coverage not checked)": 726
+  },
+  "removedByAiTrace": {
+    "ai_email": 4,
+    "ai_author_name": 4,
+    "coauthor_ai": 1
+  },
+  "contextLevels": {
+    "project": 209,
+    "file": 357,
+    "self_contained": 150,
+    "library": 10
+  },
+  "qualifyingBeforeTestFilter": 726,
+  "functions": [
+    {
+      "file": "src/apexcharts.js",
+      "name": "unloadedTypeRejection",
+      "line": 98,
+      "context": "project"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "_unregister",
+      "line": 491,
+      "context": "file"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "trellis",
+      "line": 2017,
+      "context": "project"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "rowSeries",
+      "line": 2419,
+      "context": "project"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "promotePanel",
+      "line": 2917,
+      "context": "file"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "restorePanels",
+      "line": 2927,
+      "context": "file"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "_watchTokenFont",
+      "line": 3015,
+      "context": "project"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "_beforePrint",
+      "line": 3197,
+      "context": "file"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "_afterPrint",
+      "line": 3246,
+      "context": "file"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "_resizeReturns",
+      "line": 3362,
+      "context": "file"
+    },
+    {
+      "file": "src/apexcharts.js",
+      "name": "_parentGrowth",
+      "line": 3400,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Bar.js",
+      "name": "extentOf",
+      "line": 1429,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Bar.js",
+      "name": "pathBox",
+      "line": 1485,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Bar.js",
+      "name": "squareLike",
+      "line": 1528,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/BarStacked.js",
+      "name": "settleHeldMirrors",
+      "line": 320,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/BarStacked.js",
+      "name": "_setTop",
+      "line": 678,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/BoxCandleStick.js",
+      "name": "_identityLost",
+      "line": 37,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/HeatMap.js",
+      "name": "cellSpan",
+      "line": 25,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/HeatMap.js",
+      "name": "padXRange",
+      "line": 85,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/HeatMap.js",
+      "name": "cellShapePath",
+      "line": 599,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/HeatMap.js",
+      "name": "applyHexagonClipPath",
+      "line": 645,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_colorNodes",
+      "line": 187,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_relayout",
+      "line": 236,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_stretchTo",
+      "line": 322,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_box",
+      "line": 352,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_renderLabels",
+      "line": 625,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_renderMoreMark",
+      "line": 737,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Icicle.js",
+      "name": "_truncate",
+      "line": 791,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Line.js",
+      "name": "_collapsedBaselineRow",
+      "line": 401,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Line.js",
+      "name": "stackTopAt",
+      "line": 582,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Line.js",
+      "name": "isStackedSeries",
+      "line": 594,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Line.js",
+      "name": "_percentRows",
+      "line": 614,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Line.js",
+      "name": "_recordStackTops",
+      "line": 666,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Pie.js",
+      "name": "getSliceMovers",
+      "line": 1303,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Pie.js",
+      "name": "getSliceOffsetVector",
+      "line": 1373,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Pie.js",
+      "name": "showHoverOutline",
+      "line": 1393,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Pie.js",
+      "name": "hideHoverOutline",
+      "line": 1445,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Radar.js",
+      "name": "scalePath",
+      "line": 33,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Radial.js",
+      "name": "dialAngle",
+      "line": 27,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Radial.js",
+      "name": "bandGapDegrees",
+      "line": 46,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Radial.js",
+      "name": "_fraction",
+      "line": 879,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Radial.js",
+      "name": "_arcEnd",
+      "line": 894,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/RangeBar.js",
+      "name": "recordColumnGeometry",
+      "line": 556,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Sunburst.js",
+      "name": "_morphSourceFor",
+      "line": 397,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Sunburst.js",
+      "name": "_morphArcFrom",
+      "line": 429,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Sunburst.js",
+      "name": "_gated",
+      "line": 469,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Sunburst.js",
+      "name": "_continueMorph",
+      "line": 509,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "withFills",
+      "line": 52,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_levelCfg",
+      "line": 659,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_levelHeader",
+      "line": 705,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_parentsBySeries",
+      "line": 752,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "walk",
+      "line": 757,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_parentChrome",
+      "line": 826,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_parentLabel",
+      "line": 1166,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_makeParentAccessible",
+      "line": 1192,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "zoomLive",
+      "line": 1292,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_zoomEnabled",
+      "line": 1303,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_resolveFocus",
+      "line": 1325,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "walk",
+      "line": 1331,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_zoomTo",
+      "line": 1360,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_refocus",
+      "line": 1378,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_zoomCamera",
+      "line": 1427,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "lead",
+      "line": 1599,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_focusChain",
+      "line": 1749,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_tip",
+      "line": 1919,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_drawnTotal",
+      "line": 1972,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_subtreeArea",
+      "line": 1990,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_countLeaves",
+      "line": 2006,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_labelCanShow",
+      "line": 2056,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_morphSourceForLeaf",
+      "line": 2250,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Treemap.js",
+      "name": "_rideTile",
+      "line": 2307,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "uniqueId",
+      "line": 59,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "_resolveLayoutProvider",
+      "line": 853,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "_size",
+      "line": 2556,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "_baseSpec",
+      "line": 2570,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "_resolveMark",
+      "line": 2587,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "_glyphSpec",
+      "line": 2637,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Unit.js",
+      "name": "_seedSprings",
+      "line": 2890,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/Violin.js",
+      "name": "_prevBody",
+      "line": 589,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Violin.js",
+      "name": "adoptBarRenderer",
+      "line": 848,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/Violin.js",
+      "name": "crossSign",
+      "line": 877,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Violin.js",
+      "name": "laneFrac",
+      "line": 891,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/Violin.js",
+      "name": "resolveLanes",
+      "line": 921,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/features/raincloud.js",
+      "name": "raincloudTransform",
+      "line": 70,
+      "context": "project"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "histogramValues",
+      "line": 67,
+      "context": "project"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "histogramTransform",
+      "line": 102,
+      "context": "project"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "violinTransform",
+      "line": 238,
+      "context": "project"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "sampleTransform",
+      "line": 280,
+      "context": "project"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "recordObservations",
+      "line": 327,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "thinClusters",
+      "line": 374,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "keptAt",
+      "line": 384,
+      "context": "file"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "toUnitSeries",
+      "line": 426,
+      "context": "file"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "histogramRows",
+      "line": 470,
+      "context": "project"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "formatEdge",
+      "line": 506,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/features/stats.js",
+      "name": "pointsRowSource",
+      "line": 520,
+      "context": "project"
+    },
+    {
+      "file": "src/libs/Treemap-squared.js",
+      "name": "computeArea",
+      "line": 185,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/libs/Treemap-squared.js",
+      "name": "layoutLevel",
+      "line": 214,
+      "context": "file"
+    },
+    {
+      "file": "src/libs/Treemap-squared.js",
+      "name": "generateNested",
+      "line": 299,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Animations.js",
+      "name": "onFrame",
+      "line": 51,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Animations.js",
+      "name": "trackSeriesTween",
+      "line": 823,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/AxisMapping.js",
+      "name": "plotRect",
+      "line": 90,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "markerSeriesIndex",
+      "line": 52,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "addEntry",
+      "line": 99,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "buildIndex",
+      "line": 113,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "getIndex",
+      "line": 170,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "liveCentre",
+      "line": 188,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "isStale",
+      "line": 199,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/CoincidentMarkers.js",
+      "name": "locate",
+      "line": 212,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Core.js",
+      "name": "_takeHeldDimensions",
+      "line": 704,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Core.js",
+      "name": "_applyWeaveReservation",
+      "line": 842,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Core.js",
+      "name": "unhookBrush",
+      "line": 1294,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/CoreUtils.js",
+      "name": "percentStackKinds",
+      "line": 505,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "isRawSample",
+      "line": 52,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "subtreeTotal",
+      "line": 97,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "toNum",
+      "line": 120,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "_parseViolinSummary",
+      "line": 819,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "_isBoxPlotSeries",
+      "line": 919,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "applySeriesTransform",
+      "line": 1927,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "_withoutStats",
+      "line": 2048,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "flattenTreemapHierarchy",
+      "line": 2091,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Data.js",
+      "name": "assertAxisSeriesShape",
+      "line": 2338,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "setStyleDefaults",
+      "line": 129,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "resolveCssVars",
+      "line": 148,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "applyExportStyles",
+      "line": 190,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "collectFontFamilies",
+      "line": 401,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "collectFontFaceRules",
+      "line": 443,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "pushFromText",
+      "line": 455,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "walkRules",
+      "line": 469,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "walkSheet",
+      "line": 484,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "inlineFontFaceUrls",
+      "line": 579,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "fetchAsDataUri",
+      "line": 614,
+      "context": "library"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "datetimeText",
+      "line": 969,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "rowX",
+      "line": 1026,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Exports.js",
+      "name": "scaleCat",
+      "line": 1043,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Filters.js",
+      "name": "sliceExpandOffset",
+      "line": 59,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Graphics.js",
+      "name": "seriesDash",
+      "line": 468,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "gridDivideRect",
+      "line": 34,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "gridDivideShape",
+      "line": 105,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "hilbertIndex",
+      "line": 203,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "makeColorLerp",
+      "line": 272,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "runPieceTween",
+      "line": 317,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "write",
+      "line": 331,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/MorphPieces.js",
+      "name": "frame",
+      "line": 345,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "_captureGhost",
+      "line": 417,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "_countUnitSeries",
+      "line": 552,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "_makePieceLayer",
+      "line": 601,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "_cancelPieces",
+      "line": 634,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "edge",
+      "line": 747,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "_solidFill",
+      "line": 1072,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "_cutMark",
+      "line": 1087,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "rectPath",
+      "line": 1311,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/MorphTypeChange.js",
+      "name": "hasKeyedMarks",
+      "line": 1773,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Range.js",
+      "name": "_xPixelTolerance",
+      "line": 42,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Range.js",
+      "name": "_autoScaleXBounds",
+      "line": 83,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Range.js",
+      "name": "allPointLabelsFit",
+      "line": 739,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Responsive.js",
+      "name": "collectPaths",
+      "line": 46,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Responsive.js",
+      "name": "lookup",
+      "line": 65,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Responsive.js",
+      "name": "setPath",
+      "line": 84,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Responsive.js",
+      "name": "absorb",
+      "line": 133,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/RowSourceRegistry.js",
+      "name": "registerRowSource",
+      "line": 57,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/RowSourceRegistry.js",
+      "name": "rowSourceFor",
+      "line": 95,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Scales.js",
+      "name": "resolveBound",
+      "line": 31,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Scales.js",
+      "name": "_resolveLogTickAmount",
+      "line": 523,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Scales.js",
+      "name": "_thinToTickAmount",
+      "line": 536,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Series.js",
+      "name": "treemapLabelLook",
+      "line": 178,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/Series.js",
+      "name": "settleCollapsedShapes",
+      "line": 220,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Series.js",
+      "name": "clearGroup",
+      "line": 241,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Series.js",
+      "name": "getActiveConfigSeriesIndexByGroup",
+      "line": 768,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/SeriesTransformRegistry.js",
+      "name": "registerSeriesTransform",
+      "line": 43,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "applyModePaper",
+      "line": 245,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "_declaration",
+      "line": 446,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "_readDesignSystem",
+      "line": 468,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "_designSystemColors",
+      "line": 488,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "_applyRadiusFactor",
+      "line": 502,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "distributedCount",
+      "line": 837,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Theme.js",
+      "name": "modeDefaultsFilled",
+      "line": 922,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Toolbar.js",
+      "name": "yaxisForXWindow",
+      "line": 708,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/Toolbar.js",
+      "name": "_watchOutside",
+      "line": 841,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Toolbar.js",
+      "name": "_onOutside",
+      "line": 845,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/Toolbar.js",
+      "name": "clearZoomAffordance",
+      "line": 895,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/UnitLayoutRegistry.js",
+      "name": "registerUnitLayout",
+      "line": 48,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/UnitMarkRegistry.js",
+      "name": "normalizeUnitMark",
+      "line": 57,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/UnitMarkRegistry.js",
+      "name": "registerUnitMark",
+      "line": 94,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/ZoomPanSelection.js",
+      "name": "_showWheelHint",
+      "line": 420,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/ZoomPanSelection.js",
+      "name": "_focusForKeyboard",
+      "line": 482,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/ZoomPanSelection.js",
+      "name": "escapeResetEvent",
+      "line": 511,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/ZoomPanSelection.js",
+      "name": "_clampSelectionRectToPlot",
+      "line": 848,
+      "context": "file"
+    },
+    {
+      "file": "src/pictograms/registry.js",
+      "name": "marks",
+      "line": 29,
+      "context": "file"
+    },
+    {
+      "file": "src/pictograms/registry.js",
+      "name": "registerMarks",
+      "line": 48,
+      "context": "file"
+    },
+    {
+      "file": "src/pictograms/registry.js",
+      "name": "unregisterMarks",
+      "line": 71,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/DOMShim.js",
+      "name": "_textLines",
+      "line": 225,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "toString",
+      "line": 60,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "closest",
+      "line": 157,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "setAttributeNS",
+      "line": 189,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "getBoundingClientRect",
+      "line": 203,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "matchesCompound",
+      "line": 277,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "matchesChain",
+      "line": 311,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "querySelectorAll",
+      "line": 350,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "walk",
+      "line": 358,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/RenderShim.js",
+      "name": "legendRect",
+      "line": 380,
+      "context": "file"
+    },
+    {
+      "file": "src/ssr/SSRRenderer.js",
+      "name": "_extractLegend",
+      "line": 143,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/registry.js",
+      "name": "layouts",
+      "line": 28,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/registry.js",
+      "name": "registerShapes",
+      "line": 44,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/registry.js",
+      "name": "unregisterShapes",
+      "line": 66,
+      "context": "file"
+    },
+    {
+      "file": "src/utils/Color.js",
+      "name": "resolveRGBA",
+      "line": 24,
+      "context": "project"
+    },
+    {
+      "file": "src/utils/Color.js",
+      "name": "lerpRGBA",
+      "line": 44,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/dash.js",
+      "name": "parseDash",
+      "line": 21,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/dash.js",
+      "name": "isDashPattern",
+      "line": 55,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/MissingFeature.js",
+      "name": "warnMissingFeature",
+      "line": 29,
+      "context": "library"
+    },
+    {
+      "file": "src/utils/nameAsHtml.js",
+      "name": "nameAsHtml",
+      "line": 10,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/PendingAddons.js",
+      "name": "drainPendingAddons",
+      "line": 24,
+      "context": "library"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "stringifyForCompare",
+      "line": 176,
+      "context": "file"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "decimalPlaces",
+      "line": 254,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "readColor",
+      "line": 528,
+      "context": "file"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "isColor",
+      "line": 546,
+      "context": "project"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "mixColor",
+      "line": 567,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "editDistance",
+      "line": 793,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/Utils.js",
+      "name": "nearestName",
+      "line": 826,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/Breadcrumb.js",
+      "name": "breadcrumbCeiling",
+      "line": 118,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/Breadcrumb.js",
+      "name": "placeInReservedBand",
+      "line": 155,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/Breadcrumb.js",
+      "name": "refocusBreadcrumb",
+      "line": 295,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/Hierarchy.js",
+      "name": "buildSeriesRoots",
+      "line": 161,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/Hierarchy.js",
+      "name": "hasNesting",
+      "line": 213,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/Hierarchy.js",
+      "name": "morphKey",
+      "line": 248,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/Jitter.js",
+      "name": "jitterExtent",
+      "line": 24,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/OuterLabels.js",
+      "name": "measureLabelWidth",
+      "line": 117,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/PreviousPaths.js",
+      "name": "prevRecords",
+      "line": 28,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "stdDev",
+      "line": 61,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "rowsByBin",
+      "line": 89,
+      "context": "library"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "fiveNumberSummary",
+      "line": 120,
+      "context": "library"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "kernelDensity",
+      "line": 167,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "normalizeCounts",
+      "line": 224,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "observationsOf",
+      "line": 262,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/Stats.js",
+      "name": "deriveStat",
+      "line": 316,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_isBarLikeSeries",
+      "line": 593,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_pointerHoversOneMark",
+      "line": 857,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_canvasMarker",
+      "line": 1042,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_canvasCell",
+      "line": 1339,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_canvasMark",
+      "line": 1363,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_canvasMarkRect",
+      "line": 1385,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_getBatchedFocusEl",
+      "line": 1434,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_drawCanvasFocusRing",
+      "line": 1454,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_drawCanvasMarkFocusRing",
+      "line": 1487,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/accessibility/KeyboardNavigation.js",
+      "name": "_drawCanvasMarkerFocusRing",
+      "line": 1512,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/animations/AxisTransition.js",
+      "name": "finishChromeTweens",
+      "line": 269,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/AxisTransition.js",
+      "name": "landChromeTweens",
+      "line": 284,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "currentCircle",
+      "line": 65,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "toPlot",
+      "line": 79,
+      "context": "library"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "textAt",
+      "line": 98,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "readTexts",
+      "line": 125,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "drawnBox",
+      "line": 153,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "captureCircle",
+      "line": 176,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/animations/CircleTransition.js",
+      "name": "fitsTheChart",
+      "line": 266,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/DataLabelTransition.js",
+      "name": "nearestIndex",
+      "line": 227,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "readTranslate",
+      "line": 34,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "currentPlotRect",
+      "line": 51,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "landOnGesture",
+      "line": 104,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "nums",
+      "line": 124,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "gridLines",
+      "line": 141,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "captureLayout",
+      "line": 172,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "drive",
+      "line": 259,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "easeFrom",
+      "line": 279,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "nudge",
+      "line": 294,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/animations/LayoutTransition.js",
+      "name": "slide",
+      "line": 311,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/annotations/PointsAnnotations.js",
+      "name": "getConstrainedLabelX",
+      "line": 184,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/axes/AxesUtils.js",
+      "name": "categoryLabelStep",
+      "line": 31,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/axes/AxesUtils.js",
+      "name": "pruneRedundantLabelTitles",
+      "line": 382,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/axes/Grid.js",
+      "name": "_drawXTick",
+      "line": 232,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/dimensions/Dimensions.js",
+      "name": "gridPadForBreadcrumb",
+      "line": 218,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/dimensions/Grid.js",
+      "name": "_edgeNeedInWindow",
+      "line": 132,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/dimensions/Grid.js",
+      "name": "gridPadForStackedTotalDataLabels",
+      "line": 172,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/dimensions/Helpers.js",
+      "name": "_strokeTracesDataPoints",
+      "line": 232,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/dimensions/Helpers.js",
+      "name": "_getSeriesYExtremes",
+      "line": 247,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/dimensions/XAxis.js",
+      "name": "uprightLabelsRightPad",
+      "line": 220,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/drilldown/Drilldown.js",
+      "name": "_pointLabel",
+      "line": 842,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/drilldown/Drilldown.js",
+      "name": "_retired",
+      "line": 859,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/drilldown/Drilldown.js",
+      "name": "warnSliceOffsetDisabled",
+      "line": 962,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/drilldown/Drilldown.js",
+      "name": "_isClickThroughMark",
+      "line": 1061,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/drilldown/Drilldown.js",
+      "name": "_seriesNeedsDrillMarker",
+      "line": 1126,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/drilldown/DrilldownLoading.js",
+      "name": "_cfg",
+      "line": 32,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/drilldown/DrilldownLoading.js",
+      "name": "show",
+      "line": 44,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/drilldown/DrilldownLoading.js",
+      "name": "hide",
+      "line": 82,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/dumbbell/DumbbellData.js",
+      "name": "readDatum",
+      "line": 45,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/dumbbell/DumbbellData.js",
+      "name": "isPairShaped",
+      "line": 71,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/dumbbell/DumbbellData.js",
+      "name": "joinOnX",
+      "line": 92,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/dumbbell/DumbbellData.js",
+      "name": "dumbbellTransform",
+      "line": 144,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/helpers/DataLabelOverlap.js",
+      "name": "pickBalancedLoser",
+      "line": 103,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/helpers/DataLabelOverlap.js",
+      "name": "resolveLabelOverlaps",
+      "line": 132,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/helpers/DataLabelOverlap.js",
+      "name": "clampShift",
+      "line": 147,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/helpers/InitCtxVariables.js",
+      "name": "get",
+      "line": 231,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/helpers/InitCtxVariables.js",
+      "name": "get",
+      "line": 244,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/helpers/RawStash.js",
+      "name": "stashSeries",
+      "line": 38,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/helpers/UpdateHelpers.js",
+      "name": "seriesIndexOf",
+      "line": 103,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/helpers/UpdateHelpers.js",
+      "name": "syncSharedLogAxes",
+      "line": 444,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/helpers/UpdateHelpers.js",
+      "name": "isSharedLogAxes",
+      "line": 487,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/helpers/UpdateHelpers.js",
+      "name": "sharedLogAxesStale",
+      "line": 510,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/helpers/XKey.js",
+      "name": "xKey",
+      "line": 25,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/helpers/XKey.js",
+      "name": "withX",
+      "line": 47,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "seriesHasHighlight",
+      "line": 108,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "canDrawParts",
+      "line": 233,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "valueAt",
+      "line": 293,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_warn",
+      "line": 303,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "parse",
+      "line": 313,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_inactive",
+      "line": 492,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_parseCircle",
+      "line": 511,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_publish",
+      "line": 581,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "capture",
+      "line": 611,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_tween",
+      "line": 689,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "step",
+      "line": 706,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "bar",
+      "line": 749,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_beginRender",
+      "line": 825,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_orphans",
+      "line": 851,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_barGeometry",
+      "line": 920,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_rect",
+      "line": 1000,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_stackGeometry",
+      "line": 1031,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_partRow",
+      "line": 1468,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_lineBuild",
+      "line": 1501,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_swap",
+      "line": 1531,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_lineBase",
+      "line": 1551,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_fadeLine",
+      "line": 1577,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "set",
+      "line": 1604,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_lineLabels",
+      "line": 1668,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_captureLabels",
+      "line": 1751,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_rideLabels",
+      "line": 1818,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_paintBar",
+      "line": 1914,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "strength",
+      "line": 2081,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_hitProxy",
+      "line": 2197,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_settleHeld",
+      "line": 2235,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_from",
+      "line": 2266,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_partGroup",
+      "line": 2301,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_emitPart",
+      "line": 2320,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_fade",
+      "line": 2375,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "set",
+      "line": 2389,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_runningExt",
+      "line": 2449,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_contrastLabels",
+      "line": 2471,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "tooltipRow",
+      "line": 2518,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "drillView",
+      "line": 2600,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_fire",
+      "line": 2630,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "afterRender",
+      "line": 2658,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "set",
+      "line": 2687,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_setCircle",
+      "line": 2768,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_apply",
+      "line": 2814,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "_rawSeries",
+      "line": 2829,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "pathSpan",
+      "line": 2860,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "nearest",
+      "line": 2882,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "swatch",
+      "line": 2935,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/HighlightFilter.js",
+      "name": "scalePath",
+      "line": 2979,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "piePass",
+      "line": 43,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "wrapCentre",
+      "line": 109,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "centre",
+      "line": 141,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "labelsCfg",
+      "line": 162,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "moves",
+      "line": 342,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "wedge",
+      "line": 358,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "label",
+      "line": 559,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/PiePart.js",
+      "name": "ride",
+      "line": 631,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "ring",
+      "line": 154,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "arcD",
+      "line": 251,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "arcAt",
+      "line": 568,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "trackAt",
+      "line": 581,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "draw",
+      "line": 613,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "laneAt",
+      "line": 729,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "morphOut",
+      "line": 750,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "outPlan",
+      "line": 787,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "ghost",
+      "line": 840,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "tracksOf",
+      "line": 885,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "centreLanes",
+      "line": 914,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "wholeLine",
+      "line": 945,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "lineClock",
+      "line": 1053,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "wholeText",
+      "line": 1099,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "say",
+      "line": 1106,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "set",
+      "line": 1267,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "step",
+      "line": 1310,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/RadialPart.js",
+      "name": "set",
+      "line": 1348,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "treeParse",
+      "line": 40,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "kids",
+      "line": 76,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "treeSeries",
+      "line": 100,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "leaf",
+      "line": 108,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "treemapPass",
+      "line": 165,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "write",
+      "line": 348,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "rollUp",
+      "line": 415,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "walk",
+      "line": 417,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "wrapParentTip",
+      "line": 453,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "tone",
+      "line": 483,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "texts",
+      "line": 499,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/TreemapPart.js",
+      "name": "colourEase",
+      "line": 515,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "ownOpacity",
+      "line": 47,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "solid",
+      "line": 64,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "info",
+      "line": 90,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "bindHit",
+      "line": 142,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "mirrorFilter",
+      "line": 184,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "forward",
+      "line": 237,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "stripSeries",
+      "line": 271,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/highlightFilter/util.js",
+      "name": "slicePoints",
+      "line": 287,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/legend/HeatmapGradientLegend.js",
+      "name": "colorScaleOf",
+      "line": 95,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/radialTargets/RadialTargets.js",
+      "name": "stop",
+      "line": 39,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "applyGlobalDarkDefaults",
+      "line": 507,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "explicitGridColors",
+      "line": 581,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "assertKnownChartType",
+      "line": 622,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "dropEmptyOptions",
+      "line": 683,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "warnUnknownOptionKeys",
+      "line": 734,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "_coerceAxisBound",
+      "line": 768,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "_rejectBound",
+      "line": 800,
+      "context": "library"
+    },
+    {
+      "file": "src/modules/settings/Config.js",
+      "name": "normalizeAxisBounds",
+      "line": 827,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "readPath",
+      "line": 139,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "writePath",
+      "line": 156,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "typeOpts",
+      "line": 179,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "isUntouched",
+      "line": 215,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "handOverTypeDefaults",
+      "line": 470,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "syncSparkline",
+      "line": 571,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "walk",
+      "line": 583,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "syncHorizontal",
+      "line": 625,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "row",
+      "line": 1834,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/settings/Defaults.js",
+      "name": "fmt",
+      "line": 2855,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/state/ViewState.js",
+      "name": "restorePaletteChoice",
+      "line": 363,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "readDatum",
+      "line": 44,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "isPairShaped",
+      "line": 68,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "joinOnX",
+      "line": 99,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "sortColumns",
+      "line": 147,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "orderBands",
+      "line": 177,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "baselineFor",
+      "line": 242,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamData.js",
+      "name": "streamgraphTransform",
+      "line": 295,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_yPx",
+      "line": 61,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "draw",
+      "line": 77,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "drawLabels",
+      "line": 92,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_placeLabel",
+      "line": 185,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_runs",
+      "line": 329,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_widestRun",
+      "line": 359,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_deconflict",
+      "line": 386,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_autoBounds",
+      "line": 422,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_resolveFontSize",
+      "line": 444,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_contrastOn",
+      "line": 466,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "removeLabels",
+      "line": 475,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "bindHover",
+      "line": 496,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_bandAt",
+      "line": 528,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "bandAt",
+      "line": 590,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_dim",
+      "line": 637,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "_restoreLabel",
+      "line": 689,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/streamgraph/StreamLabels.js",
+      "name": "clearDim",
+      "line": 696,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Intersect.js",
+      "name": "coincidentRows",
+      "line": 383,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Intersect.js",
+      "name": "getPaintedMarker",
+      "line": 427,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Intersect.js",
+      "name": "_fitsBesideColumn",
+      "line": 814,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Intersect.js",
+      "name": "getPaintedMark",
+      "line": 1035,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Intersect.js",
+      "name": "getViolinMark",
+      "line": 1130,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Intersect.js",
+      "name": "_violinMark",
+      "line": 1166,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Labels.js",
+      "name": "coincidentRowEls",
+      "line": 189,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Labels.js",
+      "name": "detachCoincidentRows",
+      "line": 217,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Labels.js",
+      "name": "rowRefs",
+      "line": 556,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/tooltip/Labels.js",
+      "name": "isEmptyAt",
+      "line": 728,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Marker.js",
+      "name": "enlargePaintedPoint",
+      "line": 205,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Marker.js",
+      "name": "columnMark",
+      "line": 339,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Marker.js",
+      "name": "markExtent",
+      "line": 370,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "isShortPlot",
+      "line": 52,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "placeAroundMark",
+      "line": 86,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "lazyRoom",
+      "line": 149,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "markSteps",
+      "line": 170,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "beside",
+      "line": 198,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "placeAroundCell",
+      "line": 242,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "placeAroundBar",
+      "line": 306,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "holdInRoom",
+      "line": 346,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "alongEdge",
+      "line": 369,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "getVisibleBounds",
+      "line": 416,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "findClippingAncestors",
+      "line": 468,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/placement.js",
+      "name": "composedParent",
+      "line": 558,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "getVisibleRoom",
+      "line": 87,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "placeOnShortPlot",
+      "line": 145,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "placeAroundCell",
+      "line": 184,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "_visiblePart",
+      "line": 254,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "_placeAround",
+      "line": 272,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "barValueSide",
+      "line": 336,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "_marks",
+      "line": 1271,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Position.js",
+      "name": "take",
+      "line": 1379,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Tooltip.js",
+      "name": "_resolveEl",
+      "line": 205,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/tooltip/Tooltip.js",
+      "name": "isHeadingForOutsideBox",
+      "line": 802,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Tooltip.js",
+      "name": "interactiveHideDelay",
+      "line": 824,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Tooltip.js",
+      "name": "cancelOffMarkHide",
+      "line": 842,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Tooltip.js",
+      "name": "detachHoverAreaListeners",
+      "line": 945,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/tooltip/Tooltip.js",
+      "name": "groupPaintedMark",
+      "line": 1159,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/tooltip/Utils.js",
+      "name": "eventPointer",
+      "line": 38,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/tooltip/Utils.js",
+      "name": "hoverTarget",
+      "line": 198,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/pivotRows.js",
+      "name": "pivotRows",
+      "line": 52,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "choosePanelRenderer",
+      "line": 176,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "scopeAnnotations",
+      "line": 216,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "isActive",
+      "line": 319,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_layoutCfg",
+      "line": 368,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_effectiveCfg",
+      "line": 378,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_deriveShared",
+      "line": 393,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_multiY",
+      "line": 493,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_yBoundsFor",
+      "line": 551,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_valueAxisXPatch",
+      "line": 593,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_fire",
+      "line": 620,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "render",
+      "line": 637,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "whenSettled",
+      "line": 653,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_render",
+      "line": 660,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_hostHeight",
+      "line": 888,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_chromeHeight",
+      "line": 924,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_createPanelChart",
+      "line": 1143,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_assemblePanelOptions",
+      "line": 1160,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_panelDataPatch",
+      "line": 1332,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_alignGutters",
+      "line": 1462,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_pushGutterFloor",
+      "line": 1490,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_refitForChrome",
+      "line": 1510,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_warnIfOverflowing",
+      "line": 1528,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_onContainerResize",
+      "line": 1540,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "promote",
+      "line": 1577,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "restorePromotion",
+      "line": 1626,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "_relayout",
+      "line": 1660,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "canApplyInPlace",
+      "line": 1700,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "applyPanelOptions",
+      "line": 1720,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "updateSeries",
+      "line": 1759,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/Trellis.js",
+      "name": "teardown",
+      "line": 1853,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "paintItem",
+      "line": 41,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "buildHeader",
+      "line": 90,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "stripEl",
+      "line": 142,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "buildTitle",
+      "line": 211,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "make",
+      "line": 214,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "buildLegend",
+      "line": 248,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "rebuildLegend",
+      "line": 313,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "buildGradientLegend",
+      "line": 340,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "wire",
+      "line": 374,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "destroyGradientLegend",
+      "line": 386,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "buildToolbar",
+      "line": 420,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisChrome.js",
+      "name": "arm",
+      "line": 429,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "_background",
+      "line": 71,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "_chromeTexts",
+      "line": 86,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "push",
+      "line": 91,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "_legendMarkers",
+      "line": 125,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "dataURI",
+      "line": 145,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "svgString",
+      "line": 202,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "csv",
+      "line": 257,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "cell",
+      "line": 268,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "xOut",
+      "line": 283,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisExports.js",
+      "name": "download",
+      "line": 321,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisFrames.js",
+      "name": "observationValues",
+      "line": 63,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisFrames.js",
+      "name": "rawObservationArrays",
+      "line": 86,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisFrames.js",
+      "name": "zValues",
+      "line": 104,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisFrames.js",
+      "name": "buildTypeFrames",
+      "line": 129,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisLayout.js",
+      "name": "resolveColumns",
+      "line": 70,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisLayout.js",
+      "name": "compute",
+      "line": 104,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "niceBounds",
+      "line": 48,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "extendByDatum",
+      "line": 106,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "partOf",
+      "line": 127,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "decimalCount",
+      "line": 142,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "maxYDecimals",
+      "line": 160,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "yExtent",
+      "line": 188,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "stacksInto",
+      "line": 213,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "stackedYExtent",
+      "line": 241,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "fold",
+      "line": 244,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "scalarY",
+      "line": 250,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "yExtentInWindow",
+      "line": 311,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "resolve",
+      "line": 360,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "toBounds",
+      "line": 411,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "extentOf",
+      "line": 455,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisScales.js",
+      "name": "byGroup",
+      "line": 491,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "detectForm",
+      "line": 59,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "xKeyOf",
+      "line": 81,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "placeholderFor",
+      "line": 94,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "keyOf",
+      "line": 107,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "orderKeys",
+      "line": 119,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "collectUnion",
+      "line": 146,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "makeAligner",
+      "line": 230,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "align",
+      "line": 239,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "placeholderSeries",
+      "line": 330,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "datum",
+      "line": 345,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "split",
+      "line": 372,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSplit.js",
+      "name": "split2d",
+      "line": 489,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "yaxisPayload",
+      "line": 44,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "_noteWindow",
+      "line": 84,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "makeZoomedHandler",
+      "line": 104,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "makeScrolledHandler",
+      "line": 119,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "onZoomed",
+      "line": 133,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "resetAll",
+      "line": 191,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "toggleSeries",
+      "line": 227,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "prune",
+      "line": 255,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "applyHiddenTo",
+      "line": 267,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "wireCrosshairs",
+      "line": 311,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisSync.js",
+      "name": "crosshair",
+      "line": 319,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTooltip.js",
+      "name": "wire",
+      "line": 61,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTooltip.js",
+      "name": "_hoverIndex",
+      "line": 100,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTooltip.js",
+      "name": "_valueAt",
+      "line": 165,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTooltip.js",
+      "name": "fmt",
+      "line": 189,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTopClearance.js",
+      "name": "dropPanelTopBand",
+      "line": 34,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTopClearance.js",
+      "name": "topInkClearance",
+      "line": 72,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisTopClearance.js",
+      "name": "measure",
+      "line": 81,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "raf",
+      "line": 37,
+      "context": "library"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "cancelRaf",
+      "line": 45,
+      "context": "library"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_rootMargin",
+      "line": 82,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "start",
+      "line": 90,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "refresh",
+      "line": 111,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_onEntries",
+      "line": 122,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_drain",
+      "line": 142,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_liveWindow",
+      "line": 185,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_patchYaxis",
+      "line": 208,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_mount",
+      "line": 227,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "_unmount",
+      "line": 343,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/trellis/TrellisVirtual.js",
+      "name": "stop",
+      "line": 367,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/waterfall/Waterfall.js",
+      "name": "drawConnectors",
+      "line": 45,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/waterfall/Waterfall.js",
+      "name": "removeConnectors",
+      "line": 133,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/waterfall/WaterfallData.js",
+      "name": "readDatum",
+      "line": 47,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/waterfall/WaterfallData.js",
+      "name": "isPrecomputed",
+      "line": 93,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/waterfall/WaterfallData.js",
+      "name": "fillFor",
+      "line": 113,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/waterfall/WaterfallData.js",
+      "name": "accumulate",
+      "line": 127,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/waterfall/WaterfallData.js",
+      "name": "waterfallTransform",
+      "line": 204,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "claimsFor",
+      "line": 93,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "normaliseEntries",
+      "line": 110,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "addClaim",
+      "line": 150,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "releaseClaim",
+      "line": 171,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "releaseOwner",
+      "line": 190,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "indexOfSeries",
+      "line": 218,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/Claims.js",
+      "name": "resolveClaimed",
+      "line": 243,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Drawn.js",
+      "name": "seriesItems",
+      "line": 69,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Drawn.js",
+      "name": "ownerOf",
+      "line": 72,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Drawn.js",
+      "name": "annotationItems",
+      "line": 103,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Drawn.js",
+      "name": "labelOfAnnotation",
+      "line": 136,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/Drawn.js",
+      "name": "collectDrawn",
+      "line": 153,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Highlights.js",
+      "name": "normaliseHighlightEntries",
+      "line": 102,
+      "context": "library"
+    },
+    {
+      "file": "src/modules/weave/Highlights.js",
+      "name": "addHighlight",
+      "line": 145,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/Highlights.js",
+      "name": "releaseHighlight",
+      "line": 160,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/Highlights.js",
+      "name": "releaseHighlightOwner",
+      "line": 178,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/Highlights.js",
+      "name": "resolveHighlightRow",
+      "line": 198,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/weave/PluginAPI.js",
+      "name": "info",
+      "line": 370,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/PluginAPI.js",
+      "name": "claim",
+      "line": 528,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "logFraction",
+      "line": 343,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_markDerived",
+      "line": 509,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_onPointer",
+      "line": 535,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_wirePointer",
+      "line": 551,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_emitPointer",
+      "line": 585,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_seriesName",
+      "line": 637,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_isSelected",
+      "line": 658,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_reserve",
+      "line": 696,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_normaliseBox",
+      "line": 729,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "reservedBox",
+      "line": 748,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_resizeForReservation",
+      "line": 772,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_update",
+      "line": 796,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_highlight",
+      "line": 834,
+      "context": "project"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_redrawForHighlight",
+      "line": 872,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_derivedNames",
+      "line": 884,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_repairInitialSeries",
+      "line": 902,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "keep",
+      "line": 913,
+      "context": "file"
+    },
+    {
+      "file": "src/modules/weave/WeaveHost.js",
+      "name": "_forget",
+      "line": 1092,
+      "context": "project"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasCompositor.js",
+      "name": "clipRect",
+      "line": 159,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasCompositor.js",
+      "name": "_clipTo",
+      "line": 177,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasGraphics.js",
+      "name": "plotClip",
+      "line": 58,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasGraphics.js",
+      "name": "pathBox",
+      "line": 104,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasGraphics.js",
+      "name": "take",
+      "line": 123,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasGraphics.js",
+      "name": "points",
+      "line": 131,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasGraphics.js",
+      "name": "markBox",
+      "line": 199,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasRenderer.js",
+      "name": "hitTestMarker",
+      "line": 279,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasRenderer.js",
+      "name": "_hitsMarkerShape",
+      "line": 333,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasRenderer.js",
+      "name": "findMark",
+      "line": 361,
+      "context": "project"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasRenderer.js",
+      "name": "findMarker",
+      "line": 384,
+      "context": "file"
+    },
+    {
+      "file": "src/renderers/canvas/CanvasRenderer.js",
+      "name": "_hitContext",
+      "line": 436,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/digits.js",
+      "name": "digitsPath",
+      "line": 95,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/pack.js",
+      "name": "rowSlots",
+      "line": 45,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/pack.js",
+      "name": "allocate",
+      "line": 81,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/pack.js",
+      "name": "fitSpacing",
+      "line": 111,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/pack.js",
+      "name": "assign",
+      "line": 172,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/pack.js",
+      "name": "placeRow",
+      "line": 218,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "flattenPath",
+      "line": 40,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "num",
+      "line": 70,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "flag",
+      "line": 95,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "cubic",
+      "line": 132,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "arc",
+      "line": 185,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "boundsOf",
+      "line": 386,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/path.js",
+      "name": "signedArea",
+      "line": 405,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/preview.js",
+      "name": "preview",
+      "line": 47,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/preview.js",
+      "name": "share",
+      "line": 138,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/preview.js",
+      "name": "seriesAt",
+      "line": 160,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/radial.js",
+      "name": "buildRings",
+      "line": 40,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/radial.js",
+      "name": "weightsFor",
+      "line": 55,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/unit-shapes/engine/radial.js",
+      "name": "buildGlobe",
+      "line": 114,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/radial.js",
+      "name": "candidatesAt",
+      "line": 166,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/radial.js",
+      "name": "buildTiers",
+      "line": 307,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/region.js",
+      "name": "polygonRegion",
+      "line": 46,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/region.js",
+      "name": "spansAt",
+      "line": 98,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/region.js",
+      "name": "strokeRegion",
+      "line": 175,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/region.js",
+      "name": "disc",
+      "line": 228,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/region.js",
+      "name": "spansAt",
+      "line": 236,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/shape.js",
+      "name": "defineShape",
+      "line": 81,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/shape.js",
+      "name": "layout",
+      "line": 86,
+      "context": "file"
+    },
+    {
+      "file": "src/unit-shapes/engine/silhouette.js",
+      "name": "outline",
+      "line": 37,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/silhouette.js",
+      "name": "build",
+      "line": 54,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/stroke.js",
+      "name": "centreline",
+      "line": 40,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/stroke.js",
+      "name": "build",
+      "line": 56,
+      "context": "project"
+    },
+    {
+      "file": "src/unit-shapes/engine/stroke.js",
+      "name": "outlined",
+      "line": 150,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/DataLabels.js",
+      "name": "getTotalGroupContext",
+      "line": 297,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/DataLabels.js",
+      "name": "drawsStackedTotal",
+      "line": 312,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "isHistogramOverlay",
+      "line": 20,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "barSlotXSpan",
+      "line": 112,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "_unionMinXGap",
+      "line": 148,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "visibleItems",
+      "line": 211,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "getDumbbellConnectorFill",
+      "line": 468,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "getStackedSeriesIndices",
+      "line": 546,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "collapsedSign",
+      "line": 877,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "getDumbbellLabelText",
+      "line": 1439,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/bar/Helpers.js",
+      "name": "drawDumbbellLabel",
+      "line": 1594,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/line/Helpers.js",
+      "name": "previousRangeAreaPath",
+      "line": 117,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/partition/NodeTooltip.js",
+      "name": "_tip",
+      "line": 42,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "placeTree",
+      "line": 87,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "sortTree",
+      "line": 128,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "walk",
+      "line": 138,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "bandScale",
+      "line": 156,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "farEdge",
+      "line": 181,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "focusChain",
+      "line": 234,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "focusTrail",
+      "line": 258,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "resolveFocus",
+      "line": 290,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "focusByKey",
+      "line": 313,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Partition.js",
+      "name": "setZoomCursor",
+      "line": 331,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/partition/Tint.js",
+      "name": "colorPass",
+      "line": 61,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/partition/Transitions.js",
+      "name": "resolveMode",
+      "line": 42,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Transitions.js",
+      "name": "durationFor",
+      "line": 63,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Transitions.js",
+      "name": "fadeInAfter",
+      "line": 82,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/partition/Transitions.js",
+      "name": "handOffGeoms",
+      "line": 101,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "mixColors",
+      "line": 50,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "toHex",
+      "line": 62,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "colorValueOf",
+      "line": 92,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "colorValueOfDatum",
+      "line": 105,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "resolveStops",
+      "line": 132,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "buildContinuousScale",
+      "line": 192,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "at",
+      "line": 277,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "shadePercent",
+      "line": 318,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/treemap/ColorScale.js",
+      "name": "readableOn",
+      "line": 339,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/treemap/Nested.js",
+      "name": "isNestedTreemap",
+      "line": 40,
+      "context": "project"
+    },
+    {
+      "file": "src/charts/common/treemap/Nested.js",
+      "name": "annotate",
+      "line": 54,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/treemap/Nested.js",
+      "name": "walk",
+      "line": 67,
+      "context": "file"
+    },
+    {
+      "file": "src/charts/common/treemap/Nested.js",
+      "name": "leafRow",
+      "line": 102,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/charts/common/treemap/Nested.js",
+      "name": "getTreemapRoots",
+      "line": 147,
+      "context": "project"
+    }
+  ]
+}
