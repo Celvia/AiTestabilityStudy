@@ -6,3 +6,6 @@ node_modules/
 repos/
 # temporary files made by select.js
 **/.tmp_an/
+# generation / check
+runs/*/generation_mock/
+**/.restore.json

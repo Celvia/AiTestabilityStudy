@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "stylelint__stylelint",
+    "id": "lib_rules_declaration-property-value-no-unknown_index.mjs_256_addRepresentativeValues",
+    "cts": 0.7958,
+    "context": "file",
+    "sloc": 7
+  },
+  {
+    "repo": "stylelint__stylelint",
+    "id": "lib_rules_function-no-unknown_index.mjs_120_getFunctionNames",
+    "cts": 0.9236,
+    "context": "library",
+    "sloc": 8
+  },
+  {
+    "repo": "Leaflet__Leaflet",
+    "id": "src_control_FullscreenControl.js_129__setPseudo",
+    "cts": 0.7153,
+    "context": "project",
+    "sloc": 6
+  },
+  {
+    "repo": "Leaflet__Leaflet",
+    "id": "src_layer_tile_GridLayer.js_578__getTileZoom",
+    "cts": 0.931,
+    "context": "file",
+    "sloc": 5
+  },
+  {
+    "repo": "mlc-ai__web-llm",
+    "id": "src_resumable_session_store.ts_224_repairSession",
+    "cts": 0.734,
+    "context": "project",
+    "sloc": 7
+  },
+  {
+    "repo": "mlc-ai__web-llm",
+    "id": "src_resumable_crc32c.ts_11_crc32c",
+    "cts": 0.9481,
+    "context": "file",
+    "sloc": 7
+  },
+  {
+    "repo": "sindresorhus__ky",
+    "id": "source_core_Ky.ts_221_validateCallbackOptions",
+    "cts": 0.7375,
+    "context": "self_contained",
+    "sloc": 11
+  },
+  {
+    "repo": "sindresorhus__ky",
+    "id": "source_utils_body.ts_167_wrappableBody",
+    "cts": 0.8698,
+    "context": "file",
+    "sloc": 7
+  },
+  {
+    "repo": "oldj__SwitchHosts",
+    "id": "src_common_hostsFn.ts_233_isValidDomain",
+    "cts": 0.8413,
+    "context": "self_contained",
+    "sloc": 18
+  },
+  {
+    "repo": "refined-github__refined-github",
+    "id": "source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent",
+    "cts": 0.6946,
+    "context": "project",
+    "sloc": 19
+  }
+]
