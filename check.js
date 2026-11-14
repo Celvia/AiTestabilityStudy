@@ -1,14 +1,14 @@
 'use strict';
-// Step 3b: checks whether each AI-written body still works (Person B).
+// Step 3b: checks whether each AI-written body still works.
 // For every answer in generations.jsonl: put the AI body into the original file, compile (if the project has a
-// compile command), run the project's tests, record the result, save the changed file for CTS scoring (Person C),
+// compile command), run the project's tests, record the result, save the changed file for CTS scoring,
 // and put the original file back.
 //
 // usage: node check.js config.<owner>__<name>.json [options]
 //   --ids <file>        only the functions listed in this file (e.g. pilot.json)
 //   --mock              check the answers made by `generate.js --mock` (should all pass: tests the harness itself)
 //   --skip-baseline     do not run the original test suite first
-//   --score             also score each changed file with the CTS analyzer (same call and bounds Person A used)
+//   --score             also score each changed file with the CTS analyzer
 //   --limit <n>         only the first n answers
 //
 // Output (next to generations.jsonl):
@@ -35,7 +35,7 @@ function parseArgs(argv) {
   return a;
 }
 
-// ---------- always put the original file back ----------
+// always put the original file back
 // Before a file is changed, its original text is saved in .restore.json. If the script is stopped
 // (Ctrl+C, crash, power cut), the next run puts the original back before doing anything else.
 let restoreFile = null;
@@ -133,16 +133,18 @@ function main() {
             const r = C.sh(cfg.compileCommand, { cwd: cfg.repoDir, timeout: cfg.testTimeoutSec * 1000 });
             rec.compiles = r.code === 0;
             rec.compileMs = Date.now() - t0;
-            if (!rec.compiles) rec.error = 'compile failed: ' + tail(r.out, 1500);
+            if (!rec.compiles) rec.compileError = tail(r.out, 1500);
           }
-          if (rec.compiles !== false) {
-            const t = runTests(cfg);
-            rec.testsPass = t.pass;
-            rec.testsTimedOut = t.timedOut;
-            rec.testRuns = t.runs;
-            rec.testMs = t.ms;
-            if (!t.pass) rec.error = (t.timedOut ? 'tests timed out: ' : 'tests failed: ') + tail(t.out);
-          }
+          // The tests run even if the compile check failed, so "breaks a strict type rule" and
+          // "behaves wrongly" are recorded separately. (`correct` below still needs both.)
+          const t = runTests(cfg);
+          rec.testsPass = t.pass;
+          rec.testsTimedOut = t.timedOut;
+          rec.testRuns = t.runs;
+          rec.testMs = t.ms;
+          if (!t.pass) rec.testError = (t.timedOut ? 'tests timed out: ' : '') + tail(t.out);
+          rec.error = [rec.compileError && 'compile failed: ' + rec.compileError, rec.testError && 'tests failed: ' + rec.testError]
+            .filter(Boolean).join('\n\n') || null;
         } finally {
           restoreIfNeeded();
         }
@@ -164,7 +166,9 @@ function main() {
     }
     rec.correct = rec.parses && rec.compiles !== false && rec.testsPass;
     G.appendJsonl(checkFile, rec);
-    const status = rec.correct ? 'PASS' : !rec.parses ? 'NO PARSE' : rec.compiles === false ? 'COMPILE FAIL' : rec.testsTimedOut ? 'TIMEOUT' : 'TEST FAIL';
+    const testPart = rec.testsPass ? 'tests pass' : rec.testsTimedOut ? 'tests TIMEOUT' : 'tests FAIL';
+    const status = rec.correct ? 'PASS' : !rec.parses ? 'NO PARSE'
+      : rec.compiles === false ? `COMPILE FAIL, ${testPart}` : rec.testsTimedOut ? 'TIMEOUT' : 'TEST FAIL';
     const cts = rec.ai ? `  CTS ${c.human.cts.toFixed(3)} -> ${rec.ai.cts.toFixed(3)}` : '';
     console.log(`  [${i}/${todo.length}] ${g.id} s${g.sample}: ${status}  sim ${rec.similarity ?? '-'}${rec.identical ? ' (identical)' : ''}${cts}`);
   }
@@ -178,7 +182,9 @@ function main() {
   console.log(`\nSummary for ${cfg.name} (${n} answers):`);
   console.log(`  body extracted & parses : ${pct(count((x) => x.parses))}`);
   if (cfg.compileCommand) console.log(`  compiles                : ${pct(count((x) => x.compiles === true))}`);
-  console.log(`  tests pass (correct)    : ${pct(count((x) => x.correct))}`);
+  console.log(`  tests pass              : ${pct(count((x) => x.testsPass))}`);
+  if (cfg.compileCommand) console.log(`  compile fails only      : ${pct(count((x) => x.compiles === false && x.testsPass))}  (tests pass, strict type check fails)`);
+  console.log(`  correct (both)          : ${pct(count((x) => x.correct))}`);
   console.log(`  identical to original   : ${pct(count((x) => x.identical))}`);
   console.log(`  similarity >= 0.9       : ${pct(count((x) => x.similarity >= 0.9))}`);
   if (sims.length) console.log(`  median similarity       : ${sims.sort((a, b) => a - b)[Math.floor(sims.length / 2)]}`);
