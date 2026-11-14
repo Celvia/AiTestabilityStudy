@@ -1,5 +1,5 @@
 'use strict';
-// Step 3a: asks the model to rewrite the body of every selected function (Person B).
+// Step 3a: asks the model to rewrite the body of every selected function.
 //
 // usage: node generate.js config.<owner>__<name>.json [options]
 //   --ids <file>        only the functions listed in this file (e.g. pilot.json from pick_pilot.js)

@@ -1,0 +1,119 @@
+sindresorhus__ky: 2 functions, 0 answers to generate (6 already done) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\sindresorhus__ky\generation\generations.jsonl
+Done: 0 saved, 0 failed.
+sindresorhus__ky: 5 answers to check (1 already checked) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\sindresorhus__ky\generation\checks.jsonl
+Baseline: original tests ... pass (65 s per run)
+  [1/5] source_utils_body.ts_167_wrappableBody s1: PASS  sim 0.6905  CTS 0.870 -> 0.870
+  [2/5] source_core_Ky.ts_221_validateCallbackOptions s3: PASS  sim 0.3363  CTS 0.738 -> 0.727
+  [3/5] source_core_Ky.ts_221_validateCallbackOptions s2: COMPILE FAIL, tests pass  sim 0.4  CTS 0.738 -> 0.681
+  [4/5] source_utils_body.ts_167_wrappableBody s2: PASS  sim 0.6905  CTS 0.870 -> 0.870
+  [5/5] source_utils_body.ts_167_wrappableBody s3: PASS  sim 0.6905  CTS 0.870 -> 0.870
+
+Summary for sindresorhus__ky (6 answers):
+  body extracted & parses : 6/6 (100%)
+  compiles                : 4/6 (67%)
+  tests pass              : 6/6 (100%)
+  compile fails only      : 2/6 (33%)  (tests pass, strict type check fails)
+  correct (both)          : 4/6 (67%)
+  identical to original   : 0/6 (0%)
+  similarity >= 0.9       : 0/6 (0%)
+  median similarity       : 0.6905
+stylelint__stylelint: 2 functions, 0 answers to generate (6 already done) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\stylelint__stylelint\generation\generations.jsonl
+Done: 0 saved, 0 failed.
+stylelint__stylelint: 6 answers to check (0 already checked) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\stylelint__stylelint\generation\checks.jsonl
+Baseline: original tests ... pass (19 s per run)
+  [1/6] lib_rules_declaration-property-value-no-unknown_index.mjs_256_addRepresentativeValues s1: TEST FAIL  sim 0.6618  CTS 0.796 -> 0.786
+  [2/6] lib_rules_declaration-property-value-no-unknown_index.mjs_256_addRepresentativeValues s3: TEST FAIL  sim 0.6618  CTS 0.796 -> 0.786
+  [3/6] lib_rules_declaration-property-value-no-unknown_index.mjs_256_addRepresentativeValues s2: TEST FAIL  sim 0.6618  CTS 0.796 -> 0.786
+  [4/6] lib_rules_function-no-unknown_index.mjs_120_getFunctionNames s1: TEST FAIL  sim 0.4783  CTS 0.924 -> 0.900
+  [5/6] lib_rules_function-no-unknown_index.mjs_120_getFunctionNames s3: PASS  sim 0.4561  CTS 0.924 -> 0.850
+  [6/6] lib_rules_function-no-unknown_index.mjs_120_getFunctionNames s2: PASS  sim 0.5745  CTS 0.924 -> 0.895
+
+Summary for stylelint__stylelint (6 answers):
+  body extracted & parses : 6/6 (100%)
+  tests pass              : 2/6 (33%)
+  correct (both)          : 2/6 (33%)
+  identical to original   : 0/6 (0%)
+  similarity >= 0.9       : 0/6 (0%)
+  median similarity       : 0.6618
+Leaflet__Leaflet: 2 functions, 6 answers to generate (0 already done) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\Leaflet__Leaflet\generation\generations.jsonl
+  [1/6] src_control_FullscreenControl.js_129__setPseudo s3: body
+  [2/6] src_control_FullscreenControl.js_129__setPseudo s1: body
+  [3/6] src_control_FullscreenControl.js_129__setPseudo s2: body
+  [4/6] src_layer_tile_GridLayer.js_578__getTileZoom s3: body
+  [5/6] src_layer_tile_GridLayer.js_578__getTileZoom s2: body
+  [6/6] src_layer_tile_GridLayer.js_578__getTileZoom s1: body
+Done: 6 saved, 0 failed.
+Leaflet__Leaflet: 6 answers to check (0 already checked) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\Leaflet__Leaflet\generation\checks.jsonl
+Baseline: original tests ... pass (7 s per run)
+  [1/6] src_control_FullscreenControl.js_129__setPseudo s3: COMPILE FAIL, tests pass  sim 0.5165  CTS 0.715 -> 0.532
+  [2/6] src_control_FullscreenControl.js_129__setPseudo s1: COMPILE FAIL, tests pass  sim 0.5165  CTS 0.715 -> 0.532
+  [3/6] src_control_FullscreenControl.js_129__setPseudo s2: COMPILE FAIL, tests pass  sim 0.5165  CTS 0.715 -> 0.532
+  [4/6] src_layer_tile_GridLayer.js_578__getTileZoom s3: TEST FAIL  sim 0.3235  CTS 0.931 -> 0.926
+  [5/6] src_layer_tile_GridLayer.js_578__getTileZoom s2: TEST FAIL  sim 0.2778  CTS 0.931 -> 0.899
+  [6/6] src_layer_tile_GridLayer.js_578__getTileZoom s1: TEST FAIL  sim 0.2656  CTS 0.931 -> 0.926
+
+Summary for Leaflet__Leaflet (6 answers):
+  body extracted & parses : 6/6 (100%)
+  compiles                : 3/6 (50%)
+  tests pass              : 3/6 (50%)
+  compile fails only      : 3/6 (50%)  (tests pass, strict type check fails)
+  correct (both)          : 0/6 (0%)
+  identical to original   : 0/6 (0%)
+  similarity >= 0.9       : 0/6 (0%)
+  median similarity       : 0.5165
+mlc-ai__web-llm: 2 functions, 0 answers to generate (6 already done) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\mlc-ai__web-llm\generation\generations.jsonl
+Done: 0 saved, 0 failed.
+mlc-ai__web-llm: 6 answers to check (0 already checked) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\mlc-ai__web-llm\generation\checks.jsonl
+Baseline: original tests ... pass (8 s per run)
+  [1/6] src_resumable_crc32c.ts_11_crc32c s2: PASS  sim 0.7344  CTS 0.948 -> 0.948
+  [2/6] src_resumable_crc32c.ts_11_crc32c s3: PASS  sim 0.7344  CTS 0.948 -> 0.948
+  [3/6] src_resumable_crc32c.ts_11_crc32c s1: PASS  sim 0.7344  CTS 0.948 -> 0.948
+  [4/6] src_resumable_session_store.ts_224_repairSession s1: TEST FAIL  sim 0.359  CTS 0.734 -> 0.720
+  [5/6] src_resumable_session_store.ts_224_repairSession s2: TEST FAIL  sim 0.359  CTS 0.734 -> 0.720
+  [6/6] src_resumable_session_store.ts_224_repairSession s3: TEST FAIL  sim 0.359  CTS 0.734 -> 0.720
+
+Summary for mlc-ai__web-llm (6 answers):
+  body extracted & parses : 6/6 (100%)
+  tests pass              : 3/6 (50%)
+  correct (both)          : 3/6 (50%)
+  identical to original   : 0/6 (0%)
+  similarity >= 0.9       : 0/6 (0%)
+  median similarity       : 0.7344
+oldj__SwitchHosts: 1 functions, 3 answers to generate (0 already done) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\oldj__SwitchHosts\generation\generations.jsonl
+  [1/3] src_common_hostsFn.ts_233_isValidDomain s1: body
+  [2/3] src_common_hostsFn.ts_233_isValidDomain s3: body
+  [3/3] src_common_hostsFn.ts_233_isValidDomain s2: body
+Done: 3 saved, 0 failed.
+oldj__SwitchHosts: 3 answers to check (0 already checked) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\oldj__SwitchHosts\generation\checks.jsonl
+Baseline: original tests ... pass (29 s per run)
+  [1/3] src_common_hostsFn.ts_233_isValidDomain s1: TEST FAIL  sim 0.2905  CTS 0.841 -> 0.933
+  [2/3] src_common_hostsFn.ts_233_isValidDomain s3: TEST FAIL  sim 0.2905  CTS 0.841 -> 0.933
+  [3/3] src_common_hostsFn.ts_233_isValidDomain s2: TEST FAIL  sim 0.2905  CTS 0.841 -> 0.933
+
+Summary for oldj__SwitchHosts (3 answers):
+  body extracted & parses : 3/3 (100%)
+  tests pass              : 0/3 (0%)
+  correct (both)          : 0/3 (0%)
+  identical to original   : 0/3 (0%)
+  similarity >= 0.9       : 0/3 (0%)
+  median similarity       : 0.2905
+refined-github__refined-github: 1 functions, 3 answers to generate (0 already done) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\refined-github__refined-github\generation\generations.jsonl
+  [1/3] source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent s3: body
+  [2/3] source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent s1: body
+  [3/3] source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent s2: body
+Done: 3 saved, 0 failed.
+refined-github__refined-github: 3 answers to check (0 already checked) -> C:\Users\Brendon Kim\Desktop\University\2026-2027\CMPT479\Project\AiTestabilityStudy\runs\refined-github__refined-github\generation\checks.jsonl
+Baseline: original tests ... pass (4 s per run)
+  [1/3] source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent s3: PASS  sim 0.5765  CTS 0.695 -> 0.684
+  [2/3] source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent s1: PASS  sim 0.5765  CTS 0.695 -> 0.684
+  [3/3] source_github-helpers_batch-deferred-content.ts_8_loadDeferredDetailsContent s2: PASS  sim 0.4848  CTS 0.695 -> 0.676
+
+Summary for refined-github__refined-github (3 answers):
+  body extracted & parses : 3/3 (100%)
+  compiles                : 3/3 (100%)
+  tests pass              : 3/3 (100%)
+  compile fails only      : 0/3 (0%)  (tests pass, strict type check fails)
+  correct (both)          : 3/3 (100%)
+  identical to original   : 0/3 (0%)
+  similarity >= 0.9       : 0/3 (0%)
+  median similarity       : 0.5765
