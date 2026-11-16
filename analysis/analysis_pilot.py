@@ -105,9 +105,8 @@ def diff(paired, m):
     d = (paired["ai_" + m] - paired["human_" + m]).to_numpy(dtype=float)
     return np.where(np.abs(d) < 1e-9, 0.0, d)
 
-
+"""
 def rank_biserial(d):
-    """Paired rank-biserial correlation on the non-zero differences (-1..1)."""
     d = d[d != 0]
     if len(d) == 0:
         return np.nan
@@ -115,7 +114,7 @@ def rank_biserial(d):
     w_pos = ranks[d > 0].sum()
     w_neg = ranks[d < 0].sum()
     return (w_pos - w_neg) / (w_pos + w_neg)
-
+"""
 
 def holm(pvals):
     """Holm-Bonferroni adjusted p-values (NaN entries are ignored)."""
@@ -145,21 +144,21 @@ def compare(paired, metrics):
                 p = np.nan
         rows.append({
             "metric": m,
-            "n_functions": len(d),
-            "median_human": paired["human_" + m].median(),
-            "median_ai": paired["ai_" + m].median(),
-            "median_diff": np.median(d),
-            "mean_diff": d.mean(),
-            "ai_higher": int((d > 0).sum()),
-            "ai_lower": int((d < 0).sum()),
+            "how many functions compared": len(d),
+            "median human": paired["human_" + m].median(),
+            "median ai": paired["ai_" + m].median(),
+            "median difference": np.median(d),
+            "mean difference": d.mean(),
+            "ai score higher (easier to test)": int((d > 0).sum()),
+            "ai score lower (harder to test)": int((d < 0).sum()),
             "unchanged": int((d == 0).sum()),
-            "rank_biserial": rank_biserial(d) if stats is not None else np.nan,
-            "wilcoxon_p": p,
+            #"rank biserial": rank_biserial(d) if stats is not None else np.nan,
+            "wilcoxon p": p,
         })
     res = pd.DataFrame(rows)
     is_dim = res["metric"] != "cts"
     res["p_holm_dims"] = np.nan
-    res.loc[is_dim, "p_holm_dims"] = holm(res.loc[is_dim, "wilcoxon_p"].to_list())
+    res.loc[is_dim, "p_holm_dims"] = holm(res.loc[is_dim, "wilcoxon p"].to_list())
     return res
 
 
@@ -179,9 +178,8 @@ def plot_dimension_diffs(paired, dims, path):
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
-
+"""
 def plot_regression_check(paired, path):
-    """Diff in CTS against human CTS: a downward slope hints at regression to the mean."""
     d = diff(paired, "cts")
     fig, ax = plt.subplots(figsize=(5.5, 4.5))
     ax.scatter(paired["human_cts"], d, alpha=0.8)
@@ -192,7 +190,7 @@ def plot_regression_check(paired, path):
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
-
+"""
 
 def main():
     ap = argparse.ArgumentParser()
@@ -245,9 +243,9 @@ def main():
     pd.set_option("display.width", 200)
     pd.set_option("display.float_format", lambda x: f"{x:.3f}")
     print(results.to_string(index=False))
-    if len(paired) < 20:
-        print(f"\nNOTE: only {len(paired)} paired functions. Treat this as descriptive; "
-              "p-values are not meaningful at this size.")
+    #if len(paired) < 20:
+    #    print(f"\nNOTE: only {len(paired)} paired functions. Treat this as descriptive; "
+    #          "p-values are not meaningful at this size.")
     if stats is None:
         print("NOTE: scipy not installed, so p-values and effect sizes were skipped "
               "(pip install scipy).")
@@ -255,9 +253,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     paired.reset_index().to_csv(os.path.join(args.out, "paired.csv"), index=False)
     results.to_csv(os.path.join(args.out, "results.csv"), index=False)
-    plot_dimension_diffs(paired, dims, os.path.join(args.out, "dimension_diffs.png"))
-    plot_regression_check(paired, os.path.join(args.out, "diff_vs_human_cts.png"))
-    print(f"\nSaved paired.csv, results.csv and two plots to {args.out}/")
+    plot_dimension_diffs(paired, dims, os.path.join(args.out, "7dimension_difference.png"))
+    #plot_regression_check(paired, os.path.join(args.out, "diff_vs_human_cts.png"))
 
 if __name__ == "__main__":
     main()
