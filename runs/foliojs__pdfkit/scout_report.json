@@ -1,0 +1,78 @@
+{
+  "repo": "foliojs__pdfkit",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 472,
+    "2_named": 431,
+    "3_nontrivial_5plus_lines_branch_or_loop": 239,
+    "4_post_cutoff": 36,
+    "5_no_ai_commit_trace": 35,
+    "6_has_doc_comment (scout: test coverage not checked)": 9
+  },
+  "removedByAiTrace": {
+    "coauthor_ai": 1
+  },
+  "contextLevels": {
+    "file": 5,
+    "self_contained": 3,
+    "project": 1
+  },
+  "qualifyingBeforeTestFilter": 9,
+  "functions": [
+    {
+      "file": "lib/output.js",
+      "name": "toBytes",
+      "line": 52,
+      "context": "file"
+    },
+    {
+      "file": "lib/font/embedded.js",
+      "name": "completeSubsetOf",
+      "line": 42,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/font/embedded.js",
+      "name": "completeRef",
+      "line": 181,
+      "context": "file"
+    },
+    {
+      "file": "lib/fs/browser.js",
+      "name": "registerFile",
+      "line": 26,
+      "context": "file"
+    },
+    {
+      "file": "lib/fs/node.js",
+      "name": "registerFile",
+      "line": 24,
+      "context": "file"
+    },
+    {
+      "file": "lib/mixins/acroform.js",
+      "name": "mapVisibility",
+      "line": 79,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/mixins/acroform.js",
+      "name": "formFontRef",
+      "line": 221,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/mixins/page_labels.js",
+      "name": "addPageLabel",
+      "line": 22,
+      "context": "project"
+    },
+    {
+      "file": "lib/stream/browser.js",
+      "name": "_schedule",
+      "line": 62,
+      "context": "file"
+    }
+  ]
+}

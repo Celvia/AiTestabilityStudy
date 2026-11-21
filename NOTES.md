@@ -1,10 +1,12 @@
 # Celvia's notes
 
 ## Summary
-- **560 projects screened** (558 by GitHub search in three runs, 2 named with `--repo`); **14 accepted**.
+- **868 projects screened** (by GitHub search in four runs, plus 2 named with `--repo`); **29 accepted**.
 - Batch 1 (runs 1–2): 11 accepted, 5 ran reliably on Windows, then react-grid-layout was dropped (too many commits mentioning AI tools).
 - Batch 2 (run 3): 3 accepted; web-llm and ky were added, apexcharts was dropped (see "Projects dropped").
-- **Final: 129 functions from 6 projects** (above the planned minimum of 100).
+- Batch 3 (run 4, JavaScript projects only): 15 accepted; eslint-plugin-react, pdfkit, i18next and konva were added. 3 were dropped by judgement (Node-Media-Server, Surfingkeys, AlgerMusicPlayer) and 8 because their tests could not run reliably here.
+- **Final: 184 functions from 10 projects** (127 JavaScript, 57 TypeScript), above the planned minimum of 100.
+- `node dataset.js` prints this table from the files in the repo (`--list` for every function, `--stages` for the filter counts), so the numbers always match the data.
 - Model: Claude Sonnet 5.5 (training data cutoff June 2026). Every selected function was written after 2026-08-01.
 
 ## Selected functions
@@ -16,29 +18,35 @@
 | refined-github/refined-github | 2 | aa04100a9bd8ebe8a3ec095f8ca8d212cdcb0142 | Vitest | install with `npm install --ignore-scripts`, then `git restore package-lock.json` |
 | mlc-ai/web-llm | 16 | e56c954a187590c404fc19dcf9942df4f002f661 | Jest | `compileCommand` is `null`: `tsc` fails on the original project because two type packages in `node_modules` clash (`@types/serviceworker` and the DOM / web-worker types); none of the errors are in web-llm's code |
 | sindresorhus/ky | 11 | 3541888878c4d303a8bc2ad61815f4e048f55a5d | ava + c8 | `test/browser.ts` excluded (it tests the built `distribution/` bundle in Playwright browsers, not `source/`); `--concurrency=1` (timing tests fail on Windows when test files run in parallel; 3 of 3 runs passed with it); `"coverageBy": "statements"` (see "Pipeline fixes") |
-| **Total** | **129** | | | |
+| jsx-eslint/eslint-plugin-react | 21 | 61b91b61 | Mocha + c8 | tests named "virtual filename" skipped (`--grep … --invert`; they fail on Windows, and mocha's `--ignore` does not match Windows paths); compile check `tsc` |
+| konvajs/konva | 19 | bf1927c1 | Mocha + `tsx` + c8 | only the Node tests (napi canvas backend); the browser tests need Chrome through puppeteer and Unix-style commands; test timeout raised to 10 s (one test is slow on Windows); compile check `tsc --noEmit` |
+| foliojs/pdfkit | 9 | e42e25b | Vitest | install with `npm install --legacy-peer-deps` + `@vitest/coverage-v8@5.1.1` (`--no-save`), then restore `yarn.lock`; `tests/tools/**` excluded; test timeout 30 s; `compileCommand` is `null` |
+| i18next/i18next | 6 | cb3add8c | Vitest | run with `TZ=UTC` (through `cross-env`, since Windows has no `VAR=x` syntax), because date tests depend on the time zone; restore `package-lock.json` after install; `compileCommand` is `null` because `tsc` fails on the project's own type tests and examples |
+| **Total** | **184** | | | |
 
-The commit matters: functions are identified by file and line, so a project must be checked out at the commit above.
+The commit matters: functions are identified by file and line, so a project must be checked out at the commit above
+(short hashes for the run-4 projects; `git -C repos/<project> rev-parse HEAD` prints the full one).
 Each project's config holds the exact test, compile and coverage commands that were used.
 
-### Filter counts per project (from `runs/<project>/selection_report.json`)
-| Stage | Leaflet | stylelint | SwitchHosts | refined-github | web-llm | ky |
-|---|---|---|---|---|---|---|
-| 1. functions with a block body | 825 | 1535 | 578 | 1074 | 530 | 111 |
-| 2. named | 803 | 944 | 345 | 961 | 467 | 64 |
-| 3. ≥5 lines + branch or loop | 391 | 620 | 225 | 403 | 303 | 50 |
-| 4. all lines after 2026-08-01 | 29 | 67 | 42 | 18 | 162 | 14 |
-| 5. no AI commit trace | 28 | 67 | 42 | 18 | 162 | 14 |
-| 6. run by passing tests | 28 | 66 | 28 | 5 | 158 | 14 |
-| 7. has a doc comment | 27 | 64 | 9 | 2 | 17 | 11 |
-| 8. scored by CTS | **27** | **64** | **9** | **2** | **16** | **11** |
+### Filter counts per project (from `runs/<project>/selection_report.json`; `node dataset.js --stages` prints the same counts)
+| Stage                          | stylelint | Leaflet | eslint-plugin-react |  konva | web-llm |     ky | pdfkit | SwitchHosts | i18next | refined-github |
+|:-------------------------------|----------:|--------:|--------------------:|-------:|--------:|-------:|-------:|------------:|--------:|---------------:|
+| 1. functions with a block body |      1535 |     825 |                1371 |    952 |     530 |    111 |    472 |         578 |     196 |           1074 |
+| 2. named                       |       944 |     803 |                1154 |    823 |     467 |     64 |    431 |         345 |     135 |            961 |
+| 3. ≥5 lines + branch or loop   |       620 |     391 |                 734 |    412 |     303 |     50 |    239 |         225 |      98 |            403 |
+| 4. all lines after 2026-08-01  |        67 |      29 |                  25 |     36 |     162 |     14 |     36 |          42 |       6 |             18 |
+| 5. no AI commit trace          |        67 |      28 |                  24 |     36 |     162 |     14 |     35 |          42 |       6 |             18 |
+| 6. run by passing tests        |        66 |      28 |                  24 |     32 |     158 |     14 |     35 |          28 |       6 |              5 |
+| 7. has a doc comment           |        64 |      27 |                  21 |     19 |      17 |     11 |      9 |           9 |       6 |              2 |
+| 8. scored by CTS               |    **64** |  **27** |              **21** | **19** |  **16** | **11** |  **9** |       **9** |   **6** |          **2** |
 
+Across all 10 projects: 7,644 functions with a block body → 435 written entirely after the cutoff → 184 selected.
 The biggest drop is at stage 4: in older projects most new commits *edit* existing functions, so few functions are written
 entirely after the cutoff.
 
 ### Check after selection: every commit behind the selected functions
-Stage 5 checks the commits that last changed each line (`git blame`). As an extra check, I listed **every commit that ever
-changed the lines of each selected function** (`git log -L`, full history) and searched their author, committer and message
+Stage 5 checks the commits that last changed each line (`git blame`). As an extra check for the **first 129 functions
+(batches 1–2)**, I listed **every commit that ever changed the lines of each selected function** (`git log -L`, full history) and searched their author, committer and message
 for AI tools (Claude, Anthropic, Copilot, Codex, OpenAI, ChatGPT, Gemini, Devin, Aider, Windsurf, Codeium, "generated with/by").
 
 | Project | Functions | Commits behind them | With any AI trace or mention |
@@ -55,6 +63,10 @@ selected functions. The broad search also matched a few words that are not AI au
 web-llm is a library for running LLMs, so its commits name "mlc-llm", "OpenAI API" (the API format it supports) and
 model names such as Gemma; one ky commit names undici's `Agent` class. GitHub lists "claude" as a contributor of SwitchHosts because of 4 commits with
 `Co-Authored-By: Claude` from April 2026, before the cutoff; none of those lines are in a selected function.
+
+The 55 functions added in batch 3 (eslint-plugin-react, konva, pdfkit, i18next) were **not** checked this way. They went through
+stage 5 (which by then also searched `Assisted-by` lines; it removed 1 function each in eslint-plugin-react and pdfkit) and both 10% project rules, and their projects passed the burst check
+(see "Projects dropped").
 
 ## Design decisions (why each rule, and where the idea comes from)
 Each rule is labelled with where it comes from:
@@ -78,7 +90,7 @@ Each rule is labelled with where it comes from:
 | **≤10% of those commits name an AI co-author** (or have an AI bot author) | A project where much recent work is openly AI-assisted is likely to contain more *undisclosed* AI code, which would contaminate the "human" side. Stage 5 removes traced functions anyway; this adds a project-level safety margin. | [my decision], building on the AI-trace idea [lit] Liu et al. | 0% would remove almost every active project; 25% would be weak. Example: mifi/lossless-cut (70%) and maplibre (11%) were rejected. |
 | **≤10% of those commits mention an AI tool anywhere in the message** | AI review or agent workflows (e.g. "omp-review.sh (claude-sonnet-5-5) PASS") leave no co-author line, but a maintainer working through AI tools makes "human-written" unsafe. Same 10% line as the co-author rule. "cursor" and "jules" are not searched here because they are also ordinary words or names. Added after react-grid-layout was found; the 4 kept projects were re-checked with it. | [my decision], extends Liu et al.'s traces | counting only co-author lines (the first rule) missed react-grid-layout |
 | **≥5 usable functions (scout)** | A project with only 1–4 functions costs as much setup as a big one but adds almost no data. | [my decision], practical | none |
-| **Order: by stars, top 990 per language; stop at 200 scout functions / 15 projects / 500 checked (runs 1–2), raised to 500 / 25 / 900 for run 3** | A fixed order and fixed stopping rules mean no one hand-picks projects; every decision is logged. Run 3 was added because batch 1 left only 102 functions, 63% of them from stylelint. It resumed from the log and stopped at 560 checked, when the scout total passed 500. | [my decision], to reduce selection bias | random sampling; equally fair, but harder to explain and repeat |
+| **Order: by stars, top 990 per language; stop at 200 scout functions / 15 projects / 500 checked (runs 1–2), raised to 500 / 25 / 900 for run 3 and 1500 / 35 / 1200 for run 4** | A fixed order and fixed stopping rules mean no one hand-picks projects; every decision is logged. Run 3 was added because batch 1 left only 102 functions, 63% of them from stylelint. It resumed from the log and stopped at 560 checked, when the scout total passed 500. Run 4 searched JavaScript projects only, to add plain-JavaScript functions; it stopped at about 850 checked (27 accepted) when the scout total passed 1500, then was resumed once with the project limit set to 29 (scout limit removed) to find 2 more, and stopped at 868 checked. | [my decision], to reduce selection bias | random sampling; equally fair, but harder to explain and repeat |
 | **Projects whose tests fail on Windows were dropped** | If the original tests fail, a failing test later says nothing about the AI code. | [my decision] | running on Linux (e.g. WSL) might keep more projects |
 
 ### Function selection (`select.js`)
@@ -93,22 +105,40 @@ Each rule is labelled with where it comes from:
 | **7. Has a doc comment** | The AI needs to know what the function should do. The doc comment plays the role of the specification, like the docstring in code-generation benchmarks. Several `//` lines directly above a function count as one comment. | [lit] benchmark-style prompts with a docstring (e.g. CoderEval) | prompting without a description: the AI would mostly guess |
 | **8. Scored by CTS** (published global bounds) | Gives the developer version's testability score; using the original study's bounds makes scores comparable with the CTS paper. | [lit] CTS paper | none |
 | **Context level** (`self_contained`, `library`, `file`, `project`) | Recorded for RQ3: functions that depend on more outside code may differ more when an AI rewrites them. | [lit] CoderEval's runnable levels | none |
-| **Sample up to 150 per project**, stratified by CTS, seed 42 | Keeps one huge project from dominating, and makes the sample repeatable. No project reached 150, so all were kept. | [my decision] | none needed here |
+| **Sample up to 150 per project**, stratified by CTS, seed 42 | Keeps one huge project from dominating, and makes the sample repeatable. No project reached 150, so all were kept. | [my decision] | a lower cap for every project (e.g. 30) would reduce stylelint's share (see "Threats") but drop real functions |
 
 ## Projects dropped
-### Dropped after screening by judgement (passed every rule)
+### Dropped by judgement (passed every rule)
+These projects passed every screening rule and had no AI traces that the rules count, but the way their recent code was written
+makes "human-written" doubtful. After Node-Media-Server, this was turned into one check, applied to every project tested after it:
+**burst check**: most of the project's code since 2026-08-01 comes from one developer **and** on at least one day more than about
+2,000 lines of hand-written source were added (copied libraries, data and translation files do not count). Agent files
+(`AGENTS.md`, `CLAUDE.md`) are noted but do not decide. konva passed it (13 contributors since the cutoff; largest day 1,172 lines).
+The projects kept before Node-Media-Server were not checked this way.
+
 | Project | Scout count | Reason |
 |---|---|---|
 | apexcharts/apexcharts.js | 726 | One author made 801 non-merge commits since 2026-08-01 (665 commits in October 2026 alone); the busiest author in every other project made 64–218. The repo has `CLAUDE.md` and a `.claude/` folder, and it went from version 6.9 to 8.3 in two months through large rewrites. That pace is very hard to explain without AI agents, and rewritten old code is also a contamination risk (the model has seen the old version). Its 726 functions would also have outnumbered all other projects together. It passed the 10% rules (1% AI co-authors, 1.3% AI mentions), so this is a judgement, not a rule. |
+| illuspas/Node-Media-Server | 118 (91 selected, then dropped) | One developer wrote all of the code since the cutoff, about 10,000 lines of it on Aug 22–23; the repo has `AGENTS.md`; and 91 of its 96 tested new functions have a doc comment (far more than in any other project). No AI traces in its commits. It would also have been 36% of the dataset. Results kept in `runs/_dropped/illuspas__Node-Media-Server/`. |
+| brookhong/Surfingkeys | 90 | 27 of 31 commits since the cutoff are from one developer, including about 5,100 lines of new source code on Aug 29–30; the repo has `AGENTS.md` and 1 AI co-author commit. Dropped before its tests were set up. |
+| algerkong/AlgerMusicPlayer | 38 | About 29 of 35 commits since the cutoff are from one developer (under three spellings of the name), including about 3,600 lines on Oct 25, mostly new TypeScript files for a plugin system. Dropped before its tests were run. |
 
 ### Dropped after selection
 | Project | Functions | Reason |
 |---|---|---|
 | react-grid-layout/react-grid-layout | 40 selected, then dropped | 18 of 135 non-bot commits since 2026-08-01 mention an AI tool (13.3%, over 10%), e.g. "omp-review.sh (claude-sonnet-5-5) PASS" and "codex-review.sh round 2 PASS". The repo also has `CLAUDE.md`, `AGENTS.md` and a `.claude/` folder, and 9 of the 40 functions were changed by commits whose message mentions AI review. No commit since the cutoff had a `Co-authored-by` AI line, so the co-author rule passed it. Its results are kept in `runs/_dropped/react-grid-layout__react-grid-layout/` (still marked accepted in `runs/repo_screening.json`, which was written before the rule existed). |
 
-### Dropped after screening (could not run reliably on Windows)
+### Dropped after screening (tests could not run reliably on this setup: Windows, Node 26)
 | Project | Scout count | Reason |
 |---|---|---|
+| Acode-Foundation/Acode | 113 | 7 of its own test files fail (a missing dependency, Windows paths, text encoding, `localStorage`) |
+| sverweij/dependency-cruiser | 18 | 14 test failures (number formatting that ignores the language setting, Windows file paths, missing GraphViz) |
+| openlayers/openlayers | 17 | the browser tests cannot open their port (EACCES); the Node tests run none of the 18 new functions |
+| sindresorhus/np | 17 | 10 test failures, plus Unix-only shell syntax in the test setup |
+| notionnext-org/NotionNext | 13 | requires Node 22–24 |
+| isomorphic-git/isomorphic-git | 13 | 125 of 170 test suites fail |
+| leeoniya/uPlot | 9 | its own test runner fails on Windows (ESM file URLs) |
+| cytoscape/cytoscape.js | 5 | tests need a Playwright browser that was not installed; set aside for time, since it had only 5 functions |
 | neoclide/coc.nvim | 72 | tests need Neovim and Windows symlink permission; custom coverage format |
 | Unitech/pm2 | 30 | Linux shell test scripts (bash, bc); a timing test fails on Windows every run |
 | koodo-reader/koodo-reader | 18 | no unit tests (only browser end-to-end tests); install needs Visual Studio build tools |
@@ -118,7 +148,7 @@ Each rule is labelled with where it comes from:
 
 Also screened with `--repo`: maplibre/maplibre-gl-js was **rejected** (35 of 308 recent commits name an AI co-author, over the 10% limit).
 
-### Most common screening rejections (`runs/repo_screening.json`, first 385 projects; run 3 screened 175 more)
+### Most common screening rejections (`runs/repo_screening.json`, first 385 projects; runs 3–4 screened 483 more)
 monorepo (about 130 projects), no test script (67), unrecognized or unsupported test command (63), no root `package.json` (36),
 too few commits since 2026-08-01 (28), too many AI co-authored commits (16), no `src/` / `lib/` / `source/` folder (15),
 fewer than 5 usable functions (14). Two projects could not be cloned on Windows (webpack, p5.js: invalid or too-long file paths).
@@ -131,7 +161,8 @@ fewer than 5 usable functions (14). Two projects could not be cloned on Windows 
 | `runs/<project>/selection_report.json` | counts per filter for the full selection (table above), AI traces, context levels |
 | `runs/<project>/candidates.json` | **the selected functions** (below) |
 | `runs/<project>/candidates_all.json` | every eligible function before sampling (same functions as `candidates.json` here, since no project exceeded 150; its `doc` text is from before the doc-comment fix) |
-| `runs/_dropped/` | results of projects dropped after selection (react-grid-layout) |
+| `runs/_dropped/` | results of projects dropped after selection or by judgement (react-grid-layout, Node-Media-Server, Surfingkeys, AlgerMusicPlayer) |
+| `dataset.js` | prints the dataset table (projects, functions, JS/TS, median CTS, commit, compile check) from the configs and `candidates.json` files |
 | `config.<project>.json` | paths and the exact test / compile / coverage commands used for that project |
 
 Each entry in `candidates.json` contains:
@@ -161,17 +192,21 @@ node -e "for (const c of require('./runs/refined-github__refined-github/candidat
   from a chat) cannot be detected. The co-author rule, the AI-mention rule, stage 5 and the full-history check reduce this
   risk but cannot remove it. Leaflet (`AGENTS.md`) and refined-github (`CLAUDE.md`, `AGENTS.md`, Copilot instructions) have
   AI agent files, although no selected function was changed by a commit with an AI trace. ky has `AGENTS.md`.
+- The full-history check covers only the first 129 functions, and the burst check only the projects tested after Node-Media-Server.
 - If some selected functions were written with AI that left no trace, the human group would look more like the AI group,
   which would make the measured gap smaller, not larger.
 - Functions are new code inside older projects; the model may know the surrounding code style.
-- One project contributes the most functions: stylelint has 64 of the 129 (50%), and its recent code comes mostly from one maintainer.
-  Results should also be reported per project.
-- apexcharts was excluded by judgement (commit pace and agent files), not by a fixed rule; this is stated as such in the report.
-- Some tests were not run: one test file in SwitchHosts, ky's browser tests, and browser end-to-end tests in other projects.
-  Functions covered only by those tests are not included.
-- web-llm and stylelint have no compile check (`compileCommand: null`), so an AI version with a type-only mistake that still
-  passes the tests would count as correct.
-- Several thresholds (≥20 commits, ≤10% AI commits, ≤10% AI mentions, ≥5 functions, ≥5 lines) are my own choices; other values would change which projects are included.
+- One project contributes the most functions: stylelint has 64 of the 184 (35%). Results should also be reported per project,
+  and with stylelint left out, to check it does not drive the overall result.
+- Four projects were excluded by judgement (apexcharts by commit pace and agent files; Node-Media-Server, Surfingkeys and
+  AlgerMusicPlayer by the burst check), not by the fixed screening rules; this is stated as such in the report.
+- Some tests were not run: one test file in SwitchHosts, ky's and konva's browser tests, pdfkit's `tests/tools`, the
+  "virtual filename" tests in eslint-plugin-react, and browser end-to-end tests in other projects. Functions covered only by
+  those tests are not included.
+- web-llm, stylelint, pdfkit and i18next have no compile check (`compileCommand: null`), so an AI version with a type-only
+  mistake that still passes the tests would count as correct.
+- Several thresholds (≥20 commits, ≤10% AI commits, ≤10% AI mentions, ≥5 functions, ≥5 lines, about 2,000 lines in the burst
+  check) are my own choices; other values would change which projects are included.
 
 ## Pipeline fixes made during collection
 - git output is read in full (long output had been cut off, undercounting busy projects and possibly missing AI co-author commits).
@@ -184,6 +219,10 @@ node -e "for (const c of require('./runs/refined-github__refined-github/candidat
   inside its body ran (not the declaration on its first line). Used only for ky (14 of 14 executed, 99.9% of ky's statements
   are covered); the other projects use the default, which worked for them (Jest and Vitest coverage, and stylelint's plain `.mjs`).
 - **AI-mention rule added to `fetch_repos.js`** (see "Project screening"), after react-grid-layout was found to work through AI review tools without co-author lines.
+- **`Assisted-by` lines added to the AI co-author trace** in `lib/common.js` (stage 5 and the co-author rule), before run 4. The batch 1–2
+  projects were selected before this, but the full-history check (which searched whole commit messages) found no AI mention behind their functions.
+- `refresh_docs.js` (the one-time fix of the 8 `doc` fields above) was removed from the repo; the fix itself is in `lib/common.js`.
+- `dataset.js` added, so the dataset table in the report comes from the files rather than being typed by hand.
 
 ## Files for the next step
 Only these are inputs for generating and checking the AI versions. Both are in this repo:
@@ -196,6 +235,10 @@ Only these are inputs for generating and checking the AI versions. Both are in t
 | refined-github | `runs/refined-github__refined-github/candidates.json` | `config.refined-github__refined-github.json` |
 | web-llm | `runs/mlc-ai__web-llm/candidates.json` | `config.mlc-ai__web-llm.json` |
 | ky | `runs/sindresorhus__ky/candidates.json` | `config.sindresorhus__ky.json` |
+| eslint-plugin-react | `runs/jsx-eslint__eslint-plugin-react/candidates.json` | `config.jsx-eslint__eslint-plugin-react.json` |
+| konva | `runs/konvajs__konva/candidates.json` | `config.konvajs__konva.json` |
+| pdfkit | `runs/foliojs__pdfkit/candidates.json` | `config.foliojs__pdfkit.json` |
+| i18next | `runs/i18next__i18next/candidates.json` | `config.i18next__i18next.json` |
 
 The projects themselves are not in this repo. They must be cloned into `repos/<owner>__<name>` at the commits listed in "Selected functions".
 

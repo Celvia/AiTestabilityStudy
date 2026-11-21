@@ -1,0 +1,39 @@
+{
+  "repo": "terser__terser",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1792,
+    "2_named": 1047,
+    "3_nontrivial_5plus_lines_branch_or_loop": 608,
+    "4_post_cutoff": 26,
+    "5_no_ai_commit_trace": 26,
+    "6_has_doc_comment (scout: test coverage not checked)": 3
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 2,
+    "project": 1
+  },
+  "qualifyingBeforeTestFilter": 3,
+  "functions": [
+    {
+      "file": "lib/parse.js",
+      "name": "typescript_type_parameters",
+      "line": 3756,
+      "context": "file"
+    },
+    {
+      "file": "lib/parse.js",
+      "name": "_ts_gt_operator",
+      "line": 3942,
+      "context": "file"
+    },
+    {
+      "file": "lib/scope.js",
+      "name": "detect_screwy_argnames_scope",
+      "line": 487,
+      "context": "project"
+    }
+  ]
+}

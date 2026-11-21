@@ -1,0 +1,731 @@
+{
+  "repo": "illuspas__Node-Media-Server",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 557,
+    "2_named": 484,
+    "3_nontrivial_5plus_lines_branch_or_loop": 310,
+    "4_post_cutoff": 124,
+    "5_no_ai_commit_trace": 124,
+    "6_has_doc_comment (scout: test coverage not checked)": 118
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 49,
+    "project": 45,
+    "self_contained": 20,
+    "library": 4
+  },
+  "qualifyingBeforeTestFilter": 118,
+  "functions": [
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "start",
+      "line": 57,
+      "context": "file"
+    },
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "stop",
+      "line": 70,
+      "context": "file"
+    },
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "sample",
+      "line": 82,
+      "context": "project"
+    },
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "getStreamRates",
+      "line": 133,
+      "context": "file"
+    },
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "_pushSample",
+      "line": 149,
+      "context": "file"
+    },
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "_ratesOf",
+      "line": 166,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/core/rate_sampler.js",
+      "name": "_ensureFresh",
+      "line": 187,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "parseUrl",
+      "line": 92,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "connect",
+      "line": 125,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "sendConnect",
+      "line": 285,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "sendCreateStream",
+      "line": 308,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "invokeHandler",
+      "line": 372,
+      "context": "project"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "controlHandler",
+      "line": 422,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "eventHandler",
+      "line": 446,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "rejectAllPending",
+      "line": 509,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "write",
+      "line": 520,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtmp_client.js",
+      "name": "rejectHandshake",
+      "line": 531,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtp_depayloader.js",
+      "name": "toMilliseconds",
+      "line": 179,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/rtp_depayloader.js",
+      "name": "_stripStartCode",
+      "line": 940,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/protocol/rtp_depayloader.js",
+      "name": "_parseSpsProfileTierLevel",
+      "line": 1030,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/protocol/rtp_depayloader.js",
+      "name": "readBitsAt",
+      "line": 1046,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "readBits",
+      "line": 27,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "readUE",
+      "line": 54,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "nalToRbsp",
+      "line": 77,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "skipScalingList",
+      "line": 94,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "parseH264Sps",
+      "line": 111,
+      "context": "file"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "skipProfileTierLevel",
+      "line": 203,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/protocol/sps_info.js",
+      "name": "parseH265Sps",
+      "line": 227,
+      "context": "file"
+    },
+    {
+      "file": "src/server/broadcast_server.js",
+      "name": "audioTrackKeyOf",
+      "line": 33,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/server/broadcast_server.js",
+      "name": "_resumePublish",
+      "line": 253,
+      "context": "file"
+    },
+    {
+      "file": "src/server/broadcast_server.js",
+      "name": "getPublishStatus",
+      "line": 300,
+      "context": "file"
+    },
+    {
+      "file": "src/server/history_server.js",
+      "name": "stop",
+      "line": 78,
+      "context": "project"
+    },
+    {
+      "file": "src/server/http_server.js",
+      "name": "handleListenError",
+      "line": 103,
+      "context": "project"
+    },
+    {
+      "file": "src/server/http_server.js",
+      "name": "stop",
+      "line": 135,
+      "context": "project"
+    },
+    {
+      "file": "src/server/record_server.js",
+      "name": "_safeRecordFilePath",
+      "line": 72,
+      "context": "project"
+    },
+    {
+      "file": "src/server/record_server.js",
+      "name": "startRecord",
+      "line": 105,
+      "context": "project"
+    },
+    {
+      "file": "src/server/record_server.js",
+      "name": "stopRecord",
+      "line": 132,
+      "context": "file"
+    },
+    {
+      "file": "src/server/record_server.js",
+      "name": "stop",
+      "line": 146,
+      "context": "project"
+    },
+    {
+      "file": "src/server/record_server.js",
+      "name": "_trackRecords",
+      "line": 161,
+      "context": "project"
+    },
+    {
+      "file": "src/server/record_server.js",
+      "name": "_recoverStaleRecords",
+      "line": 204,
+      "context": "project"
+    },
+    {
+      "file": "src/server/relay_server.js",
+      "name": "_restoreTasks",
+      "line": 68,
+      "context": "project"
+    },
+    {
+      "file": "src/server/relay_server.js",
+      "name": "_persistTask",
+      "line": 96,
+      "context": "project"
+    },
+    {
+      "file": "src/server/rtmp_server.js",
+      "name": "handleListenError",
+      "line": 49,
+      "context": "project"
+    },
+    {
+      "file": "src/server/rtmp_server.js",
+      "name": "stop",
+      "line": 65,
+      "context": "project"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "run",
+      "line": 75,
+      "context": "project"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "connectAndStart",
+      "line": 94,
+      "context": "file"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "registerPush",
+      "line": 130,
+      "context": "project"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "onPacket",
+      "line": 147,
+      "context": "project"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "sendBuffer",
+      "line": 168,
+      "context": "project"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "startTimeoutCheck",
+      "line": 180,
+      "context": "project"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "stopTimeoutCheck",
+      "line": 193,
+      "context": "file"
+    },
+    {
+      "file": "src/session/rtmp_client_session.js",
+      "name": "close",
+      "line": 275,
+      "context": "file"
+    },
+    {
+      "file": "src/session/rtsp_client_session.js",
+      "name": "getVideoTrack",
+      "line": 238,
+      "context": "file"
+    },
+    {
+      "file": "src/session/rtsp_client_session.js",
+      "name": "buildMetaData",
+      "line": 251,
+      "context": "file"
+    },
+    {
+      "file": "src/session/rtsp_client_session.js",
+      "name": "emitMetaData",
+      "line": 300,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "_markDirty",
+      "line": 59,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "insert",
+      "line": 79,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "insertMany",
+      "line": 96,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "update",
+      "line": 143,
+      "context": "file"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "delete",
+      "line": 160,
+      "context": "file"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "deleteMany",
+      "line": 173,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "find",
+      "line": 198,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "count",
+      "line": 229,
+      "context": "project"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "clear",
+      "line": 254,
+      "context": "file"
+    },
+    {
+      "file": "src/store/collection.js",
+      "name": "_trim",
+      "line": 277,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "open",
+      "line": 128,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "flush",
+      "line": 229,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "close",
+      "line": 244,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "flushSync",
+      "line": 268,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_getOrCreateCollection",
+      "line": 292,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_onCollectionDirty",
+      "line": 309,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_scheduleFlush",
+      "line": 330,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_autoFlush",
+      "line": 356,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_scheduleRetry",
+      "line": 373,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_drainDirty",
+      "line": 390,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_runFlushOnce",
+      "line": 404,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_snapshotJobs",
+      "line": 455,
+      "context": "project"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_safeEmitError",
+      "line": 491,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "_assertUsable",
+      "line": 511,
+      "context": "file"
+    },
+    {
+      "file": "src/store/lightweight_store.js",
+      "name": "collectionNameFromFile",
+      "line": 526,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "fnv1a",
+      "line": 21,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "partitionIndexForId",
+      "line": 36,
+      "context": "file"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "collectionFileName",
+      "line": 50,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "isCollectionFile",
+      "line": 63,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "cleanupTmpFiles",
+      "line": 85,
+      "context": "library"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "loadFile",
+      "line": 109,
+      "context": "library"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "writeAtomic",
+      "line": 136,
+      "context": "library"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "parallelLimit",
+      "line": 178,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "acquireLock",
+      "line": 198,
+      "context": "file"
+    },
+    {
+      "file": "src/store/persister.js",
+      "name": "releaseLock",
+      "line": 240,
+      "context": "file"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "getField",
+      "line": 17,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "deepEqual",
+      "line": 35,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "isOrderedGreater",
+      "line": 50,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "matchCondition",
+      "line": 66,
+      "context": "file"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "matchOperator",
+      "line": 87,
+      "context": "file"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "matchesFilter",
+      "line": 142,
+      "context": "file"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "compareForSort",
+      "line": 180,
+      "context": "file"
+    },
+    {
+      "file": "src/store/query.js",
+      "name": "sortDocs",
+      "line": 202,
+      "context": "file"
+    },
+    {
+      "file": "src/api/handlers/auth.js",
+      "name": "cleanupFailures",
+      "line": 73,
+      "context": "file"
+    },
+    {
+      "file": "src/api/handlers/auth.js",
+      "name": "migratePassword",
+      "line": 200,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/config.js",
+      "name": "getPath",
+      "line": 93,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/handlers/config.js",
+      "name": "setPath",
+      "line": 103,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/handlers/config.js",
+      "name": "crossFieldErrors",
+      "line": 120,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/handlers/config.js",
+      "name": "getConfig",
+      "line": 146,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/config.js",
+      "name": "updateConfig",
+      "line": 164,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/events.js",
+      "name": "streamEvents",
+      "line": 55,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/history.js",
+      "name": "listHistory",
+      "line": 29,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/history.js",
+      "name": "parseTime",
+      "line": 44,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/handlers/history.js",
+      "name": "deleteHistory",
+      "line": 114,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/password_hash.js",
+      "name": "verifyPassword",
+      "line": 50,
+      "context": "library"
+    },
+    {
+      "file": "src/api/handlers/records.js",
+      "name": "listRecords",
+      "line": 42,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/records.js",
+      "name": "parseTime",
+      "line": 56,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/handlers/records.js",
+      "name": "getRecord",
+      "line": 125,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/records.js",
+      "name": "deleteRecord",
+      "line": 151,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/records.js",
+      "name": "downloadRecord",
+      "line": 207,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/streams.js",
+      "name": "parseTtl",
+      "line": 35,
+      "context": "file"
+    },
+    {
+      "file": "src/api/handlers/streams.js",
+      "name": "startRecord",
+      "line": 253,
+      "context": "project"
+    },
+    {
+      "file": "src/api/handlers/streams.js",
+      "name": "stopRecord",
+      "line": 305,
+      "context": "project"
+    }
+  ]
+}

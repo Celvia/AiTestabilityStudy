@@ -1,0 +1,40 @@
+{
+  "repo": "wenzhixin__bootstrap-table",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 3384,
+    "2_named": 3189,
+    "3_nontrivial_5plus_lines_branch_or_loop": 457,
+    "4_post_cutoff": 11,
+    "5_no_ai_commit_trace": 11,
+    "6_has_doc_comment (scout: test coverage not checked)": 3
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "self_contained": 1,
+    "file": 1,
+    "project": 1
+  },
+  "qualifyingBeforeTestFilter": 3,
+  "functions": [
+    {
+      "file": "src/locale/bootstrap-table-ro-RO.js",
+      "name": "rows",
+      "line": 159,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/modules/initialization.js",
+      "name": "getRtlDirection",
+      "line": 78,
+      "context": "file"
+    },
+    {
+      "file": "src/extensions/export/bootstrap-table-export.js",
+      "name": "toText",
+      "line": 40,
+      "context": "project"
+    }
+  ]
+}

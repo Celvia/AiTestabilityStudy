@@ -1,16 +1,16 @@
 'use strict';
-// Find candidate JS/TS projects on GitHub, screen them, clone the good ones,
-// and count their usable functions with select.js --scout. Every decision is logged for the report.
+// Step 1: search GitHub for JS/TS repos, screen them, clone accepted ones, and scout functions.
+// Every decision is logged for the report.
+// 
+// usage: node --env-file=.env fetch_repos.js
+//   --repo <owner/name>   screen specific repos instead of running GitHub search (repeatable)
+// Needs GITHUB_TOKEN in .env (public repositories read-only).
 //
-// Usage (Node 20.6+, run inside AiTestabilityStudy/):
-//   node --env-file=.env fetch_repos.js
-// .env must contain:   GITHUB_TOKEN=github_pat_xxx   (fine-grained, public repositories read-only)
-//
-// Output:
-//   repos/<owner>__<name>/            full clones of ACCEPTED projects
-//   config.<owner>__<name>.json        a ready config for each accepted project (check its test commands!)
+// output:
+//   repos/<owner>__<name>/                   full clones of ACCEPTED projects
+//   config.<owner>__<name>.json              a ready config for each accepted project (check its test commands!)
 //   runs/<owner>__<name>/scout_report.json
-//   runs/repo_screening.json           every candidate + decision + reason (put this in the report)
+//   runs/repo_screening.json                 every candidate + decision + reason (put this in the report)
 //
 // Screen specific projects with exactly the same checks (e.g. ones found outside the search):
 //   node --env-file=.env fetch_repos.js --repo stylelint/stylelint --repo maplibre/maplibre-gl-js
@@ -23,7 +23,6 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-// ---------------- Study constraints ----------------
 // Model training data cutoff (check Anthropic's models page) + a 31-day buffer.
 const MODEL = 'claude-sonnet-5-5';
 const MODEL_CUTOFF = '2026-07-01';
@@ -41,17 +40,17 @@ const MIN_STARS = 500;               // no upper limit: monorepos are detected d
 const MAX_PAGES = 33;                // 33 x 30 = up to 990 per language (GitHub search returns at most 1000 results)
 const MIN_POST_CUTOFF_COMMITS = 20;  // 'mature' only: the project must still be active
 const MAX_AI_COMMIT_RATIO = 0.10;    // reject if >10% of commits since the cutoff name an AI co-author
-const MIN_FUNCTIONS = 5;             // reject if select.js --scout finds fewer usable functions
-const TARGET_FUNCTIONS = 500;        // stop when accepted projects add up to this many functions (scout count)
-const MAX_ACCEPTED = 25;             // ...or when this many projects are accepted
-const MAX_CHECKED = 900;             // ...or when this many projects have been screened in total (all runs together)
-const SCOUT_TIMEOUT_MIN = 30;        // big projects can take a while
+const MIN_FUNCTIONS = 5;
+const TARGET_FUNCTIONS = 99999;
+const MAX_ACCEPTED = 29;
+const MAX_CHECKED = 1200;
+const SCOUT_TIMEOUT_MIN = 30;
 
 const ROOT = __dirname;
 const REPO_OUT_DIR = path.join(ROOT, 'repos');
 const LOG_FILE = path.join(ROOT, 'runs', 'repo_screening.json');
 
-// Runners our pipeline can use (coverage via Jest, Vitest, or c8 around the others). Bun is not supported.
+// Supported test runners (coverage via Jest, Vitest, or c8; Bun/Deno not supported).
 const TEST_RUNNERS_CMD = ['jest', 'vitest', 'mocha', 'ava', 'tape', 'uvu', 'node --test', 'borp', 'tap'];
 const TEST_RUNNERS_DEP = ['jest', 'vitest', 'mocha', 'ava', 'tape', 'uvu', 'borp', 'tap'];
 const AGENT_FILES = ['CLAUDE.md', 'AGENTS.md', '.cursor', '.cursorrules', '.claude', '.agents', '.windsurfrules', '.github'];
@@ -71,7 +70,7 @@ const HEADERS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// ---------------- GitHub API ----------------
+// GitHub API
 async function gh(url) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await fetch(url, { headers: HEADERS });
@@ -109,7 +108,7 @@ async function searchAll() {
   return [...seen.values()].sort((a, b) => b.stargazers_count - a.stargazers_count);
 }
 
-// Reads the root package.json: is there a usable test runner? Is it a monorepo?
+// Check root package.json for a supported test runner and non-monorepo setup.
 async function checkPackage(repo) {
   const url = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/package.json`;
   const res = await fetch(url);
@@ -130,7 +129,7 @@ async function checkPackage(repo) {
   return { ok: true, runner, testCmd, usesTs: deps.has('typescript') };
 }
 
-// One request for the root folder listing: agent files, monorepo markers, source folders.
+// Check root folder for AI agent files, monorepo configs, and source dirs.
 async function rootListing(repo) {
   const entries = await gh(`https://api.github.com/repos/${repo.full_name}/contents?ref=${repo.default_branch}`);
   const names = new Set(entries.map((e) => e.name));
@@ -143,7 +142,7 @@ async function rootListing(repo) {
   };
 }
 
-// ---------------- Local git ----------------
+// Local git
 function git(args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
 }
@@ -178,9 +177,9 @@ function removeDir(dir) {
   catch (e) { console.warn(`  (could not delete ${dir}: ${e.message})`); }
 }
 
-// ---------------- Config + scout ----------------
-// Writes config.<owner>__<name>.json. The test/coverage commands are a best GUESS from the runner:
-// always check them in the project's package.json before the full run (see README / baby steps).
+// Config + scout
+// Writes config.<owner>__<name>.json. The test/coverage commands are a best guess from the runner:
+// always check them in the project's package.json before the full run.
 function writeConfig(name, dest, tests, listing) {
   const exts = '{js,mjs,cjs,ts,mts,cts,jsx,tsx}';
   const hasTsconfig = fs.existsSync(path.join(dest, 'tsconfig.json'));
@@ -224,7 +223,7 @@ function scout(cfgFile, name) {
   return { qualifying: report.qualifyingBeforeTestFilter, stages: report.stages, removedByAiTrace: report.removedByAiTrace };
 }
 
-// ---------------- Main ----------------
+// Main
 async function run() {
   if (!GITHUB_TOKEN) {
     console.error('FATAL: GITHUB_TOKEN is missing. Put GITHUB_TOKEN=... in .env and run: node --env-file=.env fetch_repos.js');

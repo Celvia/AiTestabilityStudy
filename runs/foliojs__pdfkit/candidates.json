@@ -1,0 +1,525 @@
+[
+ {
+  "id": "lib_output.js_52_toBytes",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/output.js",
+  "fileHash": "849d9c6f4904be18f6006e42210f508fe16ba8c2",
+  "name": "toBytes",
+  "line": 52,
+  "endLine": 63,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 1281,
+  "fnEnd": 1545,
+  "bodyStart": 1314,
+  "bodyEnd": 1545,
+  "sigText": "export async function toBytes(document)",
+  "doc": "Collects a PDF document into a contiguous Uint8Array.\n\nCall this before ending the document so no output is missed.\n\n@experimental This API may change before it is stabilized.\n@param {PDFDocument} document\n@returns {Promise<Uint8Array>}",
+  "bodyText": "{\n  const { chunks, length } = await collect(document);\n  const bytes = new Uint8Array(length);\n  let offset = 0;\n\n  for (const chunk of chunks) {\n    bytes.set(chunk, offset);\n    offset += chunk.byteLength;\n  }\n\n  return bytes;\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8608,
+   "er": 1,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787461877,
+   "maxTime": 1787461877,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/unit/output.spec.js"
+  ]
+ },
+ {
+  "id": "lib_font_embedded.js_42_completeSubsetOf",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/font/embedded.js",
+  "fileHash": "3ba53d2c9ec78d4e2017f5b221d9777eb1eb22e9",
+  "name": "completeSubsetOf",
+  "line": 42,
+  "endLine": 48,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1520,
+  "fnEnd": 1695,
+  "bodyStart": 1552,
+  "bodyEnd": 1695,
+  "sigText": "function completeSubsetOf(font)",
+  "doc": "Builds a subset of `font` holding every glyph, numbered exactly as in `font`\nitself.\n\nThis goes through the ordinary subset encoder rather than using the font's\nown program buffer untouched, because the source may be a WOFF/WOFF2 file,\nwhose raw bytes are a compressed container rather than a valid standalone\nTrueType/CFF program; fontkit's subset encoder already normalizes any source\nformat into one.\n\nIncluding every glyph in ascending order makes the subset's own renumbering\n(fontkit's `Subset#includeGlyph`) assign each glyph the id it already had,\nso glyph ids taken from `font` address the resulting program directly.",
+  "bodyText": "{\n  const subset = font.createSubset();\n  for (let gid = 0; gid < font.numGlyphs; gid++) {\n    subset.includeGlyph(gid);\n  }\n  return subset;\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.958,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789346357,
+   "maxTime": 1789346357,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_font_embedded.js_181_completeRef",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/font/embedded.js",
+  "fileHash": "3ba53d2c9ec78d4e2017f5b221d9777eb1eb22e9",
+  "name": "completeRef",
+  "line": 181,
+  "endLine": 185,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5639,
+  "fnEnd": 5790,
+  "bodyStart": 5653,
+  "bodyEnd": 5790,
+  "sigText": "completeRef()",
+  "doc": "Returns the PDFReference of a complete, text-addressable embedding of this\nfont, embedding it the first time it's requested.\n\nThe font `ref()` returns is a Type0 composite font under `/Encoding\n/Identity-H`, subsetted down to the glyphs pdfkit has drawn so far and\naddressed directly by glyph id, so it carries neither a character\nencoding nor the glyphs a caller has not used yet. A consumer that has to\nresolve arbitrary text against the font on its own -- rather than being\nhanded glyph ids, as pdfkit's own content streams are -- needs both. This\nembedding is complete and addressed by character code instead.\n\nIt costs a full copy of the font program, so call it only when that is\nactually needed.",
+  "bodyText": "{\n    return this.completeDictionary != null\n      ? this.completeDictionary\n      : (this.completeDictionary = this.document.ref());\n  }",
+  "metrics": {
+   "sloc": 5,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9422,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789346357,
+   "maxTime": 1789346357,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_fs_browser.js_26_registerFile",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/fs/browser.js",
+  "fileHash": "75cd062cf7e58573146b224efce9487d51ee2f31",
+  "name": "registerFile",
+  "line": 26,
+  "endLine": 52,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 655,
+  "fnEnd": 1390,
+  "bodyStart": 703,
+  "bodyEnd": 1390,
+  "sigText": "export function registerFile(path, data, options = {})",
+  "doc": "@param {string} path\n@param {Uint8Array|undefined} data\n@param {{birthtime?: Date, ctime?: Date}} [options]",
+  "bodyText": "{\n  if (typeof path !== 'string') {\n    throw new TypeError(`Expected a string for path, got ${typeof path}`);\n  }\n\n  if (data === undefined) {\n    registeredFiles.delete(path);\n    return;\n  }\n\n  if (!(data instanceof Uint8Array)) {\n    throw new TypeError(\n      `Expected a Uint8Array or undefined for data, got ${typeof data}`,\n    );\n  }\n\n  if (options === null || typeof options !== 'object') {\n    throw new TypeError(`Expected options to be an object`);\n  }\n\n  const registeredAt = Date.now();\n  registeredFiles.set(path, {\n    data,\n    birthtime: getTimestamp(options.birthtime, 'birthtime', registeredAt),\n    ctime: getTimestamp(options.ctime, 'ctime', registeredAt),\n  });\n}",
+  "metrics": {
+   "sloc": 23,
+   "cc": 6,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6297,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 3.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 0,
+   "SEI_score": 0.037037037
+  },
+  "blame": {
+   "minTime": 1787456875,
+   "maxTime": 1787456875,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/unit/bundling.spec.js",
+   "tests/unit/register_file.spec.js"
+  ]
+ },
+ {
+  "id": "lib_fs_node.js_24_registerFile",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/fs/node.js",
+  "fileHash": "9952ae6d136d17cc7f7720212f864f44d8eb9050",
+  "name": "registerFile",
+  "line": 24,
+  "endLine": 50,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 611,
+  "fnEnd": 1346,
+  "bodyStart": 659,
+  "bodyEnd": 1346,
+  "sigText": "export function registerFile(path, data, options = {})",
+  "doc": "@param {string} path\n@param {Uint8Array|undefined} data\n@param {{birthtime?: Date, ctime?: Date}} [options]",
+  "bodyText": "{\n  if (typeof path !== 'string') {\n    throw new TypeError(`Expected a string for path, got ${typeof path}`);\n  }\n\n  if (data === undefined) {\n    registeredFiles.delete(path);\n    return;\n  }\n\n  if (!(data instanceof Uint8Array)) {\n    throw new TypeError(\n      `Expected a Uint8Array or undefined for data, got ${typeof data}`,\n    );\n  }\n\n  if (options === null || typeof options !== 'object') {\n    throw new TypeError(`Expected options to be an object`);\n  }\n\n  const registeredAt = Date.now();\n  registeredFiles.set(path, {\n    data,\n    birthtime: getTimestamp(options.birthtime, 'birthtime', registeredAt),\n    ctime: getTimestamp(options.ctime, 'ctime', registeredAt),\n  });\n}",
+  "metrics": {
+   "sloc": 23,
+   "cc": 6,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6297,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 3.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 0,
+   "SEI_score": 0.037037037
+  },
+  "blame": {
+   "minTime": 1787456875,
+   "maxTime": 1787456875,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/unit/bundling.spec.js",
+   "tests/unit/register_file.spec.js"
+  ]
+ },
+ {
+  "id": "lib_mixins_acroform.js_79_mapVisibility",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/mixins/acroform.js",
+  "fileHash": "6602b0d8612ae3e0584b10177fba5c04ca00f0d8",
+  "name": "mapVisibility",
+  "line": 79,
+  "endLine": 86,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1780,
+  "fnEnd": 2038,
+  "bodyStart": 1823,
+  "bodyEnd": 2038,
+  "sigText": "function mapVisibility(options, pdfObject)",
+  "doc": "The Widget annotation's own visibility/print flags (PDF spec Table 168),\ndistinct from the field's `Ff` flags mapTypeAndFlags() handles above.\nformAnnotation() defaults this to 4 (print only) when left unset.",
+  "bodyText": "{\n  if (options.hidden) {\n    // Hidden (2) + Print (4): not shown or interactive until an action\n    // reveals it (e.g. a sibling field's onClick), but still printable once\n    // it is.\n    pdfObject.F = 6;\n  }\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8311,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788633884,
+   "maxTime": 1788633884,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_mixins_acroform.js_221_formFontRef",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/mixins/acroform.js",
+  "fileHash": "6602b0d8612ae3e0584b10177fba5c04ca00f0d8",
+  "name": "formFontRef",
+  "line": 221,
+  "endLine": 225,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6653,
+  "fnEnd": 6807,
+  "bodyStart": 6685,
+  "bodyEnd": 6807,
+  "sigText": "function formFontRef(doc, font)",
+  "doc": "The font reference to use in the /DR and /DA resources of a form or a\nfield.\n\n`NeedAppearances` asks the reader to regenerate a field's appearance from\nits plain-text value, which it can only do with a font it can resolve that\ntext against on its own. The font pdfkit embeds for its own content streams\nis subsetted and addressed by glyph id, so a reader given only that falls\nback to a substitute font for the field (see #1096). An embedded font can\nprovide a complete, text-addressable embedding instead, at the cost of a\nsecond copy of the font program in the file -- so this is only used when\n`initForm` was asked for it. Standard fonts need nothing of the sort, and\nhave no `completeRef`.",
+  "bodyText": "{\n  return doc._acroform.embedFonts && typeof font.completeRef === 'function'\n    ? font.completeRef()\n    : font.ref();\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9469,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789346357,
+   "maxTime": 1789346357,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_mixins_page_labels.js_22_addPageLabel",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/mixins/page_labels.js",
+  "fileHash": "6bfbf379936bc9b071383073fb6780b4248a4e70",
+  "name": "addPageLabel",
+  "line": 22,
+  "endLine": 60,
+  "kind": "ObjectMethod",
+  "isAsync": false,
+  "fnStart": 716,
+  "fnEnd": 1886,
+  "bodyStart": 754,
+  "bodyEnd": 1886,
+  "sigText": "addPageLabel(pageIndex, options = {})",
+  "doc": "Set how pages are labelled from `pageIndex` on, until the next range.\n\n@param {number} pageIndex - zero-based index of the first page of the range\n@param {object} [options]\n@param {'decimal' | 'upperRoman' | 'lowerRoman' | 'upperAlpha' | 'lowerAlpha'} [options.style] - numbering style, no number is shown without one\n@param {string} [options.prefix] - text in front of the number\n@param {number} [options.start] - the number of the first page of the range, defaults to 1\n@returns {this}",
+  "bodyText": "{\n    if (!Number.isInteger(pageIndex) || pageIndex < 0) {\n      throw new Error(\n        `addPageLabel(${pageIndex}) invalid, pageIndex must be a non-negative integer`,\n      );\n    }\n\n    const { style, prefix, start } = options;\n    const label = {};\n\n    if (style != null) {\n      if (!Object.hasOwn(STYLES, style)) {\n        throw new Error(\n          `addPageLabel style ${style} invalid, must be one of ${Object.keys(STYLES).join(', ')}`,\n        );\n      }\n      label.S = STYLES[style];\n    }\n    if (prefix != null) {\n      label.P = new String(prefix);\n    }\n    if (start != null) {\n      if (!Number.isInteger(start) || start < 1) {\n        throw new Error(\n          `addPageLabel start ${start} invalid, must be a positive integer`,\n        );\n      }\n      label.St = start;\n    }\n\n    if (!this._root.data.PageLabels) {\n      // a root node has no /Limits, and the tree must cover the first page\n      this._root.data.PageLabels = new PDFNumberTree({ limits: false });\n      this._root.data.PageLabels.add(0, { S: STYLES.decimal });\n    }\n    this._root.data.PageLabels.add(pageIndex, label);\n\n    return this;\n  }",
+  "metrics": {
+   "sloc": 34,
+   "cc": 10,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 9,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7637,
+   "er": 0,
+   "C_norm": 0.7889,
+   "C_score": 1.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3214,
+   "BC_score": 9.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.2353,
+   "EL_score": 6.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793546076,
+   "maxTime": 1793546076,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "tests/unit/page_labels.spec.js"
+  ]
+ },
+ {
+  "id": "lib_stream_browser.js_62__schedule",
+  "repo": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "file": "lib/stream/browser.js",
+  "fileHash": "ee7bfcd949920124347bb2a424dcc172820e099c",
+  "name": "_schedule",
+  "line": 62,
+  "endLine": 69,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1501,
+  "fnEnd": 1684,
+  "bodyStart": 1513,
+  "bodyEnd": 1684,
+  "sigText": "_schedule()",
+  "doc": "Chunks pushed before a listener is attached are replayed on a microtask so\nthat `on('data')` followed by `on('end')` sees both events.",
+  "bodyText": "{\n    if (this._scheduled || !this._flowing) return;\n    this._scheduled = true;\n    queueMicrotask(() => {\n      this._scheduled = false;\n      this._drain();\n    });\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.4035,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4118,
+   "EL_score": 5,
+   "SEI_norm": 0,
+   "SEI_score": 0.125
+  },
+  "blame": {
+   "minTime": 1786907395,
+   "maxTime": 1786907395,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ }
+]

@@ -16,6 +16,22 @@
     {
       "date": "2026-11-11T02:38:03.104Z",
       "maxPages": 33
+    },
+    {
+      "date": "2026-11-21T04:02:32.598Z",
+      "maxPages": 33
+    },
+    {
+      "date": "2026-11-21T06:53:54.446Z",
+      "maxPages": 33
+    },
+    {
+      "date": "2026-11-21T17:34:02.608Z",
+      "maxPages": 33
+    },
+    {
+      "date": "2026-11-21T17:37:03.820Z",
+      "maxPages": 33
     }
   ],
   "strategy": "mature",
@@ -32,9 +48,9 @@
     "MIN_POST_CUTOFF_COMMITS": 20,
     "MAX_AI_COMMIT_RATIO": 0.1,
     "MIN_FUNCTIONS": 5,
-    "TARGET_FUNCTIONS": 500,
-    "MAX_ACCEPTED": 25,
-    "MAX_CHECKED": 900
+    "TARGET_FUNCTIONS": 99999,
+    "MAX_ACCEPTED": 29,
+    "MAX_CHECKED": 1200
   },
   "candidates": [
     {
@@ -9807,12 +9823,6141 @@
       "decision": "accepted",
       "localPath": "repos\\apexcharts__apexcharts.js",
       "config": "config.apexcharts__apexcharts.js.json"
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "stars": 175104,
+      "language": "JavaScript",
+      "createdAt": "2011-07-29T21:19:00Z",
+      "pushedAt": "2026-11-21T01:17:12Z",
+      "url": "https://github.com/twbs/bootstrap",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "npm-run-all lint dist js-typecheck-dist js-test docs-build docs-lint",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md",
+        ".cursor"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "azl397985856/leetcode",
+      "stars": 55705,
+      "language": "JavaScript",
+      "createdAt": "2018-03-30T09:13:51Z",
+      "pushedAt": "2026-11-15T11:49:00Z",
+      "url": "https://github.com/azl397985856/leetcode",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "philc/vimium",
+      "stars": 27140,
+      "language": "JavaScript",
+      "createdAt": "2009-09-20T07:08:19Z",
+      "pushedAt": "2026-11-13T19:01:53Z",
+      "url": "https://github.com/philc/vimium",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "hammerjs/hammer.js",
+      "stars": 24318,
+      "language": "JavaScript",
+      "createdAt": "2012-03-02T12:58:28Z",
+      "pushedAt": "2026-11-20T21:15:59Z",
+      "url": "https://github.com/hammerjs/hammer.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run build && npm run jshint && npm run jscs && npm run qunit\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run build && npm run jshint && npm run jscs && npm run qunit\""
+    },
+    {
+      "repo": "jlmakes/scrollreveal",
+      "stars": 22471,
+      "language": "JavaScript",
+      "createdAt": "2014-01-16T17:37:20Z",
+      "pushedAt": "2026-11-11T07:16:45Z",
+      "url": "https://github.com/jlmakes/scrollreveal",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "./node_modules/karma/bin/karma start ./test/karma.conf.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "josdejong/mathjs",
+      "stars": 15106,
+      "language": "JavaScript",
+      "createdAt": "2013-02-15T19:46:01Z",
+      "pushedAt": "2026-11-21T03:22:13Z",
+      "url": "https://github.com/josdejong/mathjs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test:src && npm run lint",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 31,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 2,
+      "stages": {
+        "1_functions_with_block_body": 2579,
+        "2_named": 1565,
+        "3_nontrivial_5plus_lines_branch_or_loop": 880,
+        "4_post_cutoff": 4,
+        "5_no_ai_commit_trace": 4,
+        "6_has_doc_comment (scout: test coverage not checked)": 2
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 2 qualifying functions (scout)"
+    },
+    {
+      "repo": "frappe/charts",
+      "stars": 15100,
+      "language": "JavaScript",
+      "createdAt": "2017-10-26T10:13:21Z",
+      "pushedAt": "2026-11-21T02:46:02Z",
+      "url": "https://github.com/frappe/charts",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"playwright test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"playwright test\""
+    },
+    {
+      "repo": "advplyr/audiobookshelf",
+      "stars": 15082,
+      "language": "JavaScript",
+      "createdAt": "2021-08-17T22:00:40Z",
+      "pushedAt": "2026-11-19T23:39:43Z",
+      "url": "https://github.com/advplyr/audiobookshelf",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run build:server && mocha dist-server/test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "riot/riot",
+      "stars": 14925,
+      "language": "JavaScript",
+      "createdAt": "2013-09-27T05:21:01Z",
+      "pushedAt": "2026-11-12T21:12:31Z",
+      "url": "https://github.com/riot/riot",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "make unit-test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 6,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 6 commits since 2026-08-01"
+    },
+    {
+      "repo": "ampproject/amphtml",
+      "stars": 14904,
+      "language": "JavaScript",
+      "createdAt": "2015-09-01T22:10:53Z",
+      "pushedAt": "2026-11-20T08:03:18Z",
+      "url": "https://github.com/ampproject/amphtml",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "xcanwin/KeepChatGPT",
+      "stars": 14889,
+      "language": "JavaScript",
+      "createdAt": "2023-03-28T18:12:33Z",
+      "pushedAt": "2026-11-11T19:40:00Z",
+      "url": "https://github.com/xcanwin/KeepChatGPT",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --verbose",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "showdownjs/showdown",
+      "stars": 14882,
+      "language": "JavaScript",
+      "createdAt": "2008-11-13T21:39:21Z",
+      "pushedAt": "2026-11-16T04:27:22Z",
+      "url": "https://github.com/showdownjs/showdown",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "npm run lint && vitest run",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 16,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 16 commits since 2026-08-01"
+    },
+    {
+      "repo": "hapijs/hapi",
+      "stars": 14800,
+      "language": "JavaScript",
+      "createdAt": "2011-08-06T00:35:39Z",
+      "pushedAt": "2026-11-04T14:42:24Z",
+      "url": "https://github.com/hapijs/hapi",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"lab -a @hapi/code -t 100 -l -m 5000 -y\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"lab -a @hapi/code -t 100 -l -m 5000 -y\""
+    },
+    {
+      "repo": "lint-staged/lint-staged",
+      "stars": 14763,
+      "language": "JavaScript",
+      "createdAt": "2016-01-15T07:51:21Z",
+      "pushedAt": "2026-11-18T20:32:48Z",
+      "url": "https://github.com/lint-staged/lint-staged",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 81,
+      "botCommitsIgnored": 6,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 2,
+      "stages": {
+        "1_functions_with_block_body": 115,
+        "2_named": 93,
+        "3_nontrivial_5plus_lines_branch_or_loop": 69,
+        "4_post_cutoff": 2,
+        "5_no_ai_commit_trace": 2,
+        "6_has_doc_comment (scout: test coverage not checked)": 2
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 2 qualifying functions (scout)"
+    },
+    {
+      "repo": "browserify/browserify",
+      "stars": 14689,
+      "language": "JavaScript",
+      "createdAt": "2010-09-22T16:11:32Z",
+      "pushedAt": "2026-10-24T17:27:48Z",
+      "url": "https://github.com/browserify/browserify",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "tap",
+        "testCmd": "npm run tests-only",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 6,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 6 commits since 2026-08-01"
+    },
+    {
+      "repo": "webrtc/samples",
+      "stars": 14646,
+      "language": "JavaScript",
+      "createdAt": "2013-09-20T10:40:23Z",
+      "pushedAt": "2026-11-04T17:44:08Z",
+      "url": "https://github.com/webrtc/samples",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run eslint && npm run stylelint",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 2,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 2 commits since 2026-08-01"
+    },
+    {
+      "repo": "MithrilJS/mithril.js",
+      "stars": 14519,
+      "language": "JavaScript",
+      "createdAt": "2014-03-17T01:59:39Z",
+      "pushedAt": "2026-08-13T09:35:51Z",
+      "url": "https://github.com/MithrilJS/mithril.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"run-s test:js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"run-s test:js\""
+    },
+    {
+      "repo": "marko-js/marko",
+      "stars": 14476,
+      "language": "JavaScript",
+      "createdAt": "2014-01-07T23:58:21Z",
+      "pushedAt": "2026-11-21T03:53:39Z",
+      "url": "https://github.com/marko-js/marko",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "node scripts/test-parallel.js",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml, packages/)"
+    },
+    {
+      "repo": "forwardemail/supertest",
+      "stars": 14413,
+      "language": "JavaScript",
+      "createdAt": "2012-06-27T20:56:12Z",
+      "pushedAt": "2026-11-07T09:07:09Z",
+      "url": "https://github.com/forwardemail/supertest",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "nyc --reporter=html --reporter=text mocha --exit --require should --reporter spec --check-leaks",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 17,
+      "botCommitsIgnored": 4,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.059,
+      "decision": "rejected",
+      "reason": "only 17 commits since 2026-08-01"
+    },
+    {
+      "repo": "shelljs/shelljs",
+      "stars": 14400,
+      "language": "JavaScript",
+      "createdAt": "2012-03-02T17:04:47Z",
+      "pushedAt": "2026-10-25T23:02:23Z",
+      "url": "https://github.com/shelljs/shelljs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "ava",
+        "testCmd": "ava",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 5,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 5 commits since 2026-08-01"
+    },
+    {
+      "repo": "HabitRPG/habitica",
+      "stars": 14330,
+      "language": "JavaScript",
+      "createdAt": "2012-06-06T22:49:48Z",
+      "pushedAt": "2026-11-20T13:23:39Z",
+      "url": "https://github.com/HabitRPG/habitica",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run lint && gulp test",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "novnc/noVNC",
+      "stars": 14225,
+      "language": "JavaScript",
+      "createdAt": "2010-04-07T01:55:44Z",
+      "pushedAt": "2026-10-23T12:20:22Z",
+      "url": "https://github.com/novnc/noVNC",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "karma start karma.conf.cjs",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "http-party/node-http-proxy",
+      "stars": 14119,
+      "language": "JavaScript",
+      "createdAt": "2010-07-24T18:30:12Z",
+      "pushedAt": "2026-11-21T02:52:51Z",
+      "url": "https://github.com/http-party/node-http-proxy",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "nyc --reporter=text --reporter=lcov npm run mocha",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "adobe-webplatform/Snap.svg",
+      "stars": 14002,
+      "language": "JavaScript",
+      "createdAt": "2013-08-15T20:51:34Z",
+      "pushedAt": "2026-10-22T23:02:28Z",
+      "url": "https://github.com/adobe-webplatform/Snap.svg",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "rabbitmq/rabbitmq-server",
+      "stars": 13978,
+      "language": "JavaScript",
+      "createdAt": "2010-09-20T10:29:16Z",
+      "pushedAt": "2026-11-20T16:39:17Z",
+      "url": "https://github.com/rabbitmq/rabbitmq-server",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "m3y54m/Embedded-Engineering-Roadmap",
+      "stars": 13960,
+      "language": "JavaScript",
+      "createdAt": "2023-07-25T14:14:27Z",
+      "pushedAt": "2026-11-19T16:28:55Z",
+      "url": "https://github.com/m3y54m/Embedded-Engineering-Roadmap",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "mozilla-firefox/firefox",
+      "stars": 13890,
+      "language": "JavaScript",
+      "createdAt": "2024-07-30T01:51:51Z",
+      "pushedAt": "2026-11-21T03:13:11Z",
+      "url": "https://github.com/mozilla-firefox/firefox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "Anarios/return-youtube-dislike",
+      "stars": 13857,
+      "language": "JavaScript",
+      "createdAt": "2021-11-15T00:40:50Z",
+      "pushedAt": "2026-11-21T03:09:19Z",
+      "url": "https://github.com/Anarios/return-youtube-dislike",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "shipshapecode/shepherd",
+      "stars": 13838,
+      "language": "JavaScript",
+      "createdAt": "2013-12-17T06:30:27Z",
+      "pushedAt": "2026-11-20T11:31:02Z",
+      "url": "https://github.com/shipshapecode/shepherd",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "sql-js/sql.js",
+      "stars": 13690,
+      "language": "JavaScript",
+      "createdAt": "2012-02-27T03:05:49Z",
+      "pushedAt": "2026-11-19T08:56:18Z",
+      "url": "https://github.com/sql-js/sql.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run lint && npm run test-wasm && npm run test-wasm-debug && npm run test-wasm-browser && npm run test-wasm-inline && npm run test-wasm-inline-debug && npm run test-builds\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run lint && npm run test-wasm && npm run test-wasm-debug && npm run test-wasm-browser && npm run test-wasm-inline && npm run test-wasm-inline-debug && npm run test-builds\""
+    },
+    {
+      "repo": "codesandbox/codesandbox-client",
+      "stars": 13662,
+      "language": "JavaScript",
+      "createdAt": "2016-12-27T13:04:17Z",
+      "pushedAt": "2026-10-22T03:13:44Z",
+      "url": "https://github.com/codesandbox/codesandbox-client",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "mholt/PapaParse",
+      "stars": 13599,
+      "language": "JavaScript",
+      "createdAt": "2013-10-07T20:33:21Z",
+      "pushedAt": "2026-11-12T17:26:32Z",
+      "url": "https://github.com/mholt/PapaParse",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run lint && npm run test-node && npm run test-mocha-headless-chrome",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "browserslist/browserslist",
+      "stars": 13590,
+      "language": "JavaScript",
+      "createdAt": "2014-12-13T19:35:45Z",
+      "pushedAt": "2026-11-16T21:31:20Z",
+      "url": "https://github.com/browserslist/browserslist",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "uvu",
+        "testCmd": "pnpm run /^test:/",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "fishjar/kiss-translator",
+      "stars": 13455,
+      "language": "JavaScript",
+      "createdAt": "2023-07-18T07:20:49Z",
+      "pushedAt": "2026-11-20T16:02:41Z",
+      "url": "https://github.com/fishjar/kiss-translator",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "react-app-rewired test",
+        "usesTs": true
+      },
+      "agentFiles": [
+        ".agents"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "graphql/dataloader",
+      "stars": 13395,
+      "language": "JavaScript",
+      "createdAt": "2015-09-10T10:05:23Z",
+      "pushedAt": "2026-10-18T10:28:49Z",
+      "url": "https://github.com/graphql/dataloader",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run lint && npm run check && npm run testonly",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 3,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "projectdiscovery/nuclei-templates",
+      "stars": 13377,
+      "language": "JavaScript",
+      "createdAt": "2020-04-04T16:21:34Z",
+      "pushedAt": "2026-11-21T03:12:00Z",
+      "url": "https://github.com/projectdiscovery/nuclei-templates",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "JoeanAmier/XHS-Downloader",
+      "stars": 13350,
+      "language": "JavaScript",
+      "createdAt": "2023-08-16T11:03:36Z",
+      "pushedAt": "2026-11-16T10:45:05Z",
+      "url": "https://github.com/JoeanAmier/XHS-Downloader",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "mayswind/AriaNg",
+      "stars": 13277,
+      "language": "JavaScript",
+      "createdAt": "2016-05-13T15:57:42Z",
+      "pushedAt": "2026-10-05T08:19:55Z",
+      "url": "https://github.com/mayswind/AriaNg",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "TheOdinProject/curriculum",
+      "stars": 13276,
+      "language": "JavaScript",
+      "createdAt": "2013-06-11T03:22:30Z",
+      "pushedAt": "2026-11-17T20:18:13Z",
+      "url": "https://github.com/TheOdinProject/curriculum",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "brianc/node-postgres",
+      "stars": 13240,
+      "language": "JavaScript",
+      "createdAt": "2010-10-15T23:05:50Z",
+      "pushedAt": "2026-10-23T00:25:48Z",
+      "url": "https://github.com/brianc/node-postgres",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "nasa/openmct",
+      "stars": 13225,
+      "language": "JavaScript",
+      "createdAt": "2015-06-02T18:40:28Z",
+      "pushedAt": "2026-11-12T16:50:09Z",
+      "url": "https://github.com/nasa/openmct",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "nock/nock",
+      "stars": 13142,
+      "language": "JavaScript",
+      "createdAt": "2011-09-22T10:08:03Z",
+      "pushedAt": "2026-11-05T23:35:22Z",
+      "url": "https://github.com/nock/nock",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "c8 --reporter=lcov --reporter=text mocha --recursive tests",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 8,
+      "botCommitsIgnored": 0,
+      "aiCommits": 2,
+      "aiRatio": 0.25,
+      "aiMentionCommits": 2,
+      "aiMentionRatio": 0.25,
+      "decision": "rejected",
+      "reason": "only 8 commits since 2026-08-01"
+    },
+    {
+      "repo": "qist/tvbox",
+      "stars": 13130,
+      "language": "JavaScript",
+      "createdAt": "2023-08-29T01:07:25Z",
+      "pushedAt": "2026-11-20T05:25:39Z",
+      "url": "https://github.com/qist/tvbox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "DustinBrett/daedalOS",
+      "stars": 13102,
+      "language": "JavaScript",
+      "createdAt": "2020-08-09T06:23:28Z",
+      "pushedAt": "2026-10-22T03:46:11Z",
+      "url": "https://github.com/DustinBrett/daedalOS",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "PrismJS/prism",
+      "stars": 13075,
+      "language": "JavaScript",
+      "createdAt": "2012-07-10T19:47:14Z",
+      "pushedAt": "2026-11-19T15:25:38Z",
+      "url": "https://github.com/PrismJS/prism",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm-run-all test:*",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 61,
+      "botCommitsIgnored": 0,
+      "aiCommits": 46,
+      "aiRatio": 0.754,
+      "aiMentionCommits": 46,
+      "aiMentionRatio": 0.754,
+      "decision": "rejected",
+      "reason": "46/61 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "be5invis/Sarasa-Gothic",
+      "stars": 13062,
+      "language": "JavaScript",
+      "createdAt": "2017-06-30T09:17:03Z",
+      "pushedAt": "2026-10-25T01:39:32Z",
+      "url": "https://github.com/be5invis/Sarasa-Gothic",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "GoogleChrome/workbox",
+      "stars": 13061,
+      "language": "JavaScript",
+      "createdAt": "2016-04-04T15:55:19Z",
+      "pushedAt": "2026-11-15T11:04:23Z",
+      "url": "https://github.com/GoogleChrome/workbox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "wanglin2/mind-map",
+      "stars": 13012,
+      "language": "JavaScript",
+      "createdAt": "2021-06-10T15:17:16Z",
+      "pushedAt": "2026-08-02T07:54:19Z",
+      "url": "https://github.com/wanglin2/mind-map",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "piskelapp/piskel",
+      "stars": 13007,
+      "language": "JavaScript",
+      "createdAt": "2012-08-22T22:53:24Z",
+      "pushedAt": "2026-11-14T18:55:35Z",
+      "url": "https://github.com/piskelapp/piskel",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run unit-tests; npm run e2e\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run unit-tests; npm run e2e\""
+    },
+    {
+      "repo": "arkenfox/user.js",
+      "stars": 12997,
+      "language": "JavaScript",
+      "createdAt": "2017-02-16T17:39:08Z",
+      "pushedAt": "2026-10-31T01:14:14Z",
+      "url": "https://github.com/arkenfox/user.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "fmhy/edit",
+      "stars": 12882,
+      "language": "JavaScript",
+      "createdAt": "2021-08-09T00:49:24Z",
+      "pushedAt": "2026-11-21T00:11:27Z",
+      "url": "https://github.com/fmhy/edit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "HackTricks-wiki/hacktricks",
+      "stars": 12799,
+      "language": "JavaScript",
+      "createdAt": "2020-07-15T15:40:37Z",
+      "pushedAt": "2026-11-21T02:00:15Z",
+      "url": "https://github.com/HackTricks-wiki/hacktricks",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "plankanban/planka",
+      "stars": 12699,
+      "language": "JavaScript",
+      "createdAt": "2019-08-30T20:35:36Z",
+      "pushedAt": "2026-11-06T22:30:27Z",
+      "url": "https://github.com/plankanban/planka",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run server:test && npm run client:test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run server:test && npm run client:test\""
+    },
+    {
+      "repo": "openlayers/openlayers",
+      "stars": 12662,
+      "language": "JavaScript",
+      "createdAt": "2012-06-20T06:53:59Z",
+      "pushedAt": "2026-11-20T18:19:40Z",
+      "url": "https://github.com/openlayers/openlayers",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "npm run test-browser && npm run test-node && npm run test-rendering -- --force",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 169,
+      "botCommitsIgnored": 9,
+      "aiCommits": 7,
+      "aiRatio": 0.041,
+      "aiMentionCommits": 7,
+      "aiMentionRatio": 0.041,
+      "qualifying": 17,
+      "stages": {
+        "1_functions_with_block_body": 3878,
+        "2_named": 3480,
+        "3_nontrivial_5plus_lines_branch_or_loop": 1910,
+        "4_post_cutoff": 18,
+        "5_no_ai_commit_trace": 18,
+        "6_has_doc_comment (scout: test coverage not checked)": 17
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\openlayers__openlayers",
+      "config": "config.openlayers__openlayers.json"
+    },
+    {
+      "repo": "webpack/webpack-bundle-analyzer",
+      "stars": 12657,
+      "language": "JavaScript",
+      "createdAt": "2016-10-26T04:24:35Z",
+      "pushedAt": "2026-11-16T10:21:23Z",
+      "url": "https://github.com/webpack/webpack-bundle-analyzer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "node_options=--openssl-legacy-provider jest --runinband",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 17,
+      "botCommitsIgnored": 6,
+      "aiCommits": 1,
+      "aiRatio": 0.059,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.059,
+      "decision": "rejected",
+      "reason": "only 17 commits since 2026-08-01"
+    },
+    {
+      "repo": "lockfale/OSINT-Framework",
+      "stars": 12486,
+      "language": "JavaScript",
+      "createdAt": "2015-12-19T03:17:20Z",
+      "pushedAt": "2026-10-31T06:32:06Z",
+      "url": "https://github.com/lockfale/OSINT-Framework",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "viarotel-org/escrcpy",
+      "stars": 12430,
+      "language": "JavaScript",
+      "createdAt": "2023-09-15T02:42:13Z",
+      "pushedAt": "2026-10-26T10:07:13Z",
+      "url": "https://github.com/viarotel-org/escrcpy",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "jason5ng32/MyIP",
+      "stars": 12409,
+      "language": "JavaScript",
+      "createdAt": "2023-11-22T14:46:07Z",
+      "pushedAt": "2026-11-20T13:33:30Z",
+      "url": "https://github.com/jason5ng32/MyIP",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"node --import ./tests/setup.js --test tests/*.test.js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"node --import ./tests/setup.js --test tests/*.test.js\""
+    },
+    {
+      "repo": "bpampuch/pdfmake",
+      "stars": 12366,
+      "language": "JavaScript",
+      "createdAt": "2014-01-21T16:00:18Z",
+      "pushedAt": "2026-11-20T17:16:32Z",
+      "url": "https://github.com/bpampuch/pdfmake",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "run-s build mocha lint",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 88,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 3,
+      "stages": {
+        "1_functions_with_block_body": 454,
+        "2_named": 386,
+        "3_nontrivial_5plus_lines_branch_or_loop": 248,
+        "4_post_cutoff": 9,
+        "5_no_ai_commit_trace": 9,
+        "6_has_doc_comment (scout: test coverage not checked)": 3
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 3 qualifying functions (scout)"
+    },
+    {
+      "repo": "downshift-js/downshift",
+      "stars": 12305,
+      "language": "JavaScript",
+      "createdAt": "2017-07-25T14:31:42Z",
+      "pushedAt": "2026-11-09T12:43:12Z",
+      "url": "https://github.com/downshift-js/downshift",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"kcd-scripts test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"kcd-scripts test\""
+    },
+    {
+      "repo": "josdejong/jsoneditor",
+      "stars": 12267,
+      "language": "JavaScript",
+      "createdAt": "2012-04-19T13:05:41Z",
+      "pushedAt": "2026-11-01T06:21:32Z",
+      "url": "https://github.com/josdejong/jsoneditor",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha test --require @babel/register",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "gruntjs/grunt",
+      "stars": 12229,
+      "language": "JavaScript",
+      "createdAt": "2011-09-21T15:16:20Z",
+      "pushedAt": "2026-08-14T02:35:09Z",
+      "url": "https://github.com/gruntjs/grunt",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"eslint --cache . && qunit test/unit/ && node bin/grunt subgrunt\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"eslint --cache . && qunit test/unit/ && node bin/grunt subgrunt\""
+    },
+    {
+      "repo": "firebase/functions-samples",
+      "stars": 12215,
+      "language": "JavaScript",
+      "createdAt": "2016-10-18T17:40:55Z",
+      "pushedAt": "2026-11-20T12:19:16Z",
+      "url": "https://github.com/firebase/functions-samples",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "spencermountain/compromise",
+      "stars": 12176,
+      "language": "JavaScript",
+      "createdAt": "2011-07-05T09:04:38Z",
+      "pushedAt": "2026-11-19T22:12:46Z",
+      "url": "https://github.com/spencermountain/compromise",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "tape",
+        "testCmd": "tape \"./tests/**/*.test.js\" | tap-dancer",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md",
+        ".agents"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "expressjs/multer",
+      "stars": 12088,
+      "language": "JavaScript",
+      "createdAt": "2014-01-30T18:16:04Z",
+      "pushedAt": "2026-11-01T15:17:21Z",
+      "url": "https://github.com/expressjs/multer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha --reporter spec --exit --check-leaks test/",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 62,
+      "botCommitsIgnored": 6,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 3,
+      "stages": {
+        "1_functions_with_block_body": 55,
+        "2_named": 30,
+        "3_nontrivial_5plus_lines_branch_or_loop": 19,
+        "4_post_cutoff": 3,
+        "5_no_ai_commit_trace": 3,
+        "6_has_doc_comment (scout: test coverage not checked)": 3
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 3 qualifying functions (scout)"
+    },
+    {
+      "repo": "wix/Detox",
+      "stars": 12060,
+      "language": "JavaScript",
+      "createdAt": "2016-06-15T11:58:01Z",
+      "pushedAt": "2026-11-19T12:24:49Z",
+      "url": "https://github.com/wix/Detox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "vega/vega",
+      "stars": 12050,
+      "language": "JavaScript",
+      "createdAt": "2013-02-03T18:36:30Z",
+      "pushedAt": "2026-11-20T07:42:14Z",
+      "url": "https://github.com/vega/vega",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "horsicq/Detect-It-Easy",
+      "stars": 11985,
+      "language": "JavaScript",
+      "createdAt": "2014-06-01T21:37:32Z",
+      "pushedAt": "2026-11-20T14:49:22Z",
+      "url": "https://github.com/horsicq/Detect-It-Easy",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "svgdotjs/svg.js",
+      "stars": 11947,
+      "language": "JavaScript",
+      "createdAt": "2012-12-15T10:26:54Z",
+      "pushedAt": "2026-08-04T07:48:43Z",
+      "url": "https://github.com/svgdotjs/svg.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"karma start .config/karma.conf.cjs\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"karma start .config/karma.conf.cjs\""
+    },
+    {
+      "repo": "notionnext-org/NotionNext",
+      "stars": 11922,
+      "language": "JavaScript",
+      "createdAt": "2021-09-26T07:23:22Z",
+      "pushedAt": "2026-11-16T08:58:28Z",
+      "url": "https://github.com/notionnext-org/NotionNext",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 228,
+      "botCommitsIgnored": 56,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 10,
+      "aiMentionRatio": 0.044,
+      "qualifying": 13,
+      "stages": {
+        "1_functions_with_block_body": 726,
+        "2_named": 490,
+        "3_nontrivial_5plus_lines_branch_or_loop": 365,
+        "4_post_cutoff": 49,
+        "5_no_ai_commit_trace": 49,
+        "6_has_doc_comment (scout: test coverage not checked)": 13
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\notionnext-org__NotionNext",
+      "config": "config.notionnext-org__NotionNext.json"
+    },
+    {
+      "repo": "is-a-dev/register",
+      "stars": 11867,
+      "language": "JavaScript",
+      "createdAt": "2020-10-04T20:05:28Z",
+      "pushedAt": "2026-11-20T23:46:02Z",
+      "url": "https://github.com/is-a-dev/register",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "ava",
+        "testCmd": "npx ava tests/*.test.js",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "reactjs/react.dev",
+      "stars": 11850,
+      "language": "JavaScript",
+      "createdAt": "2017-10-06T03:16:04Z",
+      "pushedAt": "2026-11-11T16:44:29Z",
+      "url": "https://github.com/reactjs/react.dev",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "wenzhixin/bootstrap-table",
+      "stars": 11809,
+      "language": "JavaScript",
+      "createdAt": "2013-08-20T15:34:15Z",
+      "pushedAt": "2026-11-21T00:00:21Z",
+      "url": "https://github.com/wenzhixin/bootstrap-table",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "run-s test:*",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 201,
+      "botCommitsIgnored": 134,
+      "aiCommits": 3,
+      "aiRatio": 0.015,
+      "aiMentionCommits": 3,
+      "aiMentionRatio": 0.015,
+      "qualifying": 3,
+      "stages": {
+        "1_functions_with_block_body": 3384,
+        "2_named": 3189,
+        "3_nontrivial_5plus_lines_branch_or_loop": 457,
+        "4_post_cutoff": 11,
+        "5_no_ai_commit_trace": 11,
+        "6_has_doc_comment (scout: test coverage not checked)": 3
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 3 qualifying functions (scout)"
+    },
+    {
+      "repo": "Nozbe/WatermelonDB",
+      "stars": 11803,
+      "language": "JavaScript",
+      "createdAt": "2018-08-28T15:32:05Z",
+      "pushedAt": "2026-09-16T12:21:16Z",
+      "url": "https://github.com/Nozbe/WatermelonDB",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --config=./jest.config.js --forceexit",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "PipedreamHQ/pipedream",
+      "stars": 11796,
+      "language": "JavaScript",
+      "createdAt": "2020-01-22T00:28:31Z",
+      "pushedAt": "2026-11-20T22:32:28Z",
+      "url": "https://github.com/PipedreamHQ/pipedream",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --passwithnotests components",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml, packages/)"
+    },
+    {
+      "repo": "WhiskeySockets/Baileys",
+      "stars": 11685,
+      "language": "JavaScript",
+      "createdAt": "2022-01-12T20:38:14Z",
+      "pushedAt": "2026-11-17T02:23:58Z",
+      "url": "https://github.com/WhiskeySockets/Baileys",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "node --experimental-vm-modules ./node_modules/.bin/jest --testmatch '**/*.test.ts'",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 4,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 4 commits since 2026-08-01"
+    },
+    {
+      "repo": "BrasilAPI/BrasilAPI",
+      "stars": 11610,
+      "language": "JavaScript",
+      "createdAt": "2020-01-30T04:48:16Z",
+      "pushedAt": "2026-11-20T13:03:37Z",
+      "url": "https://github.com/BrasilAPI/BrasilAPI",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "npm run concurrently -- --hide dev -- run",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        ".claude"
+      ],
+      "clone": "cloned",
+      "commits": 74,
+      "botCommitsIgnored": 0,
+      "aiCommits": 2,
+      "aiRatio": 0.027,
+      "aiMentionCommits": 2,
+      "aiMentionRatio": 0.027,
+      "qualifying": 0,
+      "stages": {
+        "1_functions_with_block_body": 14,
+        "2_named": 13,
+        "3_nontrivial_5plus_lines_branch_or_loop": 10,
+        "4_post_cutoff": 3,
+        "5_no_ai_commit_trace": 3
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 0 qualifying functions (scout)"
+    },
+    {
+      "repo": "pdone/lx-music-source",
+      "stars": 11570,
+      "language": "JavaScript",
+      "createdAt": "2024-11-15T06:42:06Z",
+      "pushedAt": "2026-11-21T01:20:49Z",
+      "url": "https://github.com/pdone/lx-music-source",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "wangrongding/wechat-bot",
+      "stars": 11561,
+      "language": "JavaScript",
+      "createdAt": "2021-12-15T06:04:18Z",
+      "pushedAt": "2026-09-04T02:33:31Z",
+      "url": "https://github.com/wangrongding/wechat-bot",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node ./src/wechaty/testmessage.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 4,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 4 commits since 2026-08-01"
+    },
+    {
+      "repo": "mozilla/readability",
+      "stars": 11560,
+      "language": "JavaScript",
+      "createdAt": "2015-02-03T08:01:54Z",
+      "pushedAt": "2026-08-04T00:16:05Z",
+      "url": "https://github.com/mozilla/readability",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha test/test-*.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "serverless/examples",
+      "stars": 11517,
+      "language": "JavaScript",
+      "createdAt": "2016-11-12T02:14:55Z",
+      "pushedAt": "2026-11-21T03:36:00Z",
+      "url": "https://github.com/serverless/examples",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test \"tests/*.test.mjs\"",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "mixmark-io/turndown",
+      "stars": 11516,
+      "language": "JavaScript",
+      "createdAt": "2011-10-23T10:35:39Z",
+      "pushedAt": "2026-11-04T12:00:40Z",
+      "url": "https://github.com/mixmark-io/turndown",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run build && npm run build-test && standard ./src/**/*.js && node test/internals-test.js && node test/turndown-test.js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run build && npm run build-test && standard ./src/**/*.js && node test/internals-test.js && node test/turndown-test.js\""
+    },
+    {
+      "repo": "yargs/yargs",
+      "stars": 11509,
+      "language": "JavaScript",
+      "createdAt": "2013-11-07T17:25:51Z",
+      "pushedAt": "2026-11-17T04:21:15Z",
+      "url": "https://github.com/yargs/yargs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "c8 mocha --enable-source-maps ./test/*.mjs --require ./test/before.mjs --timeout=24000 --check-leaks",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 18,
+      "botCommitsIgnored": 1,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 18 commits since 2026-08-01"
+    },
+    {
+      "repo": "acornjs/acorn",
+      "stars": 11479,
+      "language": "JavaScript",
+      "createdAt": "2012-09-24T10:05:00Z",
+      "pushedAt": "2026-11-09T08:44:11Z",
+      "url": "https://github.com/acornjs/acorn",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node test/run.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "debug-js/debug",
+      "stars": 11460,
+      "language": "JavaScript",
+      "createdAt": "2011-11-29T02:23:54Z",
+      "pushedAt": "2026-10-14T15:47:53Z",
+      "url": "https://github.com/debug-js/debug",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test:node && npm run test:browser && npm run lint",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "meta/hermes",
+      "stars": 11447,
+      "language": "JavaScript",
+      "createdAt": "2018-10-22T19:13:00Z",
+      "pushedAt": "2026-11-20T23:02:28Z",
+      "url": "https://github.com/meta/hermes",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "electron/minimal-repro",
+      "stars": 11431,
+      "language": "JavaScript",
+      "createdAt": "2015-10-16T23:56:39Z",
+      "pushedAt": "2026-11-19T19:47:00Z",
+      "url": "https://github.com/electron/minimal-repro",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "jquery/jquery-ui",
+      "stars": 11334,
+      "language": "JavaScript",
+      "createdAt": "2010-01-19T14:40:34Z",
+      "pushedAt": "2026-09-13T07:11:17Z",
+      "url": "https://github.com/jquery/jquery-ui",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"grunt && npm run test:unit -- --headless\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"grunt && npm run test:unit -- --headless\""
+    },
+    {
+      "repo": "GoogleChromeLabs/quicklink",
+      "stars": 11304,
+      "language": "JavaScript",
+      "createdAt": "2018-11-23T20:10:04Z",
+      "pushedAt": "2026-11-01T01:43:56Z",
+      "url": "https://github.com/GoogleChromeLabs/quicklink",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "uvu",
+        "testCmd": "npm-run-all build-all --parallel --race start uvu",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 7,
+      "botCommitsIgnored": 1,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 7 commits since 2026-08-01"
+    },
+    {
+      "repo": "cytoscape/cytoscape.js",
+      "stars": 11295,
+      "language": "JavaScript",
+      "createdAt": "2011-08-23T15:28:32Z",
+      "pushedAt": "2026-11-10T16:39:40Z",
+      "url": "https://github.com/cytoscape/cytoscape.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "run-s test:js test:modules test:playwright lint",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 161,
+      "botCommitsIgnored": 17,
+      "aiCommits": 3,
+      "aiRatio": 0.019,
+      "aiMentionCommits": 9,
+      "aiMentionRatio": 0.056,
+      "qualifying": 5,
+      "stages": {
+        "1_functions_with_block_body": 1707,
+        "2_named": 1471,
+        "3_nontrivial_5plus_lines_branch_or_loop": 870,
+        "4_post_cutoff": 9,
+        "5_no_ai_commit_trace": 9,
+        "6_has_doc_comment (scout: test coverage not checked)": 5
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\cytoscape__cytoscape.js",
+      "config": "config.cytoscape__cytoscape.js.json"
+    },
+    {
+      "repo": "thedevs-network/kutt",
+      "stars": 11215,
+      "language": "JavaScript",
+      "createdAt": "2018-02-13T12:33:16Z",
+      "pushedAt": "2026-10-19T07:55:33Z",
+      "url": "https://github.com/thedevs-network/kutt",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "openspug/spug",
+      "stars": 11117,
+      "language": "JavaScript",
+      "createdAt": "2018-01-31T15:52:53Z",
+      "pushedAt": "2026-11-07T02:00:15Z",
+      "url": "https://github.com/openspug/spug",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "beefproject/beef",
+      "stars": 11098,
+      "language": "JavaScript",
+      "createdAt": "2011-11-23T06:53:25Z",
+      "pushedAt": "2026-11-17T13:04:04Z",
+      "url": "https://github.com/beefproject/beef",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "yokoffing/Betterfox",
+      "stars": 11004,
+      "language": "JavaScript",
+      "createdAt": "2020-03-23T16:10:50Z",
+      "pushedAt": "2026-09-07T19:18:00Z",
+      "url": "https://github.com/yokoffing/Betterfox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "dangrossman/daterangepicker",
+      "stars": 10968,
+      "language": "JavaScript",
+      "createdAt": "2012-08-20T01:53:06Z",
+      "pushedAt": "2026-11-08T04:39:40Z",
+      "url": "https://github.com/dangrossman/daterangepicker",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test tests/*.test.cjs",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 7,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 7 commits since 2026-08-01"
+    },
+    {
+      "repo": "sub-store-org/Sub-Store",
+      "stars": 10955,
+      "language": "JavaScript",
+      "createdAt": "2020-08-19T06:14:01Z",
+      "pushedAt": "2026-11-21T00:30:16Z",
+      "url": "https://github.com/sub-store-org/Sub-Store",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "1c7/Crash-Course-Computer-Science-Chinese",
+      "stars": 10945,
+      "language": "JavaScript",
+      "createdAt": "2017-09-21T08:39:38Z",
+      "pushedAt": "2026-08-28T15:34:31Z",
+      "url": "https://github.com/1c7/Crash-Course-Computer-Science-Chinese",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "NaturalNode/natural",
+      "stars": 10884,
+      "language": "JavaScript",
+      "createdAt": "2011-05-07T02:35:16Z",
+      "pushedAt": "2026-10-26T07:31:15Z",
+      "url": "https://github.com/NaturalNode/natural",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"cross-env node_path=. jasmine --random=false dist/cjs/spec/*_spec.js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"cross-env node_path=. jasmine --random=false dist/cjs/spec/*_spec.js\""
+    },
+    {
+      "repo": "ChatGPTBox-dev/chatGPTBox",
+      "stars": 10784,
+      "language": "JavaScript",
+      "createdAt": "2023-03-15T08:16:17Z",
+      "pushedAt": "2026-11-20T13:47:37Z",
+      "url": "https://github.com/ChatGPTBox-dev/chatGPTBox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"node --import ./tests/setup/browser-shim.mjs --test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"node --import ./tests/setup/browser-shim.mjs --test\""
+    },
+    {
+      "repo": "ryanburgess/engineer-manager",
+      "stars": 10740,
+      "language": "JavaScript",
+      "createdAt": "2016-11-22T01:23:00Z",
+      "pushedAt": "2026-11-02T21:08:22Z",
+      "url": "https://github.com/ryanburgess/engineer-manager",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"gulp test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"gulp test\""
+    },
+    {
+      "repo": "foliojs/pdfkit",
+      "stars": 10737,
+      "language": "JavaScript",
+      "createdAt": "2011-07-11T15:12:29Z",
+      "pushedAt": "2026-11-20T20:15:09Z",
+      "url": "https://github.com/foliojs/pdfkit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest --testtimeout 8000 run --exclude \"tests/tools/**\"",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 92,
+      "botCommitsIgnored": 6,
+      "aiCommits": 5,
+      "aiRatio": 0.054,
+      "aiMentionCommits": 6,
+      "aiMentionRatio": 0.065,
+      "qualifying": 9,
+      "stages": {
+        "1_functions_with_block_body": 472,
+        "2_named": 431,
+        "3_nontrivial_5plus_lines_branch_or_loop": 239,
+        "4_post_cutoff": 36,
+        "5_no_ai_commit_trace": 35,
+        "6_has_doc_comment (scout: test coverage not checked)": 9
+      },
+      "removedByAiTrace": {
+        "coauthor_ai": 1
+      },
+      "decision": "accepted",
+      "localPath": "repos\\foliojs__pdfkit",
+      "config": "config.foliojs__pdfkit.json"
+    },
+    {
+      "repo": "aandrew-me/ytDownloader",
+      "stars": 10725,
+      "language": "JavaScript",
+      "createdAt": "2022-07-25T16:14:20Z",
+      "pushedAt": "2026-11-19T14:03:27Z",
+      "url": "https://github.com/aandrew-me/ytDownloader",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"playwright test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"playwright test\""
+    },
+    {
+      "repo": "jantimon/html-webpack-plugin",
+      "stars": 10722,
+      "language": "JavaScript",
+      "createdAt": "2014-08-08T03:19:15Z",
+      "pushedAt": "2026-09-07T15:40:44Z",
+      "url": "https://github.com/jantimon/html-webpack-plugin",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run test:coverage",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "Automattic/node-canvas",
+      "stars": 10700,
+      "language": "JavaScript",
+      "createdAt": "2010-09-29T17:31:21Z",
+      "pushedAt": "2026-11-14T00:25:37Z",
+      "url": "https://github.com/Automattic/node-canvas",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "restify/node-restify",
+      "stars": 10691,
+      "language": "JavaScript",
+      "createdAt": "2011-04-25T21:19:26Z",
+      "pushedAt": "2026-10-23T08:27:18Z",
+      "url": "https://github.com/restify/node-restify",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "make prepush",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 19,
+      "botCommitsIgnored": 3,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 19 commits since 2026-08-01"
+    },
+    {
+      "repo": "leeoniya/uPlot",
+      "stars": 10663,
+      "language": "JavaScript",
+      "createdAt": "2019-09-27T18:45:21Z",
+      "pushedAt": "2026-11-17T04:18:50Z",
+      "url": "https://github.com/leeoniya/uPlot",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node ./scripts/test.mjs \"test/*.mjs\" \"test/plugins/*.mjs\"",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 191,
+      "botCommitsIgnored": 0,
+      "aiCommits": 1,
+      "aiRatio": 0.005,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.005,
+      "qualifying": 9,
+      "stages": {
+        "1_functions_with_block_body": 405,
+        "2_named": 333,
+        "3_nontrivial_5plus_lines_branch_or_loop": 214,
+        "4_post_cutoff": 71,
+        "5_no_ai_commit_trace": 71,
+        "6_has_doc_comment (scout: test coverage not checked)": 9
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\leeoniya__uPlot",
+      "config": "config.leeoniya__uPlot.json"
+    },
+    {
+      "repo": "FredrikNoren/ungit",
+      "stars": 10615,
+      "language": "JavaScript",
+      "createdAt": "2013-05-19T10:44:44Z",
+      "pushedAt": "2026-09-03T00:11:38Z",
+      "url": "https://github.com/FredrikNoren/ungit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run unittest && npm run clicktest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "protobufjs/protobuf.js",
+      "stars": 10611,
+      "language": "JavaScript",
+      "createdAt": "2013-03-01T18:46:54Z",
+      "pushedAt": "2026-11-19T07:34:40Z",
+      "url": "https://github.com/protobufjs/protobuf.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "tape",
+        "testCmd": "npm run test:sources && npm run test:types",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 11,
+      "botCommitsIgnored": 18,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 11 commits since 2026-08-01"
+    },
+    {
+      "repo": "gka/chroma.js",
+      "stars": 10607,
+      "language": "JavaScript",
+      "createdAt": "2011-12-12T00:33:02Z",
+      "pushedAt": "2026-11-16T21:26:12Z",
+      "url": "https://github.com/gka/chroma.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 24,
+      "botCommitsIgnored": 0,
+      "aiCommits": 4,
+      "aiRatio": 0.167,
+      "aiMentionCommits": 5,
+      "aiMentionRatio": 0.208,
+      "decision": "rejected",
+      "reason": "4/24 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "meta/stylex",
+      "stars": 10519,
+      "language": "JavaScript",
+      "createdAt": "2022-12-08T06:38:09Z",
+      "pushedAt": "2026-11-19T07:25:27Z",
+      "url": "https://github.com/meta/stylex",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "ckeditor/ckeditor5",
+      "stars": 10518,
+      "language": "JavaScript",
+      "createdAt": "2015-01-08T12:13:59Z",
+      "pushedAt": "2026-11-20T08:41:22Z",
+      "url": "https://github.com/ckeditor/ckeditor5",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "node scripts/test.mjs",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml, packages/)"
+    },
+    {
+      "repo": "easydiffusion/easydiffusion",
+      "stars": 10480,
+      "language": "JavaScript",
+      "createdAt": "2022-08-23T20:27:59Z",
+      "pushedAt": "2026-11-05T06:21:41Z",
+      "url": "https://github.com/easydiffusion/easydiffusion",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "Stuk/jszip",
+      "stars": 10400,
+      "language": "JavaScript",
+      "createdAt": "2009-08-30T17:09:20Z",
+      "pushedAt": "2026-09-09T17:13:04Z",
+      "url": "https://github.com/Stuk/jszip",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run test-node && npm run test-browser && tsc\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run test-node && npm run test-browser && tsc\""
+    },
+    {
+      "repo": "wonderwhy-er/DesktopCommanderMCP",
+      "stars": 10379,
+      "language": "JavaScript",
+      "createdAt": "2024-12-04T08:26:08Z",
+      "pushedAt": "2026-11-20T20:55:08Z",
+      "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run build && node test/run-all-tests.js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run build && node test/run-all-tests.js\""
+    },
+    {
+      "repo": "WebKit/WebKit",
+      "stars": 10369,
+      "language": "JavaScript",
+      "createdAt": "2020-12-11T17:11:43Z",
+      "pushedAt": "2026-11-21T03:49:43Z",
+      "url": "https://github.com/WebKit/WebKit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "hackjutsu/Lepton",
+      "stars": 10348,
+      "language": "JavaScript",
+      "createdAt": "2016-12-30T22:29:25Z",
+      "pushedAt": "2026-11-09T03:09:55Z",
+      "url": "https://github.com/hackjutsu/Lepton",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "npm run test:unit && npm run test:build",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "jquery-validation/jquery-validation",
+      "stars": 10314,
+      "language": "JavaScript",
+      "createdAt": "2010-05-05T13:40:20Z",
+      "pushedAt": "2026-10-26T14:39:21Z",
+      "url": "https://github.com/jquery-validation/jquery-validation",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"grunt\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"grunt\""
+    },
+    {
+      "repo": "addyosmani/critical",
+      "stars": 10304,
+      "language": "JavaScript",
+      "createdAt": "2014-06-28T09:31:42Z",
+      "pushedAt": "2026-10-25T02:14:46Z",
+      "url": "https://github.com/addyosmani/critical",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "npm/cli",
+      "stars": 10270,
+      "language": "JavaScript",
+      "createdAt": "2018-07-05T23:26:52Z",
+      "pushedAt": "2026-11-19T21:14:28Z",
+      "url": "https://github.com/npm/cli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "XIU2/UserScript",
+      "stars": 10225,
+      "language": "JavaScript",
+      "createdAt": "2020-09-29T13:59:24Z",
+      "pushedAt": "2026-09-07T07:32:29Z",
+      "url": "https://github.com/XIU2/UserScript",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "faisalman/ua-parser-js",
+      "stars": 10215,
+      "language": "JavaScript",
+      "createdAt": "2012-02-01T01:11:49Z",
+      "pushedAt": "2026-11-11T10:33:24Z",
+      "url": "https://github.com/faisalman/ua-parser-js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "./script/test-all.sh",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 15,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.067,
+      "decision": "rejected",
+      "reason": "only 15 commits since 2026-08-01"
+    },
+    {
+      "repo": "pmndrs/drei",
+      "stars": 10181,
+      "language": "JavaScript",
+      "createdAt": "2020-04-26T19:38:41Z",
+      "pushedAt": "2026-11-17T17:53:59Z",
+      "url": "https://github.com/pmndrs/drei",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"yarn eslint:ci && yarn typecheck && yarn prettier && (cd test/e2e; ./e2e.sh 0.180)\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"yarn eslint:ci && yarn typecheck && yarn prettier && (cd test/e2e; ./e2e.sh 0.180)\""
+    },
+    {
+      "repo": "webtorrent/webtorrent-desktop",
+      "stars": 10151,
+      "language": "JavaScript",
+      "createdAt": "2015-05-04T05:21:35Z",
+      "pushedAt": "2026-11-20T20:11:50Z",
+      "url": "https://github.com/webtorrent/webtorrent-desktop",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "tape",
+        "testCmd": "standard && depcheck --ignores=standard,@babel/eslint-parser --ignore-dirs=build,dist",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 2,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "i18next/react-i18next",
+      "stars": 10069,
+      "language": "JavaScript",
+      "createdAt": "2015-12-12T12:52:11Z",
+      "pushedAt": "2026-11-19T05:49:28Z",
+      "url": "https://github.com/i18next/react-i18next",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 106,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.009,
+      "qualifying": 4,
+      "stages": {
+        "1_functions_with_block_body": 83,
+        "2_named": 56,
+        "3_nontrivial_5plus_lines_branch_or_loop": 40,
+        "4_post_cutoff": 5,
+        "5_no_ai_commit_trace": 5,
+        "6_has_doc_comment (scout: test coverage not checked)": 4
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 4 qualifying functions (scout)"
+    },
+    {
+      "repo": "meta/jscodeshift",
+      "stars": 10050,
+      "language": "JavaScript",
+      "createdAt": "2015-03-07T00:32:16Z",
+      "pushedAt": "2026-11-14T01:20:09Z",
+      "url": "https://github.com/meta/jscodeshift",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --bail",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 1,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "Hypfer/Valetudo",
+      "stars": 10030,
+      "language": "JavaScript",
+      "createdAt": "2018-07-12T07:07:43Z",
+      "pushedAt": "2026-11-18T14:48:53Z",
+      "url": "https://github.com/Hypfer/Valetudo",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "evolus/pencil",
+      "stars": 9924,
+      "language": "JavaScript",
+      "createdAt": "2014-06-19T06:23:06Z",
+      "pushedAt": "2026-11-18T02:10:39Z",
+      "url": "https://github.com/evolus/pencil",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "DevExpress/testcafe",
+      "stars": 9889,
+      "language": "JavaScript",
+      "createdAt": "2015-04-20T13:43:28Z",
+      "pushedAt": "2026-11-11T13:58:47Z",
+      "url": "https://github.com/DevExpress/testcafe",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "gulp travis",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 12,
+      "botCommitsIgnored": 0,
+      "aiCommits": 2,
+      "aiRatio": 0.167,
+      "aiMentionCommits": 2,
+      "aiMentionRatio": 0.167,
+      "decision": "rejected",
+      "reason": "only 12 commits since 2026-08-01"
+    },
+    {
+      "repo": "hiteshchoudhary/apihub",
+      "stars": 9870,
+      "language": "JavaScript",
+      "createdAt": "2023-05-20T17:17:16Z",
+      "pushedAt": "2026-10-26T21:07:34Z",
+      "url": "https://github.com/hiteshchoudhary/apihub",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "upgundecha/howtheysre",
+      "stars": 9848,
+      "language": "JavaScript",
+      "createdAt": "2021-02-14T14:03:02Z",
+      "pushedAt": "2026-09-30T16:05:42Z",
+      "url": "https://github.com/upgundecha/howtheysre",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "vercel/ncc",
+      "stars": 9842,
+      "language": "JavaScript",
+      "createdAt": "2018-11-13T04:00:21Z",
+      "pushedAt": "2026-08-13T03:20:10Z",
+      "url": "https://github.com/vercel/ncc",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "node --expose-gc --max_old_space_size=4096 node_modules/jest/bin/jest.js",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "anvaka/city-roads",
+      "stars": 9832,
+      "language": "JavaScript",
+      "createdAt": "2020-01-19T16:42:16Z",
+      "pushedAt": "2026-11-14T08:52:57Z",
+      "url": "https://github.com/anvaka/city-roads",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "streamaserver/streama",
+      "stars": 9825,
+      "language": "JavaScript",
+      "createdAt": "2015-07-29T11:54:00Z",
+      "pushedAt": "2026-11-12T08:25:36Z",
+      "url": "https://github.com/streamaserver/streama",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "sindresorhus/ora",
+      "stars": 9775,
+      "language": "JavaScript",
+      "createdAt": "2016-03-03T18:17:16Z",
+      "pushedAt": "2026-10-31T07:00:05Z",
+      "url": "https://github.com/sindresorhus/ora",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "xo && node_env=test node --test test.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "marcelscruz/public-apis",
+      "stars": 9756,
+      "language": "JavaScript",
+      "createdAt": "2022-05-11T06:31:22Z",
+      "pushedAt": "2026-11-21T03:15:23Z",
+      "url": "https://github.com/marcelscruz/public-apis",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "sinonjs/sinon",
+      "stars": 9751,
+      "language": "JavaScript",
+      "createdAt": "2010-06-29T21:15:32Z",
+      "pushedAt": "2026-11-20T16:50:34Z",
+      "url": "https://github.com/sinonjs/sinon",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run build-artifacts && npm run test-node && node ./scripts/run-browser-suite.mjs headless && node ./scripts/run-browser-suite.mjs webworker",
+        "usesTs": false
+      },
+      "agentFiles": [
+        ".agents"
+      ],
+      "clone": "cloned",
+      "commits": 26,
+      "botCommitsIgnored": 13,
+      "aiCommits": 1,
+      "aiRatio": 0.038,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.038,
+      "qualifying": 0,
+      "stages": {
+        "1_functions_with_block_body": 366,
+        "2_named": 314,
+        "3_nontrivial_5plus_lines_branch_or_loop": 142
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 0 qualifying functions (scout)"
+    },
+    {
+      "repo": "bpmn-io/bpmn-js",
+      "stars": 9742,
+      "language": "JavaScript",
+      "createdAt": "2014-03-10T12:57:00Z",
+      "pushedAt": "2026-11-20T12:30:43Z",
+      "url": "https://github.com/bpmn-io/bpmn-js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "karma start test/config/karma.unit.js",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 106,
+      "botCommitsIgnored": 3,
+      "aiCommits": 15,
+      "aiRatio": 0.142,
+      "aiMentionCommits": 16,
+      "aiMentionRatio": 0.151,
+      "decision": "rejected",
+      "reason": "15/106 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "jprichardson/node-fs-extra",
+      "stars": 9595,
+      "language": "JavaScript",
+      "createdAt": "2011-11-16T21:50:51Z",
+      "pushedAt": "2026-11-11T16:01:59Z",
+      "url": "https://github.com/jprichardson/node-fs-extra",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run lint && npm run unit && npm run unit-esm",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 7,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 7 commits since 2026-08-01"
+    },
+    {
+      "repo": "dharmx/walls",
+      "stars": 9578,
+      "language": "JavaScript",
+      "createdAt": "2021-09-23T18:58:34Z",
+      "pushedAt": "2026-11-18T10:04:37Z",
+      "url": "https://github.com/dharmx/walls",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "jgraph/drawio",
+      "stars": 9499,
+      "language": "JavaScript",
+      "createdAt": "2016-09-06T12:59:15Z",
+      "pushedAt": "2026-11-17T15:42:54Z",
+      "url": "https://github.com/jgraph/drawio",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "WebGoat/WebGoat",
+      "stars": 9491,
+      "language": "JavaScript",
+      "createdAt": "2015-03-06T14:02:02Z",
+      "pushedAt": "2026-11-16T09:55:42Z",
+      "url": "https://github.com/WebGoat/WebGoat",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "fenixsoft/awesome-fenix",
+      "stars": 9481,
+      "language": "JavaScript",
+      "createdAt": "2019-12-23T06:54:23Z",
+      "pushedAt": "2026-09-28T09:14:48Z",
+      "url": "https://github.com/fenixsoft/awesome-fenix",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "swagger-api/swagger-editor",
+      "stars": 9478,
+      "language": "JavaScript",
+      "createdAt": "2014-05-02T22:47:10Z",
+      "pushedAt": "2026-11-19T14:23:35Z",
+      "url": "https://github.com/swagger-api/swagger-editor",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        ".claude"
+      ],
+      "clone": "cloned",
+      "commits": 45,
+      "botCommitsIgnored": 39,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.022,
+      "qualifying": 2,
+      "stages": {
+        "1_functions_with_block_body": 578,
+        "2_named": 324,
+        "3_nontrivial_5plus_lines_branch_or_loop": 128,
+        "4_post_cutoff": 2,
+        "5_no_ai_commit_trace": 2,
+        "6_has_doc_comment (scout: test coverage not checked)": 2
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 2 qualifying functions (scout)"
+    },
+    {
+      "repo": "eduardolundgren/tracking.js",
+      "stars": 9464,
+      "language": "JavaScript",
+      "createdAt": "2012-06-18T04:39:34Z",
+      "pushedAt": "2026-08-11T15:45:33Z",
+      "url": "https://github.com/eduardolundgren/tracking.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"gulp test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"gulp test\""
+    },
+    {
+      "repo": "dessant/buster",
+      "stars": 9393,
+      "language": "JavaScript",
+      "createdAt": "2018-11-18T08:31:52Z",
+      "pushedAt": "2026-11-16T17:13:56Z",
+      "url": "https://github.com/dessant/buster",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "xanderfrangos/twinkle-tray",
+      "stars": 9384,
+      "language": "JavaScript",
+      "createdAt": "2019-08-14T18:59:26Z",
+      "pushedAt": "2026-10-21T06:36:00Z",
+      "url": "https://github.com/xanderfrangos/twinkle-tray",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "terser/terser",
+      "stars": 9362,
+      "language": "JavaScript",
+      "createdAt": "2015-01-11T16:06:46Z",
+      "pushedAt": "2026-11-20T18:14:39Z",
+      "url": "https://github.com/terser/terser",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "node test/compress.js && mocha test/mocha",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 28,
+      "botCommitsIgnored": 2,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 3,
+      "stages": {
+        "1_functions_with_block_body": 1792,
+        "2_named": 1047,
+        "3_nontrivial_5plus_lines_branch_or_loop": 608,
+        "4_post_cutoff": 26,
+        "5_no_ai_commit_trace": 26,
+        "6_has_doc_comment (scout: test coverage not checked)": 3
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 3 qualifying functions (scout)"
+    },
+    {
+      "repo": "c3js/c3",
+      "stars": 9351,
+      "language": "JavaScript",
+      "createdAt": "2013-07-18T06:51:40Z",
+      "pushedAt": "2026-11-13T17:27:14Z",
+      "url": "https://github.com/c3js/c3",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"run-s build lint karma\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"run-s build lint karma\""
+    },
+    {
+      "repo": "bytedance/xgplayer",
+      "stars": 9314,
+      "language": "JavaScript",
+      "createdAt": "2018-05-16T12:01:55Z",
+      "pushedAt": "2026-11-19T13:28:08Z",
+      "url": "https://github.com/bytedance/xgplayer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "jsx-eslint/eslint-plugin-react",
+      "stars": 9293,
+      "language": "JavaScript",
+      "createdAt": "2014-12-15T23:44:14Z",
+      "pushedAt": "2026-11-04T06:57:51Z",
+      "url": "https://github.com/jsx-eslint/eslint-plugin-react",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run unit-test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 44,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.023,
+      "qualifying": 22,
+      "stages": {
+        "1_functions_with_block_body": 1371,
+        "2_named": 1154,
+        "3_nontrivial_5plus_lines_branch_or_loop": 734,
+        "4_post_cutoff": 25,
+        "5_no_ai_commit_trace": 25,
+        "6_has_doc_comment (scout: test coverage not checked)": 22
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\jsx-eslint__eslint-plugin-react",
+      "config": "config.jsx-eslint__eslint-plugin-react.json"
+    },
+    {
+      "repo": "react-grid-layout/react-draggable",
+      "stars": 9291,
+      "language": "JavaScript",
+      "createdAt": "2014-07-24T22:32:16Z",
+      "pushedAt": "2026-11-19T09:06:23Z",
+      "url": "https://github.com/react-grid-layout/react-draggable",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run --reporter=verbose",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md"
+      ],
+      "clone": "cloned",
+      "commits": 18,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 3,
+      "aiMentionRatio": 0.167,
+      "decision": "rejected",
+      "reason": "only 18 commits since 2026-08-01"
+    },
+    {
+      "repo": "grpc/grpc-web",
+      "stars": 9262,
+      "language": "JavaScript",
+      "createdAt": "2016-06-20T17:34:33Z",
+      "pushedAt": "2026-10-18T15:40:02Z",
+      "url": "https://github.com/grpc/grpc-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "minbrowser/min",
+      "stars": 9261,
+      "language": "JavaScript",
+      "createdAt": "2015-10-31T21:59:49Z",
+      "pushedAt": "2026-11-16T00:16:43Z",
+      "url": "https://github.com/minbrowser/min",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"standard --verbose js/**/*.js main/*.js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"standard --verbose js/**/*.js main/*.js\""
+    },
+    {
+      "repo": "kpdecker/jsdiff",
+      "stars": 9222,
+      "language": "JavaScript",
+      "createdAt": "2011-03-29T16:25:28Z",
+      "pushedAt": "2026-11-18T15:07:49Z",
+      "url": "https://github.com/kpdecker/jsdiff",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "c8 yarn _test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 23,
+      "botCommitsIgnored": 0,
+      "aiCommits": 3,
+      "aiRatio": 0.13,
+      "aiMentionCommits": 5,
+      "aiMentionRatio": 0.217,
+      "decision": "rejected",
+      "reason": "3/23 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "violentmonkey/violentmonkey",
+      "stars": 9220,
+      "language": "JavaScript",
+      "createdAt": "2013-09-03T08:23:19Z",
+      "pushedAt": "2026-11-20T08:03:49Z",
+      "url": "https://github.com/violentmonkey/violentmonkey",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "cross-env babel_env=test test=test jest test --maxworkers=50%",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "node-schedule/node-schedule",
+      "stars": 9196,
+      "language": "JavaScript",
+      "createdAt": "2011-05-11T21:41:34Z",
+      "pushedAt": "2026-10-24T23:22:32Z",
+      "url": "https://github.com/node-schedule/node-schedule",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "tape",
+        "testCmd": "tape test/*.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 2,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 2 commits since 2026-08-01"
+    },
+    {
+      "repo": "release-it/release-it",
+      "stars": 9086,
+      "language": "JavaScript",
+      "createdAt": "2014-01-15T01:25:38Z",
+      "pushedAt": "2026-11-15T07:27:27Z",
+      "url": "https://github.com/release-it/release-it",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"node --env-file=.env.test --test && installed-check --no-workspaces\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"node --env-file=.env.test --test && installed-check --no-workspaces\""
+    },
+    {
+      "repo": "rawgraphs/rawgraphs-app",
+      "stars": 9058,
+      "language": "JavaScript",
+      "createdAt": "2013-04-17T11:54:09Z",
+      "pushedAt": "2026-10-08T14:13:25Z",
+      "url": "https://github.com/rawgraphs/rawgraphs-app",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "remarkjs/remark",
+      "stars": 9042,
+      "language": "JavaScript",
+      "createdAt": "2014-07-28T19:35:14Z",
+      "pushedAt": "2026-09-27T13:21:39Z",
+      "url": "https://github.com/remarkjs/remark",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "beautifier/js-beautify",
+      "stars": 9015,
+      "language": "JavaScript",
+      "createdAt": "2008-12-04T06:35:54Z",
+      "pushedAt": "2026-10-19T23:33:00Z",
+      "url": "https://github.com/beautifier/js-beautify",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "mozilla/nunjucks",
+      "stars": 9009,
+      "language": "JavaScript",
+      "createdAt": "2012-08-09T05:40:44Z",
+      "pushedAt": "2026-10-03T07:27:42Z",
+      "url": "https://github.com/mozilla/nunjucks",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run lint && npm run test:instrument && npm run test:runner",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "idurar/idurar-erp-crm",
+      "stars": 8963,
+      "language": "JavaScript",
+      "createdAt": "2020-10-17T22:38:36Z",
+      "pushedAt": "2026-08-14T23:02:15Z",
+      "url": "https://github.com/idurar/idurar-erp-crm",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "ljharb/qs",
+      "stars": 8950,
+      "language": "JavaScript",
+      "createdAt": "2014-07-25T18:35:41Z",
+      "pushedAt": "2026-10-28T23:42:05Z",
+      "url": "https://github.com/ljharb/qs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "tape",
+        "testCmd": "npm run tests-only",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 65,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 3,
+      "stages": {
+        "1_functions_with_block_body": 58,
+        "2_named": 48,
+        "3_nontrivial_5plus_lines_branch_or_loop": 29,
+        "4_post_cutoff": 5,
+        "5_no_ai_commit_trace": 5,
+        "6_has_doc_comment (scout: test coverage not checked)": 3
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 3 qualifying functions (scout)"
+    },
+    {
+      "repo": "porsager/postgres",
+      "stars": 8768,
+      "language": "JavaScript",
+      "createdAt": "2019-11-22T22:48:11Z",
+      "pushedAt": "2026-11-20T14:08:28Z",
+      "url": "https://github.com/porsager/postgres",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"node tests/unit && node tests/index.js && node tests/simulate.js\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"node tests/unit && node tests/index.js && node tests/simulate.js\""
+    },
+    {
+      "repo": "Kenshin/simpread",
+      "stars": 8761,
+      "language": "JavaScript",
+      "createdAt": "2016-12-19T02:54:52Z",
+      "pushedAt": "2026-09-05T01:09:48Z",
+      "url": "https://github.com/Kenshin/simpread",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "jonobr1/two.js",
+      "stars": 8753,
+      "language": "JavaScript",
+      "createdAt": "2012-09-05T23:19:40Z",
+      "pushedAt": "2026-11-17T05:54:40Z",
+      "url": "https://github.com/jonobr1/two.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "TiddlyWiki/TiddlyWiki5",
+      "stars": 8711,
+      "language": "JavaScript",
+      "createdAt": "2011-11-22T14:26:07Z",
+      "pushedAt": "2026-11-17T10:31:18Z",
+      "url": "https://github.com/TiddlyWiki/TiddlyWiki5",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node ./tiddlywiki.js ./editions/test --verbose --version --build index",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "adrai/flowchart.js",
+      "stars": 8702,
+      "language": "JavaScript",
+      "createdAt": "2013-07-17T11:25:29Z",
+      "pushedAt": "2026-10-23T08:11:14Z",
+      "url": "https://github.com/adrai/flowchart.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run lint\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run lint\""
+    },
+    {
+      "repo": "GoogleChrome/web-vitals",
+      "stars": 8700,
+      "language": "JavaScript",
+      "createdAt": "2020-03-23T18:31:05Z",
+      "pushedAt": "2026-11-12T03:40:47Z",
+      "url": "https://github.com/GoogleChrome/web-vitals",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm-run-all build test:types test:unit -p -r test:e2e test:server\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm-run-all build test:types test:unit -p -r test:e2e test:server\""
+    },
+    {
+      "repo": "microsoft/TypeChat",
+      "stars": 8693,
+      "language": "JavaScript",
+      "createdAt": "2023-06-20T00:52:38Z",
+      "pushedAt": "2026-11-12T04:41:22Z",
+      "url": "https://github.com/microsoft/TypeChat",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "i18next/i18next",
+      "stars": 8667,
+      "language": "JavaScript",
+      "createdAt": "2011-12-16T12:37:42Z",
+      "pushedAt": "2026-11-19T09:01:28Z",
+      "url": "https://github.com/i18next/i18next",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest --run",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 150,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.007,
+      "qualifying": 6,
+      "stages": {
+        "1_functions_with_block_body": 196,
+        "2_named": 135,
+        "3_nontrivial_5plus_lines_branch_or_loop": 98,
+        "4_post_cutoff": 6,
+        "5_no_ai_commit_trace": 6,
+        "6_has_doc_comment (scout: test coverage not checked)": 6
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\i18next__i18next",
+      "config": "config.i18next__i18next.json"
+    },
+    {
+      "repo": "codecombat/codecombat",
+      "stars": 8584,
+      "language": "JavaScript",
+      "createdAt": "2013-12-14T21:47:37Z",
+      "pushedAt": "2026-11-21T01:57:22Z",
+      "url": "https://github.com/codecombat/codecombat",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"coco_travis_test=1 node_options='--max-old-space-size=4096' npm run webpack && ./node_modules/.bin/karma start --single-run --reporters dots\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"coco_travis_test=1 node_options='--max-old-space-size=4096' npm run webpack && ./node_modules/.bin/karma start --single-run --reporters dots\""
+    },
+    {
+      "repo": "cerebroapp/cerebro",
+      "stars": 8576,
+      "language": "JavaScript",
+      "createdAt": "2016-07-03T14:42:01Z",
+      "pushedAt": "2026-10-30T20:51:23Z",
+      "url": "https://github.com/cerebroapp/cerebro",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "cross-env node_env=test cerebro_data_path=userdata jest",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "mcollina/autocannon",
+      "stars": 8544,
+      "language": "JavaScript",
+      "createdAt": "2016-03-31T17:18:21Z",
+      "pushedAt": "2026-11-16T18:31:12Z",
+      "url": "https://github.com/mcollina/autocannon",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "borp",
+        "testCmd": "npm run lint && borp --no-timeout --concurrency 4",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 6,
+      "botCommitsIgnored": 0,
+      "aiCommits": 3,
+      "aiRatio": 0.5,
+      "aiMentionCommits": 3,
+      "aiMentionRatio": 0.5,
+      "decision": "rejected",
+      "reason": "only 6 commits since 2026-08-01"
+    },
+    {
+      "repo": "NorthwoodsSoftware/GoJS",
+      "stars": 8504,
+      "language": "JavaScript",
+      "createdAt": "2014-04-02T18:18:40Z",
+      "pushedAt": "2026-10-02T17:39:38Z",
+      "url": "https://github.com/NorthwoodsSoftware/GoJS",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "sockjs/sockjs-client",
+      "stars": 8503,
+      "language": "JavaScript",
+      "createdAt": "2011-07-22T14:12:01Z",
+      "pushedAt": "2026-11-18T06:41:08Z",
+      "url": "https://github.com/sockjs/sockjs-client",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha tests/node.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 2,
+      "botCommitsIgnored": 10,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 2 commits since 2026-08-01"
+    },
+    {
+      "repo": "eooce/nodejs-argo",
+      "stars": 8479,
+      "language": "JavaScript",
+      "createdAt": "2023-09-27T08:48:34Z",
+      "pushedAt": "2026-11-02T05:17:15Z",
+      "url": "https://github.com/eooce/nodejs-argo",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "NobyDa/Script",
+      "stars": 8440,
+      "language": "JavaScript",
+      "createdAt": "2019-07-23T18:09:53Z",
+      "pushedAt": "2026-08-12T18:06:49Z",
+      "url": "https://github.com/NobyDa/Script",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "pinokiocomputer/pinokio",
+      "stars": 8424,
+      "language": "JavaScript",
+      "createdAt": "2023-07-09T10:02:41Z",
+      "pushedAt": "2026-11-05T15:59:23Z",
+      "url": "https://github.com/pinokiocomputer/pinokio",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "isomorphic-git/isomorphic-git",
+      "stars": 8396,
+      "language": "JavaScript",
+      "createdAt": "2017-07-30T02:26:00Z",
+      "pushedAt": "2026-11-20T20:35:14Z",
+      "url": "https://github.com/isomorphic-git/isomorphic-git",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "nps test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 60,
+      "botCommitsIgnored": 0,
+      "aiCommits": 2,
+      "aiRatio": 0.033,
+      "aiMentionCommits": 4,
+      "aiMentionRatio": 0.067,
+      "qualifying": 13,
+      "stages": {
+        "1_functions_with_block_body": 633,
+        "2_named": 547,
+        "3_nontrivial_5plus_lines_branch_or_loop": 372,
+        "4_post_cutoff": 23,
+        "5_no_ai_commit_trace": 22,
+        "6_has_doc_comment (scout: test coverage not checked)": 13
+      },
+      "removedByAiTrace": {
+        "coauthor_ai": 1
+      },
+      "decision": "accepted",
+      "localPath": "repos\\isomorphic-git__isomorphic-git",
+      "config": "config.isomorphic-git__isomorphic-git.json"
+    },
+    {
+      "repo": "jerryc127/hexo-theme-butterfly",
+      "stars": 8367,
+      "language": "JavaScript",
+      "createdAt": "2019-06-04T13:38:41Z",
+      "pushedAt": "2026-11-12T08:01:57Z",
+      "url": "https://github.com/jerryc127/hexo-theme-butterfly",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "grommet/grommet",
+      "stars": 8351,
+      "language": "JavaScript",
+      "createdAt": "2015-03-24T08:54:10Z",
+      "pushedAt": "2026-11-20T23:20:44Z",
+      "url": "https://github.com/grommet/grommet",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --runinband && yarn test-timezones",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 113,
+      "botCommitsIgnored": 1,
+      "aiCommits": 15,
+      "aiRatio": 0.133,
+      "aiMentionCommits": 19,
+      "aiMentionRatio": 0.168,
+      "decision": "rejected",
+      "reason": "15/113 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "shaka-project/shaka-player",
+      "stars": 8286,
+      "language": "JavaScript",
+      "createdAt": "2014-12-19T21:12:18Z",
+      "pushedAt": "2026-11-20T17:58:15Z",
+      "url": "https://github.com/shaka-project/shaka-player",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "chaijs/chai",
+      "stars": 8266,
+      "language": "JavaScript",
+      "createdAt": "2011-12-07T08:06:35Z",
+      "pushedAt": "2026-11-20T11:55:13Z",
+      "url": "https://github.com/chaijs/chai",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test-node && npm run test-chrome",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 20,
+      "botCommitsIgnored": 29,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 0,
+      "stages": {
+        "1_functions_with_block_body": 285,
+        "2_named": 229,
+        "3_nontrivial_5plus_lines_branch_or_loop": 81
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 0 qualifying functions (scout)"
+    },
+    {
+      "repo": "fengyuanchen/viewerjs",
+      "stars": 8243,
+      "language": "JavaScript",
+      "createdAt": "2015-12-24T07:27:47Z",
+      "pushedAt": "2026-10-16T12:13:48Z",
+      "url": "https://github.com/fengyuanchen/viewerjs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "karma start",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 64,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 2,
+      "stages": {
+        "1_functions_with_block_body": 191,
+        "2_named": 132,
+        "3_nontrivial_5plus_lines_branch_or_loop": 98,
+        "4_post_cutoff": 7,
+        "5_no_ai_commit_trace": 7,
+        "6_has_doc_comment (scout: test coverage not checked)": 2
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 2 qualifying functions (scout)"
+    },
+    {
+      "repo": "lorien/awesome-web-scraping",
+      "stars": 8242,
+      "language": "JavaScript",
+      "createdAt": "2015-08-12T19:55:27Z",
+      "pushedAt": "2026-11-19T04:37:14Z",
+      "url": "https://github.com/lorien/awesome-web-scraping",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "xixu-me/xget",
+      "stars": 8214,
+      "language": "JavaScript",
+      "createdAt": "2024-11-01T09:11:15Z",
+      "pushedAt": "2026-11-05T08:47:34Z",
+      "url": "https://github.com/xixu-me/xget",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 20,
+      "botCommitsIgnored": 22,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 0,
+      "stages": {
+        "1_functions_with_block_body": 83,
+        "2_named": 79,
+        "3_nontrivial_5plus_lines_branch_or_loop": 60
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 0 qualifying functions (scout)"
+    },
+    {
+      "repo": "expressjs/morgan",
+      "stars": 8200,
+      "language": "JavaScript",
+      "createdAt": "2014-02-08T19:19:14Z",
+      "pushedAt": "2026-11-01T09:36:19Z",
+      "url": "https://github.com/expressjs/morgan",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha --check-leaks --reporter spec test/morgan.js && mocha --check-leaks --reporter spec test/nocolor.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "mde/ejs",
+      "stars": 8135,
+      "language": "JavaScript",
+      "createdAt": "2014-12-31T17:49:35Z",
+      "pushedAt": "2026-10-18T05:05:10Z",
+      "url": "https://github.com/mde/ejs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npx jake test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 28,
+      "botCommitsIgnored": 0,
+      "aiCommits": 19,
+      "aiRatio": 0.679,
+      "aiMentionCommits": 19,
+      "aiMentionRatio": 0.679,
+      "decision": "rejected",
+      "reason": "19/28 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "nativewind/nativewind",
+      "stars": 8130,
+      "language": "JavaScript",
+      "createdAt": "2022-04-02T12:30:41Z",
+      "pushedAt": "2026-11-19T22:31:30Z",
+      "url": "https://github.com/nativewind/nativewind",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "markodenic/web-development-resources",
+      "stars": 8098,
+      "language": "JavaScript",
+      "createdAt": "2020-10-17T18:13:10Z",
+      "pushedAt": "2026-11-07T11:24:37Z",
+      "url": "https://github.com/markodenic/web-development-resources",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "cryptpad/cryptpad",
+      "stars": 8092,
+      "language": "JavaScript",
+      "createdAt": "2014-10-31T15:46:17Z",
+      "pushedAt": "2026-11-20T16:19:41Z",
+      "url": "https://github.com/cryptpad/cryptpad",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node scripts/testselenium.js",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 328,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 1,
+      "stages": {
+        "1_functions_with_block_body": 2675,
+        "2_named": 1233,
+        "3_nontrivial_5plus_lines_branch_or_loop": 803,
+        "4_post_cutoff": 1,
+        "5_no_ai_commit_trace": 1,
+        "6_has_doc_comment (scout: test coverage not checked)": 1
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 1 qualifying functions (scout)"
+    },
+    {
+      "repo": "Axorax/awesome-free-apps",
+      "stars": 8087,
+      "language": "JavaScript",
+      "createdAt": "2024-10-24T03:42:18Z",
+      "pushedAt": "2026-11-11T08:47:12Z",
+      "url": "https://github.com/Axorax/awesome-free-apps",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "collabnix/dockerlabs",
+      "stars": 8040,
+      "language": "JavaScript",
+      "createdAt": "2018-10-15T07:19:18Z",
+      "pushedAt": "2026-11-09T07:47:11Z",
+      "url": "https://github.com/collabnix/dockerlabs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "openwrt/luci",
+      "stars": 7991,
+      "language": "JavaScript",
+      "createdAt": "2014-10-09T16:02:20Z",
+      "pushedAt": "2026-11-20T21:24:25Z",
+      "url": "https://github.com/openwrt/luci",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "elasticsearch-dump/elasticsearch-dump",
+      "stars": 7947,
+      "language": "JavaScript",
+      "createdAt": "2013-12-19T19:42:31Z",
+      "pushedAt": "2026-11-01T18:47:46Z",
+      "url": "https://github.com/elasticsearch-dump/elasticsearch-dump",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 7,
+      "botCommitsIgnored": 2,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.143,
+      "decision": "rejected",
+      "reason": "only 7 commits since 2026-08-01"
+    },
+    {
+      "repo": "mailcheck/mailcheck",
+      "stars": 7934,
+      "language": "JavaScript",
+      "createdAt": "2012-03-12T07:36:39Z",
+      "pushedAt": "2026-09-15T06:02:11Z",
+      "url": "https://github.com/mailcheck/mailcheck",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node script/test-all.js && npm run test:release",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 9,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 9 commits since 2026-08-01"
+    },
+    {
+      "repo": "SVG-Edit/svgedit",
+      "stars": 7903,
+      "language": "JavaScript",
+      "createdAt": "2014-07-08T12:22:05Z",
+      "pushedAt": "2026-08-05T17:53:30Z",
+      "url": "https://github.com/SVG-Edit/svgedit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "timqian/chart.xkcd",
+      "stars": 7875,
+      "language": "JavaScript",
+      "createdAt": "2019-08-05T03:13:05Z",
+      "pushedAt": "2026-10-21T16:32:17Z",
+      "url": "https://github.com/timqian/chart.xkcd",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "firecrawl/firecrawl-mcp-server",
+      "stars": 7872,
+      "language": "JavaScript",
+      "createdAt": "2024-12-06T07:50:27Z",
+      "pushedAt": "2026-11-20T20:58:39Z",
+      "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "Acode-Foundation/Acode",
+      "stars": 7868,
+      "language": "JavaScript",
+      "createdAt": "2019-10-23T20:47:24Z",
+      "pushedAt": "2026-11-20T07:16:06Z",
+      "url": "https://github.com/Acode-Foundation/Acode",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 170,
+      "botCommitsIgnored": 6,
+      "aiCommits": 7,
+      "aiRatio": 0.041,
+      "aiMentionCommits": 7,
+      "aiMentionRatio": 0.041,
+      "qualifying": 113,
+      "stages": {
+        "1_functions_with_block_body": 6430,
+        "2_named": 4954,
+        "3_nontrivial_5plus_lines_branch_or_loop": 2745,
+        "4_post_cutoff": 353,
+        "5_no_ai_commit_trace": 334,
+        "6_has_doc_comment (scout: test coverage not checked)": 113
+      },
+      "removedByAiTrace": {
+        "coauthor_ai": 19
+      },
+      "decision": "accepted",
+      "localPath": "repos\\Acode-Foundation__Acode",
+      "config": "config.Acode-Foundation__Acode.json"
+    },
+    {
+      "repo": "UnblockNeteaseMusic/server",
+      "stars": 7856,
+      "language": "JavaScript",
+      "createdAt": "2019-10-24T04:34:45Z",
+      "pushedAt": "2026-11-09T18:42:46Z",
+      "url": "https://github.com/UnblockNeteaseMusic/server",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 8,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "webpack/webpack-dev-server",
+      "stars": 7850,
+      "language": "JavaScript",
+      "createdAt": "2012-09-17T10:52:18Z",
+      "pushedAt": "2026-11-20T14:14:28Z",
+      "url": "https://github.com/webpack/webpack-dev-server",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run test:coverage\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run test:coverage\""
+    },
+    {
+      "repo": "verlok/vanilla-lazyload",
+      "stars": 7848,
+      "language": "JavaScript",
+      "createdAt": "2014-11-10T17:49:35Z",
+      "pushedAt": "2026-11-04T23:37:32Z",
+      "url": "https://github.com/verlok/vanilla-lazyload",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run test:unit && npm run test:e2e",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 0,
+      "botCommitsIgnored": 2,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 0 commits since 2026-08-01"
+    },
+    {
+      "repo": "tabulator-tables/tabulator",
+      "stars": 7825,
+      "language": "JavaScript",
+      "createdAt": "2015-10-24T13:28:31Z",
+      "pushedAt": "2026-11-19T10:25:22Z",
+      "url": "https://github.com/tabulator-tables/tabulator",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run test:unit && npm run test:e2e",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md"
+      ],
+      "clone": "cloned",
+      "commits": 88,
+      "botCommitsIgnored": 4,
+      "aiCommits": 13,
+      "aiRatio": 0.148,
+      "aiMentionCommits": 14,
+      "aiMentionRatio": 0.159,
+      "decision": "rejected",
+      "reason": "13/88 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "PrismarineJS/mineflayer",
+      "stars": 7788,
+      "language": "JavaScript",
+      "createdAt": "2011-01-23T09:41:55Z",
+      "pushedAt": "2026-11-14T03:50:40Z",
+      "url": "https://github.com/PrismarineJS/mineflayer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run mocha_test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 77,
+      "botCommitsIgnored": 0,
+      "aiCommits": 2,
+      "aiRatio": 0.026,
+      "aiMentionCommits": 2,
+      "aiMentionRatio": 0.026,
+      "qualifying": 2,
+      "stages": {
+        "1_functions_with_block_body": 535,
+        "2_named": 354,
+        "3_nontrivial_5plus_lines_branch_or_loop": 228,
+        "4_post_cutoff": 6,
+        "5_no_ai_commit_trace": 5,
+        "6_has_doc_comment (scout: test coverage not checked)": 2
+      },
+      "removedByAiTrace": {
+        "ai_email": 1,
+        "ai_author_name": 1,
+        "coauthor_ai": 1
+      },
+      "decision": "rejected",
+      "reason": "only 2 qualifying functions (scout)"
+    },
+    {
+      "repo": "ganeshrvel/openmtp",
+      "stars": 7756,
+      "language": "JavaScript",
+      "createdAt": "2018-12-13T12:34:15Z",
+      "pushedAt": "2026-09-23T07:45:49Z",
+      "url": "https://github.com/ganeshrvel/openmtp",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "nodejs/undici",
+      "stars": 7742,
+      "language": "JavaScript",
+      "createdAt": "2018-05-11T22:07:48Z",
+      "pushedAt": "2026-11-21T00:02:59Z",
+      "url": "https://github.com/nodejs/undici",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run test:javascript && cross-env node_v8_coverage= npm run test:typescript",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "Ylianst/MeshCentral",
+      "stars": 7736,
+      "language": "JavaScript",
+      "createdAt": "2017-08-28T16:21:11Z",
+      "pushedAt": "2026-11-20T14:59:29Z",
+      "url": "https://github.com/Ylianst/MeshCentral",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "sindresorhus/np",
+      "stars": 7716,
+      "language": "JavaScript",
+      "createdAt": "2015-08-16T09:06:06Z",
+      "pushedAt": "2026-10-24T13:44:01Z",
+      "url": "https://github.com/sindresorhus/np",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "force_hyperlink=1 home=/tmp npm_config_cache=/tmp/.npm node_env=test git_author_name=test git_committer_name=test git_author_email=test@example.com git_committer_email=test@example.com sh -c 'xo && node --test \"test/{*.js,!(_helpers|fixtures)/**/*.js}\"'",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 34,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 17,
+      "stages": {
+        "1_functions_with_block_body": 184,
+        "2_named": 156,
+        "3_nontrivial_5plus_lines_branch_or_loop": 110,
+        "4_post_cutoff": 20,
+        "5_no_ai_commit_trace": 20,
+        "6_has_doc_comment (scout: test coverage not checked)": 17
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\sindresorhus__np",
+      "config": "config.sindresorhus__np.json"
+    },
+    {
+      "repo": "google/closure-compiler",
+      "stars": 7707,
+      "language": "JavaScript",
+      "createdAt": "2014-04-16T15:30:36Z",
+      "pushedAt": "2026-11-20T23:24:35Z",
+      "url": "https://github.com/google/closure-compiler",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "plopjs/plop",
+      "stars": 7688,
+      "language": "JavaScript",
+      "createdAt": "2014-04-30T14:53:08Z",
+      "pushedAt": "2026-10-16T10:34:37Z",
+      "url": "https://github.com/plopjs/plop",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "sindresorhus/execa",
+      "stars": 7652,
+      "language": "JavaScript",
+      "createdAt": "2015-12-05T22:57:03Z",
+      "pushedAt": "2026-11-18T09:01:26Z",
+      "url": "https://github.com/sindresorhus/execa",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run lint && npm run unit && npm run type\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run lint && npm run unit && npm run type\""
+    },
+    {
+      "repo": "WiseLibs/better-sqlite3",
+      "stars": 7558,
+      "language": "JavaScript",
+      "createdAt": "2016-09-07T16:48:37Z",
+      "pushedAt": "2026-11-14T09:02:55Z",
+      "url": "https://github.com/WiseLibs/better-sqlite3",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha --exit --slow=75 --timeout=5000",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 14,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 14 commits since 2026-08-01"
+    },
+    {
+      "repo": "di-sukharev/opencommit",
+      "stars": 7553,
+      "language": "JavaScript",
+      "createdAt": "2023-03-06T10:30:51Z",
+      "pushedAt": "2026-11-13T17:05:47Z",
+      "url": "https://github.com/di-sukharev/opencommit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "node --no-warnings --experimental-vm-modules $( [ -f ./node_modules/.bin/jest ] && echo ./node_modules/.bin/jest || which jest ) test/unit",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 68,
+      "botCommitsIgnored": 0,
+      "aiCommits": 4,
+      "aiRatio": 0.059,
+      "aiMentionCommits": 17,
+      "aiMentionRatio": 0.25,
+      "decision": "rejected",
+      "reason": "17/68 commits since 2026-08-01 mention an AI tool"
+    },
+    {
+      "repo": "clappr/clappr",
+      "stars": 7535,
+      "language": "JavaScript",
+      "createdAt": "2014-02-14T17:36:40Z",
+      "pushedAt": "2026-11-15T12:03:21Z",
+      "url": "https://github.com/clappr/clappr",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "krausest/js-framework-benchmark",
+      "stars": 7504,
+      "language": "JavaScript",
+      "createdAt": "2015-12-09T20:10:53Z",
+      "pushedAt": "2026-11-15T11:03:11Z",
+      "url": "https://github.com/krausest/js-framework-benchmark",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "sverweij/dependency-cruiser",
+      "stars": 7448,
+      "language": "JavaScript",
+      "createdAt": "2016-11-20T20:05:37Z",
+      "pushedAt": "2026-11-18T19:18:48Z",
+      "url": "https://github.com/sverweij/dependency-cruiser",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "lang=en_us.utf-8 node_options=--no-warnings no_color=1 mocha",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "already cloned",
+      "commits": 78,
+      "botCommitsIgnored": 2,
+      "aiCommits": 1,
+      "aiRatio": 0.013,
+      "aiMentionCommits": 5,
+      "aiMentionRatio": 0.064,
+      "qualifying": 18,
+      "stages": {
+        "1_functions_with_block_body": 1074,
+        "2_named": 982,
+        "3_nontrivial_5plus_lines_branch_or_loop": 417,
+        "4_post_cutoff": 23,
+        "5_no_ai_commit_trace": 23,
+        "6_has_doc_comment (scout: test coverage not checked)": 18
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\sverweij__dependency-cruiser",
+      "config": "config.sverweij__dependency-cruiser.json"
+    },
+    {
+      "repo": "hotwired/turbo",
+      "stars": 7404,
+      "language": "JavaScript",
+      "createdAt": "2020-12-07T15:58:18Z",
+      "pushedAt": "2026-11-18T18:11:15Z",
+      "url": "https://github.com/hotwired/turbo",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"yarn test:unit && yarn test:browser\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"yarn test:unit && yarn test:browser\""
+    },
+    {
+      "repo": "dbgate/dbgate",
+      "stars": 7394,
+      "language": "JavaScript",
+      "createdAt": "2019-12-24T14:55:59Z",
+      "pushedAt": "2026-11-18T08:43:11Z",
+      "url": "https://github.com/dbgate/dbgate",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "OpenSignLabs/OpenSign",
+      "stars": 7317,
+      "language": "JavaScript",
+      "createdAt": "2023-10-02T15:53:30Z",
+      "pushedAt": "2026-11-20T14:09:15Z",
+      "url": "https://github.com/OpenSignLabs/OpenSign",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "AlaSQL/alasql",
+      "stars": 7300,
+      "language": "JavaScript",
+      "createdAt": "2014-10-26T16:30:37Z",
+      "pushedAt": "2026-11-21T06:43:32Z",
+      "url": "https://github.com/AlaSQL/alasql",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"yarn test-parser && yarn build-only && yarn test-only\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"yarn test-parser && yarn build-only && yarn test-only\""
+    },
+    {
+      "repo": "postmanlabs/newman",
+      "stars": 7280,
+      "language": "JavaScript",
+      "createdAt": "2014-03-05T17:52:17Z",
+      "pushedAt": "2026-10-09T10:51:48Z",
+      "url": "https://github.com/postmanlabs/newman",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test-lint && npm run test-system && npm run test-unit && npm run test-integration && npm run test-cli && npm run test-library",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 8,
+      "botCommitsIgnored": 0,
+      "aiCommits": 1,
+      "aiRatio": 0.125,
+      "aiMentionCommits": 1,
+      "aiMentionRatio": 0.125,
+      "decision": "rejected",
+      "reason": "only 8 commits since 2026-08-01"
+    },
+    {
+      "repo": "win12-online/win12",
+      "stars": 7275,
+      "language": "JavaScript",
+      "createdAt": "2022-08-31T03:34:00Z",
+      "pushedAt": "2026-11-15T07:24:49Z",
+      "url": "https://github.com/win12-online/win12",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "MikeMcl/decimal.js",
+      "stars": 7272,
+      "language": "JavaScript",
+      "createdAt": "2014-04-02T15:25:59Z",
+      "pushedAt": "2026-08-30T20:11:56Z",
+      "url": "https://github.com/MikeMcl/decimal.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node ./test/test.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "wechat-miniprogram/miniprogram-demo",
+      "stars": 7264,
+      "language": "JavaScript",
+      "createdAt": "2018-09-13T11:55:48Z",
+      "pushedAt": "2026-09-11T11:46:41Z",
+      "url": "https://github.com/wechat-miniprogram/miniprogram-demo",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "uswds/uswds",
+      "stars": 7248,
+      "language": "JavaScript",
+      "createdAt": "2015-05-20T19:10:10Z",
+      "pushedAt": "2026-11-04T22:10:11Z",
+      "url": "https://github.com/uswds/uswds",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run lint && gulp typecheck && gulp test",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md",
+        ".agents"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (packages/)"
+    },
+    {
+      "repo": "jspreadsheet/ce",
+      "stars": 7246,
+      "language": "JavaScript",
+      "createdAt": "2017-02-20T11:48:15Z",
+      "pushedAt": "2026-10-14T17:10:09Z",
+      "url": "https://github.com/jspreadsheet/ce",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run build && mocha --recursive --require=mocha.config.js",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (packages/)"
+    },
+    {
+      "repo": "bndw/wifi-card",
+      "stars": 7210,
+      "language": "JavaScript",
+      "createdAt": "2020-05-30T19:34:39Z",
+      "pushedAt": "2026-11-06T18:27:04Z",
+      "url": "https://github.com/bndw/wifi-card",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "garris/BackstopJS",
+      "stars": 7205,
+      "language": "JavaScript",
+      "createdAt": "2014-10-15T18:56:07Z",
+      "pushedAt": "2026-10-10T21:05:23Z",
+      "url": "https://github.com/garris/BackstopJS",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "node ./cli/index.js test",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "kenzok8/openwrt-packages",
+      "stars": 7201,
+      "language": "JavaScript",
+      "createdAt": "2020-03-10T11:03:47Z",
+      "pushedAt": "2026-11-21T04:28:38Z",
+      "url": "https://github.com/kenzok8/openwrt-packages",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "json5/json5",
+      "stars": 7181,
+      "language": "JavaScript",
+      "createdAt": "2012-05-27T17:37:34Z",
+      "pushedAt": "2026-11-01T20:04:31Z",
+      "url": "https://github.com/json5/json5",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test --experimental-test-coverage --test-coverage-include='lib/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/*.test.js",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 37,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 2,
+      "stages": {
+        "1_functions_with_block_body": 42,
+        "2_named": 40,
+        "3_nontrivial_5plus_lines_branch_or_loop": 28,
+        "4_post_cutoff": 4,
+        "5_no_ai_commit_trace": 4,
+        "6_has_doc_comment (scout: test coverage not checked)": 2
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 2 qualifying functions (scout)"
+    },
+    {
+      "repo": "node-formidable/formidable",
+      "stars": 7174,
+      "language": "JavaScript",
+      "createdAt": "2010-05-07T15:50:21Z",
+      "pushedAt": "2026-11-06T15:13:39Z",
+      "url": "https://github.com/node-formidable/formidable",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "node --test ./test-node/**/*.test.js && pnpm run test-jest:ci",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 4,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "GoogleChrome/lighthouse-ci",
+      "stars": 7161,
+      "language": "JavaScript",
+      "createdAt": "2019-04-08T22:22:23Z",
+      "pushedAt": "2026-11-17T18:37:57Z",
+      "url": "https://github.com/GoogleChrome/lighthouse-ci",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "jaywcjlove/hotkeys-js",
+      "stars": 7139,
+      "language": "JavaScript",
+      "createdAt": "2015-05-18T17:49:52Z",
+      "pushedAt": "2026-11-19T04:43:41Z",
+      "url": "https://github.com/jaywcjlove/hotkeys-js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --coverage --detectopenhandles",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 32,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 1,
+      "stages": {
+        "1_functions_with_block_body": 39,
+        "2_named": 29,
+        "3_nontrivial_5plus_lines_branch_or_loop": 22,
+        "4_post_cutoff": 1,
+        "5_no_ai_commit_trace": 1,
+        "6_has_doc_comment (scout: test coverage not checked)": 1
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 1 qualifying functions (scout)"
+    },
+    {
+      "repo": "xaboy/form-create",
+      "stars": 7119,
+      "language": "JavaScript",
+      "createdAt": "2018-02-11T03:25:40Z",
+      "pushedAt": "2026-11-03T10:31:47Z",
+      "url": "https://github.com/xaboy/form-create",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "stars": 7082,
+      "language": "JavaScript",
+      "createdAt": "2014-01-08T07:10:33Z",
+      "pushedAt": "2026-11-19T16:37:48Z",
+      "url": "https://github.com/sandstorm-io/sandstorm",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "guoyue2010/lxmusic-",
+      "stars": 7065,
+      "language": "JavaScript",
+      "createdAt": "2024-10-26T13:48:36Z",
+      "pushedAt": "2026-11-17T07:24:35Z",
+      "url": "https://github.com/guoyue2010/lxmusic-",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "ai/size-limit",
+      "stars": 7051,
+      "language": "JavaScript",
+      "createdAt": "2017-06-25T05:18:40Z",
+      "pushedAt": "2026-11-10T20:45:43Z",
+      "url": "https://github.com/ai/size-limit",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "oxlint && vitest run --coverage && sh scripts/max-listeners-check.sh",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml, packages/)"
+    },
+    {
+      "repo": "marionettejs/marionette",
+      "stars": 7046,
+      "language": "JavaScript",
+      "createdAt": "2011-12-12T16:36:09Z",
+      "pushedAt": "2026-11-20T10:22:03Z",
+      "url": "https://github.com/marionettejs/marionette",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "cssinjs/jss",
+      "stars": 7040,
+      "language": "JavaScript",
+      "createdAt": "2014-10-12T20:33:53Z",
+      "pushedAt": "2026-11-15T11:37:29Z",
+      "url": "https://github.com/cssinjs/jss",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "mapbox/pixelmatch",
+      "stars": 7027,
+      "language": "JavaScript",
+      "createdAt": "2015-10-13T14:31:23Z",
+      "pushedAt": "2026-10-06T14:08:46Z",
+      "url": "https://github.com/mapbox/pixelmatch",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "tsc && node --test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "openstyles/stylus",
+      "stars": 7018,
+      "language": "JavaScript",
+      "createdAt": "2017-01-08T08:35:15Z",
+      "pushedAt": "2026-11-20T07:36:53Z",
+      "url": "https://github.com/openstyles/stylus",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"run-p lint test-csslint test-beautify test-color\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"run-p lint test-csslint test-beautify test-color\""
+    },
+    {
+      "repo": "MikeMcl/bignumber.js",
+      "stars": 7012,
+      "language": "JavaScript",
+      "createdAt": "2012-11-08T20:01:35Z",
+      "pushedAt": "2026-08-31T18:20:35Z",
+      "url": "https://github.com/MikeMcl/bignumber.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node script",
+        "testCmd": "node test/test.js",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "tobspr-games/shapez.io",
+      "stars": 7011,
+      "language": "JavaScript",
+      "createdAt": "2020-04-13T15:26:48Z",
+      "pushedAt": "2026-09-07T13:22:33Z",
+      "url": "https://github.com/tobspr-games/shapez.io",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "jsfiddle/togetherjs",
+      "stars": 7000,
+      "language": "JavaScript",
+      "createdAt": "2012-12-05T00:15:41Z",
+      "pushedAt": "2026-11-14T12:37:28Z",
+      "url": "https://github.com/jsfiddle/togetherjs",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 2,
+      "botCommitsIgnored": 0,
+      "aiCommits": 2,
+      "aiRatio": 1,
+      "aiMentionCommits": 2,
+      "aiMentionRatio": 1,
+      "decision": "rejected",
+      "reason": "only 2 commits since 2026-08-01"
+    },
+    {
+      "repo": "MarSeventh/CloudFlare-ImgBed",
+      "stars": 6933,
+      "language": "JavaScript",
+      "createdAt": "2024-07-19T15:24:19Z",
+      "pushedAt": "2026-11-03T02:45:16Z",
+      "url": "https://github.com/MarSeventh/CloudFlare-ImgBed",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "davidjbradshaw/iframe-resizer",
+      "stars": 6930,
+      "language": "JavaScript",
+      "createdAt": "2013-06-14T19:18:32Z",
+      "pushedAt": "2026-10-28T16:34:44Z",
+      "url": "https://github.com/davidjbradshaw/iframe-resizer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "npm run test:jest && time npm run rollup:test && npm run test:int",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (packages/)"
+    },
+    {
+      "repo": "sindresorhus/query-string",
+      "stars": 6919,
+      "language": "JavaScript",
+      "createdAt": "2013-11-13T20:06:27Z",
+      "pushedAt": "2026-10-21T12:23:52Z",
+      "url": "https://github.com/sindresorhus/query-string",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "xo && node --test && nz",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "wilsonpage/fastdom",
+      "stars": 6911,
+      "language": "JavaScript",
+      "createdAt": "2013-02-11T09:45:41Z",
+      "pushedAt": "2026-10-29T12:19:05Z",
+      "url": "https://github.com/wilsonpage/fastdom",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run -s unit && npm run -s lint",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 2,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 2 commits since 2026-08-01"
+    },
+    {
+      "repo": "RockstarLang/rockstar",
+      "stars": 6875,
+      "language": "JavaScript",
+      "createdAt": "2018-07-21T16:10:34Z",
+      "pushedAt": "2026-11-03T11:36:25Z",
+      "url": "https://github.com/RockstarLang/rockstar",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "deezertidal/shadowrocket-rules",
+      "stars": 6835,
+      "language": "JavaScript",
+      "createdAt": "2022-06-08T03:32:08Z",
+      "pushedAt": "2026-11-21T06:24:42Z",
+      "url": "https://github.com/deezertidal/shadowrocket-rules",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "Choices-js/Choices",
+      "stars": 6824,
+      "language": "JavaScript",
+      "createdAt": "2016-03-15T14:02:08Z",
+      "pushedAt": "2026-10-30T14:24:36Z",
+      "url": "https://github.com/Choices-js/Choices",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "run-s test:unit test:e2e:all",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 13,
+      "botCommitsIgnored": 8,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 13 commits since 2026-08-01"
+    },
+    {
+      "repo": "webhooksite/webhook.site",
+      "stars": 6809,
+      "language": "JavaScript",
+      "createdAt": "2016-03-21T08:45:42Z",
+      "pushedAt": "2026-09-25T12:48:16Z",
+      "url": "https://github.com/webhooksite/webhook.site",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "Dooy/chatgpt-web-midjourney-proxy",
+      "stars": 6804,
+      "language": "JavaScript",
+      "createdAt": "2023-11-19T03:18:59Z",
+      "pushedAt": "2026-09-29T10:23:46Z",
+      "url": "https://github.com/Dooy/chatgpt-web-midjourney-proxy",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "tensorflow/tfjs-examples",
+      "stars": 6784,
+      "language": "JavaScript",
+      "createdAt": "2018-03-05T05:43:46Z",
+      "pushedAt": "2026-09-22T17:21:45Z",
+      "url": "https://github.com/tensorflow/tfjs-examples",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "shentao/vue-multiselect",
+      "stars": 6769,
+      "language": "JavaScript",
+      "createdAt": "2016-04-23T13:02:33Z",
+      "pushedAt": "2026-09-17T16:40:46Z",
+      "url": "https://github.com/shentao/vue-multiselect",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"vue-cli-service test:unit\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"vue-cli-service test:unit\""
+    },
+    {
+      "repo": "automerge/automerge",
+      "stars": 6747,
+      "language": "JavaScript",
+      "createdAt": "2019-12-26T11:15:38Z",
+      "pushedAt": "2026-11-20T07:38:14Z",
+      "url": "https://github.com/automerge/automerge",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "rethinkdb/horizon",
+      "stars": 6738,
+      "language": "JavaScript",
+      "createdAt": "2015-10-28T05:33:14Z",
+      "pushedAt": "2026-10-10T23:22:30Z",
+      "url": "https://github.com/rethinkdb/horizon",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "golden-layout/golden-layout",
+      "stars": 6721,
+      "language": "JavaScript",
+      "createdAt": "2014-10-05T07:29:06Z",
+      "pushedAt": "2026-09-12T19:35:11Z",
+      "url": "https://github.com/golden-layout/golden-layout",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"karma start --single-run --browsers chromeheadless\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"karma start --single-run --browsers chromeheadless\""
+    },
+    {
+      "repo": "hovancik/stretchly",
+      "stars": 6659,
+      "language": "JavaScript",
+      "createdAt": "2016-07-10T19:01:00Z",
+      "pushedAt": "2026-11-18T09:58:30Z",
+      "url": "https://github.com/hovancik/stretchly",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "crocodilestick/Calibre-Web-Automated",
+      "stars": 6643,
+      "language": "JavaScript",
+      "createdAt": "2024-06-23T12:46:02Z",
+      "pushedAt": "2026-10-09T13:44:43Z",
+      "url": "https://github.com/crocodilestick/Calibre-Web-Automated",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "ppoffice/hexo-theme-icarus",
+      "stars": 6634,
+      "language": "JavaScript",
+      "createdAt": "2015-03-19T14:24:24Z",
+      "pushedAt": "2026-10-26T02:40:11Z",
+      "url": "https://github.com/ppoffice/hexo-theme-icarus",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test:unit && npm run test:integration",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 170,
+      "botCommitsIgnored": 0,
+      "aiCommits": 151,
+      "aiRatio": 0.888,
+      "aiMentionCommits": 162,
+      "aiMentionRatio": 0.953,
+      "decision": "rejected",
+      "reason": "151/170 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "dylang/npm-check",
+      "stars": 6634,
+      "language": "JavaScript",
+      "createdAt": "2014-06-09T03:56:25Z",
+      "pushedAt": "2026-11-21T05:25:28Z",
+      "url": "https://github.com/dylang/npm-check",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"npm run lint && ./bin/cli.js || echo exit status: $?.\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"npm run lint && ./bin/cli.js || echo exit status: $?.\""
+    },
+    {
+      "repo": "ipfs/ipfs-desktop",
+      "stars": 6619,
+      "language": "JavaScript",
+      "createdAt": "2015-05-30T23:42:36Z",
+      "pushedAt": "2026-10-12T11:00:44Z",
+      "url": "https://github.com/ipfs/ipfs-desktop",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"cross-env node_env=test playwright test 'test/unit/.*.spec.js'\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"cross-env node_env=test playwright test 'test/unit/.*.spec.js'\""
+    },
+    {
+      "repo": "share/sharedb",
+      "stars": 6564,
+      "language": "JavaScript",
+      "createdAt": "2013-04-01T21:30:46Z",
+      "pushedAt": "2026-11-17T08:27:52Z",
+      "url": "https://github.com/share/sharedb",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 74,
+      "botCommitsIgnored": 2,
+      "aiCommits": 31,
+      "aiRatio": 0.419,
+      "aiMentionCommits": 32,
+      "aiMentionRatio": 0.432,
+      "decision": "rejected",
+      "reason": "31/74 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "neetcode-gh/leetcode",
+      "stars": 6514,
+      "language": "JavaScript",
+      "createdAt": "2021-01-20T16:10:14Z",
+      "pushedAt": "2026-11-16T06:15:08Z",
+      "url": "https://github.com/neetcode-gh/leetcode",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "imba/imba",
+      "stars": 6514,
+      "language": "JavaScript",
+      "createdAt": "2014-06-14T18:58:32Z",
+      "pushedAt": "2026-11-20T11:41:31Z",
+      "url": "https://github.com/imba/imba",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "melonjs/melonJS",
+      "stars": 6513,
+      "language": "JavaScript",
+      "createdAt": "2011-04-11T07:03:14Z",
+      "pushedAt": "2026-11-21T04:10:33Z",
+      "url": "https://github.com/melonjs/melonJS",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unsupported test command: \"turbo build && vitest --config packages/melonjs/vitest.config.ts\""
+      },
+      "decision": "rejected",
+      "reason": "unsupported test command: \"turbo build && vitest --config packages/melonjs/vitest.config.ts\""
+    },
+    {
+      "repo": "Neet-Nestor/Telegram-Media-Downloader",
+      "stars": 6497,
+      "language": "JavaScript",
+      "createdAt": "2022-06-11T06:20:37Z",
+      "pushedAt": "2026-10-19T17:01:35Z",
+      "url": "https://github.com/Neet-Nestor/Telegram-Media-Downloader",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test tests/*.test.cjs",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 19,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 19 commits since 2026-08-01"
+    },
+    {
+      "repo": "CareyWang/sub-web",
+      "stars": 6469,
+      "language": "JavaScript",
+      "createdAt": "2020-01-31T06:13:02Z",
+      "pushedAt": "2026-11-07T14:06:49Z",
+      "url": "https://github.com/CareyWang/sub-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "RobinHerbots/Inputmask",
+      "stars": 6451,
+      "language": "JavaScript",
+      "createdAt": "2010-09-20T22:19:56Z",
+      "pushedAt": "2026-11-06T23:51:11Z",
+      "url": "https://github.com/RobinHerbots/Inputmask",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "monorepo (package.json workspaces)"
+      },
+      "decision": "rejected",
+      "reason": "monorepo (package.json workspaces)"
+    },
+    {
+      "repo": "DavidAnson/markdownlint",
+      "stars": 6441,
+      "language": "JavaScript",
+      "createdAt": "2015-03-15T05:37:49Z",
+      "pushedAt": "2026-11-18T06:26:41Z",
+      "url": "https://github.com/DavidAnson/markdownlint",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test --experimental-test-coverage --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-lines=100 --test-coverage-exclude=test/**/* test/markdownlint-test.mjs test/markdownlint-test-config.mjs test/markdownlint-test-custom-rules.mjs test/markdownlint-test-exports.mjs test/markdownlint-test-fixes.mjs test/markdownlint-test-helpers.mjs test/markdownlint-test-micromark.mjs test/markdownlint-test-project.mjs test/markdownlint-test-result-object.mjs test/markdownlint-test-scenarios.mjs test/parse-configuration-test.mjs test/resolve-module-test.mjs helpers/test.cjs",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 65,
+      "botCommitsIgnored": 104,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 0,
+      "stages": {
+        "1_functions_with_block_body": 155,
+        "2_named": 132,
+        "3_nontrivial_5plus_lines_branch_or_loop": 106,
+        "4_post_cutoff": 2,
+        "5_no_ai_commit_trace": 2
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 0 qualifying functions (scout)"
+    },
+    {
+      "repo": "bfirsh/jsnes",
+      "stars": 6439,
+      "language": "JavaScript",
+      "createdAt": "2009-06-30T18:24:29Z",
+      "pushedAt": "2026-11-19T16:04:28Z",
+      "url": "https://github.com/bfirsh/jsnes",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "npm run typecheck && prettier --check '**/*.{js,jsx,css}' && node --test ./test/*.spec.js",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        ".claude"
+      ],
+      "clone": "cloned",
+      "commits": 40,
+      "botCommitsIgnored": 12,
+      "aiCommits": 26,
+      "aiRatio": 0.65,
+      "aiMentionCommits": 26,
+      "aiMentionRatio": 0.65,
+      "decision": "rejected",
+      "reason": "26/40 commits since 2026-08-01 have an AI co-author or bot author"
+    },
+    {
+      "repo": "node-config/node-config",
+      "stars": 6435,
+      "language": "JavaScript",
+      "createdAt": "2010-12-02T00:33:11Z",
+      "pushedAt": "2026-09-20T18:50:35Z",
+      "url": "https://github.com/node-config/node-config",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"c8 node --no-experimental-strip-types --test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"c8 node --no-experimental-strip-types --test\""
+    },
+    {
+      "repo": "jsdelivr/jsdelivr",
+      "stars": 6429,
+      "language": "JavaScript",
+      "createdAt": "2012-07-13T17:25:24Z",
+      "pushedAt": "2026-11-08T21:17:03Z",
+      "url": "https://github.com/jsdelivr/jsdelivr",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "RichardLitt/standard-readme",
+      "stars": 6399,
+      "language": "JavaScript",
+      "createdAt": "2015-10-16T20:35:17Z",
+      "pushedAt": "2026-09-29T19:52:30Z",
+      "url": "https://github.com/RichardLitt/standard-readme",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "BrowserWorks/waterfox",
+      "stars": 6389,
+      "language": "JavaScript",
+      "createdAt": "2014-10-13T12:37:53Z",
+      "pushedAt": "2026-11-20T08:01:41Z",
+      "url": "https://github.com/BrowserWorks/waterfox",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "moleculerjs/moleculer",
+      "stars": 6385,
+      "language": "JavaScript",
+      "createdAt": "2017-02-17T11:11:35Z",
+      "pushedAt": "2026-09-07T18:57:52Z",
+      "url": "https://github.com/moleculerjs/moleculer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --coverage --forceexit",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        ".claude"
+      ],
+      "clone": "cloned",
+      "commits": 11,
+      "botCommitsIgnored": 0,
+      "aiCommits": 6,
+      "aiRatio": 0.545,
+      "aiMentionCommits": 6,
+      "aiMentionRatio": 0.545,
+      "decision": "rejected",
+      "reason": "only 11 commits since 2026-08-01"
+    },
+    {
+      "repo": "expressjs/session",
+      "stars": 6357,
+      "language": "JavaScript",
+      "createdAt": "2014-02-16T00:38:44Z",
+      "pushedAt": "2026-10-08T11:51:08Z",
+      "url": "https://github.com/expressjs/session",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "./test/support/gencert.sh && mocha --require test/support/env --check-leaks --no-exit --reporter spec test/",
+        "usesTs": false
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "no src/, lib/ or source/ folder"
+    },
+    {
+      "repo": "mwilliamson/mammoth.js",
+      "stars": 6346,
+      "language": "JavaScript",
+      "createdAt": "2013-03-29T21:41:02Z",
+      "pushedAt": "2026-10-16T07:32:21Z",
+      "url": "https://github.com/mwilliamson/mammoth.js",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "mocha 'test/**/*.tests.js'",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 47,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 1,
+      "stages": {
+        "1_functions_with_block_body": 553,
+        "2_named": 359,
+        "3_nontrivial_5plus_lines_branch_or_loop": 127,
+        "4_post_cutoff": 6,
+        "5_no_ai_commit_trace": 6,
+        "6_has_doc_comment (scout: test coverage not checked)": 1
+      },
+      "removedByAiTrace": {},
+      "decision": "rejected",
+      "reason": "only 1 qualifying functions (scout)"
+    },
+    {
+      "repo": "cmliu/WorkerVless2sub",
+      "stars": 6333,
+      "language": "JavaScript",
+      "createdAt": "2023-12-25T11:23:28Z",
+      "pushedAt": "2026-09-11T16:56:51Z",
+      "url": "https://github.com/cmliu/WorkerVless2sub",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "vvo/gifify",
+      "stars": 6332,
+      "language": "JavaScript",
+      "createdAt": "2014-11-22T23:25:23Z",
+      "pushedAt": "2026-10-27T21:48:38Z",
+      "url": "https://github.com/vvo/gifify",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "itorr/nbnhhsh",
+      "stars": 6290,
+      "language": "JavaScript",
+      "createdAt": "2020-03-22T01:31:03Z",
+      "pushedAt": "2026-10-13T18:37:40Z",
+      "url": "https://github.com/itorr/nbnhhsh",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "antfu/eslint-config",
+      "stars": 6290,
+      "language": "JavaScript",
+      "createdAt": "2019-07-17T19:35:38Z",
+      "pushedAt": "2026-10-23T07:12:20Z",
+      "url": "https://github.com/antfu/eslint-config",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "illuspas/Node-Media-Server",
+      "stars": 6241,
+      "language": "JavaScript",
+      "createdAt": "2015-01-19T02:13:03Z",
+      "pushedAt": "2026-10-31T05:17:29Z",
+      "url": "https://github.com/illuspas/Node-Media-Server",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "node --test test/*.test.js",
+        "usesTs": false
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 108,
+      "botCommitsIgnored": 6,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 118,
+      "stages": {
+        "1_functions_with_block_body": 557,
+        "2_named": 484,
+        "3_nontrivial_5plus_lines_branch_or_loop": 310,
+        "4_post_cutoff": 124,
+        "5_no_ai_commit_trace": 124,
+        "6_has_doc_comment (scout: test coverage not checked)": 118
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\illuspas__Node-Media-Server",
+      "config": "config.illuspas__Node-Media-Server.json"
+    },
+    {
+      "repo": "JannisX11/blockbench",
+      "stars": 6228,
+      "language": "JavaScript",
+      "createdAt": "2017-06-08T12:33:46Z",
+      "pushedAt": "2026-11-15T06:01:01Z",
+      "url": "https://github.com/JannisX11/blockbench",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "instantpage/instant.page",
+      "stars": 6223,
+      "language": "JavaScript",
+      "createdAt": "2019-02-07T16:49:59Z",
+      "pushedAt": "2026-09-29T17:34:01Z",
+      "url": "https://github.com/instantpage/instant.page",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "svaarala/duktape",
+      "stars": 6216,
+      "language": "JavaScript",
+      "createdAt": "2014-01-12T22:16:14Z",
+      "pushedAt": "2026-09-04T23:33:27Z",
+      "url": "https://github.com/svaarala/duktape",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "brookhong/Surfingkeys",
+      "stars": 6209,
+      "language": "JavaScript",
+      "createdAt": "2015-09-04T08:59:37Z",
+      "pushedAt": "2026-11-14T03:13:08Z",
+      "url": "https://github.com/brookhong/Surfingkeys",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "AGENTS.md"
+      ],
+      "clone": "cloned",
+      "commits": 33,
+      "botCommitsIgnored": 0,
+      "aiCommits": 1,
+      "aiRatio": 0.03,
+      "aiMentionCommits": 3,
+      "aiMentionRatio": 0.091,
+      "qualifying": 90,
+      "stages": {
+        "1_functions_with_block_body": 3166,
+        "2_named": 1744,
+        "3_nontrivial_5plus_lines_branch_or_loop": 1057,
+        "4_post_cutoff": 146,
+        "5_no_ai_commit_trace": 146,
+        "6_has_doc_comment (scout: test coverage not checked)": 90
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\brookhong__Surfingkeys",
+      "config": "config.brookhong__Surfingkeys.json"
+    },
+    {
+      "repo": "SocketCluster/socketcluster",
+      "stars": 6199,
+      "language": "JavaScript",
+      "createdAt": "2013-09-23T12:11:47Z",
+      "pushedAt": "2026-10-09T10:51:47Z",
+      "url": "https://github.com/SocketCluster/socketcluster",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "quarto-dev/quarto-cli",
+      "stars": 6197,
+      "language": "JavaScript",
+      "createdAt": "2020-09-25T13:25:46Z",
+      "pushedAt": "2026-11-21T11:51:53Z",
+      "url": "https://github.com/quarto-dev/quarto-cli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "gz-yami/mall4cloud",
+      "stars": 6177,
+      "language": "JavaScript",
+      "createdAt": "2021-08-04T03:04:36Z",
+      "pushedAt": "2026-11-16T01:23:11Z",
+      "url": "https://github.com/gz-yami/mall4cloud",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "module-federation/module-federation-examples",
+      "stars": 6149,
+      "language": "JavaScript",
+      "createdAt": "2020-04-30T21:02:25Z",
+      "pushedAt": "2026-11-07T03:50:47Z",
+      "url": "https://github.com/module-federation/module-federation-examples",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --config=jest.config.cjs --maxworkers=2",
+        "usesTs": false
+      },
+      "agentFiles": [
+        ".claude"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "nodeca/pako",
+      "stars": 6139,
+      "language": "JavaScript",
+      "createdAt": "2014-01-25T13:57:00Z",
+      "pushedAt": "2026-10-26T21:03:28Z",
+      "url": "https://github.com/nodeca/pako",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "npm run lint && npm run build && npm run type-check && node --test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 7,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 7 commits since 2026-08-01"
+    },
+    {
+      "repo": "graphite-project/graphite-web",
+      "stars": 6138,
+      "language": "JavaScript",
+      "createdAt": "2012-05-07T21:30:55Z",
+      "pushedAt": "2026-11-16T10:04:08Z",
+      "url": "https://github.com/graphite-project/graphite-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "FilipePS/Traduzir-paginas-web",
+      "stars": 6089,
+      "language": "JavaScript",
+      "createdAt": "2020-02-15T16:54:52Z",
+      "pushedAt": "2026-10-29T19:17:11Z",
+      "url": "https://github.com/FilipePS/Traduzir-paginas-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "clash-verge-rev/clash-verge-rev",
+      "stars": 159767,
+      "language": "TypeScript",
+      "createdAt": "2023-11-21T18:24:03Z",
+      "pushedAt": "2026-11-21T13:06:06Z",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "tabler/tabler",
+      "stars": 42108,
+      "language": "TypeScript",
+      "createdAt": "2018-02-01T09:08:59Z",
+      "pushedAt": "2026-11-21T17:14:36Z",
+      "url": "https://github.com/tabler/tabler",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unsupported test command: \"turbo test\""
+      },
+      "decision": "rejected",
+      "reason": "unsupported test command: \"turbo test\""
+    },
+    {
+      "repo": "infinitered/ignite",
+      "stars": 19953,
+      "language": "TypeScript",
+      "createdAt": "2016-02-10T16:06:07Z",
+      "pushedAt": "2026-11-11T23:07:46Z",
+      "url": "https://github.com/infinitered/ignite",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "ts_jest_disable_ver_checker=true jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "ionic-team/ionicons",
+      "stars": 18260,
+      "language": "TypeScript",
+      "createdAt": "2013-10-10T14:34:18Z",
+      "pushedAt": "2026-11-19T20:47:07Z",
+      "url": "https://github.com/ionic-team/ionicons",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "run-s test.spec test.e2e",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 3,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 3 commits since 2026-08-01"
+    },
+    {
+      "repo": "algerkong/AlgerMusicPlayer",
+      "stars": 17785,
+      "language": "TypeScript",
+      "createdAt": "2023-10-27T15:52:55Z",
+      "pushedAt": "2026-11-20T15:34:46Z",
+      "url": "https://github.com/algerkong/AlgerMusicPlayer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 39,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 38,
+      "stages": {
+        "1_functions_with_block_body": 1455,
+        "2_named": 1056,
+        "3_nontrivial_5plus_lines_branch_or_loop": 637,
+        "4_post_cutoff": 102,
+        "5_no_ai_commit_trace": 102,
+        "6_has_doc_comment (scout: test coverage not checked)": 38
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\algerkong__AlgerMusicPlayer",
+      "config": "config.algerkong__AlgerMusicPlayer.json"
+    },
+    {
+      "repo": "thesysdev/openui",
+      "stars": 15390,
+      "language": "TypeScript",
+      "createdAt": "2024-12-02T10:40:06Z",
+      "pushedAt": "2026-11-21T13:45:22Z",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"pnpm -r run test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"pnpm -r run test\""
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "stars": 15356,
+      "language": "TypeScript",
+      "createdAt": "2020-06-19T18:34:03Z",
+      "pushedAt": "2026-11-18T18:50:52Z",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"playwright test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"playwright test\""
+    },
+    {
+      "repo": "Stremio/stremio-web",
+      "stars": 15212,
+      "language": "TypeScript",
+      "createdAt": "2018-06-04T12:45:05Z",
+      "pushedAt": "2026-11-20T13:51:24Z",
+      "url": "https://github.com/Stremio/stremio-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "google/brotli",
+      "stars": 15128,
+      "language": "TypeScript",
+      "createdAt": "2014-10-09T14:35:14Z",
+      "pushedAt": "2026-11-20T16:49:46Z",
+      "url": "https://github.com/google/brotli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "plait-board/drawnix",
+      "stars": 15100,
+      "language": "TypeScript",
+      "createdAt": "2024-06-04T14:49:58Z",
+      "pushedAt": "2026-09-08T03:15:08Z",
+      "url": "https://github.com/plait-board/drawnix",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unsupported test command: \"nx run-many -t=test\""
+      },
+      "decision": "rejected",
+      "reason": "unsupported test command: \"nx run-many -t=test\""
+    },
+    {
+      "repo": "konvajs/konva",
+      "stars": 15004,
+      "language": "TypeScript",
+      "createdAt": "2015-01-09T10:14:35Z",
+      "pushedAt": "2026-11-20T02:23:32Z",
+      "url": "https://github.com/konvajs/konva",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test:types && npm run test:browser && npm run test:node && npm run test:import",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 245,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 21,
+      "stages": {
+        "1_functions_with_block_body": 952,
+        "2_named": 823,
+        "3_nontrivial_5plus_lines_branch_or_loop": 412,
+        "4_post_cutoff": 36,
+        "5_no_ai_commit_trace": 36,
+        "6_has_doc_comment (scout: test coverage not checked)": 21
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\konvajs__konva",
+      "config": "config.konvajs__konva.json"
     }
   ],
   "summary": {
-    "accepted": 14,
-    "totalScoutFunctions": 1056,
-    "rejected": 543,
+    "accepted": 29,
+    "totalScoutFunctions": 1565,
+    "rejected": 836,
     "error": 3
   }
 }

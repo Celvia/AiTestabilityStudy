@@ -1,0 +1,38 @@
+{
+  "name": "konvajs__konva",
+  "set": "post-cutoff",
+  "repoDir": "./repos/konvajs__konva",
+  "runDir": "./runs/konvajs__konva",
+  "analyzerDir": "../JSTestabilityStudy",
+  "boundsFile": "../JSTestabilityStudy/outputs/outputs_v4/global_bounds.json",
+  "srcGlobs": [
+    "src/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"
+  ],
+  "testGlobs": [
+    "**/test/**/*",
+    "**/tests/**/*",
+    "**/__tests__/**/*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/fixtures/**/*"
+  ],
+  "testCommand": "npx mocha -r tsx --file ./test/node-napi-setup.ts --file ./test/setup.ts --extension ts --recursive ./test/unit/ --timeout 10000",
+  "affectedTestCommand": null,
+  "compileCommand": "npx tsc --noEmit -p tsconfig.json",
+  "coverageCommand": "npx --yes c8 --reporter=json --reports-dir=coverage --include \"src/**\" npx mocha -r tsx --file ./test/node-napi-setup.ts --file ./test/setup.ts --extension ts --recursive ./test/unit/ --timeout 10000",
+  "coverageFile": "coverage/coverage-final.json",
+  "cutoffDate": "2026-07-01",
+  "bufferDays": 31,
+  "sampleSize": 150,
+  "seed": 42,
+  "conditions": [
+    "baseline"
+  ],
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "maxTokens": 8000
+  },
+  "_todo": "Guessed from the \"mocha\" test runner. Before the full run: npm install && npm test in repos/konvajs__konva, then check testCommand / compileCommand / coverageCommand."
+}

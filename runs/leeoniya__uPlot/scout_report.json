@@ -1,0 +1,76 @@
+{
+  "repo": "leeoniya__uPlot",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 405,
+    "2_named": 333,
+    "3_nontrivial_5plus_lines_branch_or_loop": 214,
+    "4_post_cutoff": 71,
+    "5_no_ai_commit_trace": 71,
+    "6_has_doc_comment (scout: test coverage not checked)": 9
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 4,
+    "self_contained": 2,
+    "project": 3
+  },
+  "qualifyingBeforeTestFilter": 9,
+  "functions": [
+    {
+      "file": "src/h.js",
+      "name": "h",
+      "line": 5,
+      "context": "file"
+    },
+    {
+      "file": "src/keyed-list.js",
+      "name": "createKeyedList",
+      "line": 8,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/legend-dom-template.js",
+      "name": "createLegendTemplate",
+      "line": 38,
+      "context": "project"
+    },
+    {
+      "file": "src/legend-dom.js",
+      "name": "createLegend",
+      "line": 15,
+      "context": "project"
+    },
+    {
+      "file": "src/rangeY.js",
+      "name": "rangeY",
+      "line": 224,
+      "context": "project"
+    },
+    {
+      "file": "src/uPlot.js",
+      "name": "resetScaleSeries",
+      "line": 2721,
+      "context": "file"
+    },
+    {
+      "file": "src/utils.js",
+      "name": "fmtNumDec",
+      "line": 330,
+      "context": "file"
+    },
+    {
+      "file": "src/paths/disp.js",
+      "name": "cacheDisp",
+      "line": 18,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/paths/disp.js",
+      "name": "colorPaths",
+      "line": 64,
+      "context": "file"
+    }
+  ]
+}

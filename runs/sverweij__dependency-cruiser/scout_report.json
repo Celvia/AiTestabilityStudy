@@ -1,0 +1,131 @@
+{
+  "repo": "sverweij__dependency-cruiser",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1074,
+    "2_named": 982,
+    "3_nontrivial_5plus_lines_branch_or_loop": 417,
+    "4_post_cutoff": 23,
+    "5_no_ai_commit_trace": 23,
+    "6_has_doc_comment (scout: test coverage not checked)": 18
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 7,
+    "self_contained": 6,
+    "project": 4,
+    "library": 1
+  },
+  "qualifyingBeforeTestFilter": 18,
+  "functions": [
+    {
+      "file": "src/graph-utl/compare.mjs",
+      "name": "diffViolationArrays",
+      "line": 145,
+      "context": "file"
+    },
+    {
+      "file": "src/graph-utl/find-cycle-components.mjs",
+      "name": "findCycleComponents",
+      "line": 15,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/graph-utl/find-cycle-components.mjs",
+      "name": "closeComponent",
+      "line": 49,
+      "context": "file"
+    },
+    {
+      "file": "src/graph-utl/find-cycle-components.mjs",
+      "name": "followNextEdge",
+      "line": 74,
+      "context": "file"
+    },
+    {
+      "file": "src/graph-utl/find-cycle-components.mjs",
+      "name": "finishFrame",
+      "line": 96,
+      "context": "file"
+    },
+    {
+      "file": "src/graph-utl/find-cycle-components.mjs",
+      "name": "strongConnect",
+      "line": 113,
+      "context": "file"
+    },
+    {
+      "file": "src/report/baseline.mjs",
+      "name": "getBaseline",
+      "line": 18,
+      "context": "project"
+    },
+    {
+      "file": "src/report/error.mjs",
+      "name": "formatStaleBaselineMessage",
+      "line": 167,
+      "context": "file"
+    },
+    {
+      "file": "src/report/markdown.mjs",
+      "name": "staleBaselineDetails",
+      "line": 143,
+      "context": "project"
+    },
+    {
+      "file": "src/utl/find-all-files.mjs",
+      "name": "createIgnoreRulesBeforeDirectory",
+      "line": 106,
+      "context": "project"
+    },
+    {
+      "file": "src/utl/find-all-files.mjs",
+      "name": "fileShouldBeKept",
+      "line": 139,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utl/typescript-facade.mjs",
+      "name": "getCompilerOptionsNormalizer",
+      "line": 111,
+      "context": "library"
+    },
+    {
+      "file": "src/utl/typescript-facade.mjs",
+      "name": "getFacade",
+      "line": 214,
+      "context": "file"
+    },
+    {
+      "file": "src/analyze/summarize/index.mjs",
+      "name": "getAdvisedExitCode",
+      "line": 21,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/cli/init-config/build-config.mjs",
+      "name": "buildDetectImportsInAmbientModulesAttribute",
+      "line": 80,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/extract/tsc/extract-typescript-deps.mjs",
+      "name": "getModuleBlock",
+      "line": 64,
+      "context": "project"
+    },
+    {
+      "file": "src/main/options/normalize.mjs",
+      "name": "getReporterSection",
+      "line": 118,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/report/error-html/index.mjs",
+      "name": "constructStaleDiv",
+      "line": 169,
+      "context": "self_contained"
+    }
+  ]
+}

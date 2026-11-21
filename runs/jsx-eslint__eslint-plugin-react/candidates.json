@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "lib_rules_boolean-prop-naming.js_255_getWrapperPropsTypeArgument",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/boolean-prop-naming.js",
+  "fileHash": "028312948cf27897739a6366e8ace9addc02ff1c",
+  "name": "getWrapperPropsTypeArgument",
+  "line": 255,
+  "endLine": 269,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7765,
+  "fnEnd": 8433,
+  "bodyStart": 7808,
+  "bodyEnd": 8433,
+  "sigText": "function getWrapperPropsTypeArgument(node)",
+  "doc": "Gets the props type passed as a type argument to a `memo`/`forwardRef` wrapper, e.g. `forwardRef<Ref, Props>(...)`\n@param {ASTNode} node The component node, possibly a (nested) wrapper call\n@returns {ASTNode | undefined}",
+  "bodyText": "{\n      let current = node;\n      while (utils.isPragmaComponentWrapper(current) && current.arguments.length > 0) {\n        const callee = current.callee;\n        const index = WRAPPER_PROPS_TYPE_ARGUMENT_INDEX.get(\n          callee.type === 'MemberExpression' ? callee.property.name : callee.name\n        );\n        const typeArguments = propsUtil.getTypeArguments(current);\n        if (typeof index !== 'undefined' && typeArguments && typeArguments.params && typeArguments.params[index]) {\n          return typeArguments.params[index];\n        }\n        current = current.arguments[0];\n      }\n      return undefined;\n    }",
+  "metrics": {
+   "sloc": 15,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8776,
+   "er": 1,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792722779,
+   "maxTime": 1792722779,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_destructuring-assignment.js_107_getComponent",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/destructuring-assignment.js",
+  "fileHash": "31c9504543784744e1f9f2d00cbe15625c9ef97b",
+  "name": "getComponent",
+  "line": 107,
+  "endLine": 115,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3068,
+  "fnEnd": 3445,
+  "bodyStart": 3096,
+  "bodyEnd": 3445,
+  "sigText": "function getComponent(node)",
+  "doc": "Components wrapped in `memo`/`forwardRef` are registered under the wrapper call\n@param {ASTNode} node\n@returns {object | null} the component, if node is one",
+  "bodyText": "{\n      const component = components.get(node);\n      if (component) {\n        return component;\n      }\n      const wrapper = utils.getPragmaComponentWrapper(node);\n      // only the wrapped function itself, not e.g. `memo`'s comparator\n      return wrapper && utils.getWrappedComponentNode(wrapper) === node ? components.get(wrapper) : null;\n    }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9136,
+   "er": 1,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791709950,
+   "maxTime": 1791709950,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_destructuring-assignment.js_121_isForwardRefRenderFunction",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/destructuring-assignment.js",
+  "fileHash": "31c9504543784744e1f9f2d00cbe15625c9ef97b",
+  "name": "isForwardRefRenderFunction",
+  "line": 121,
+  "endLine": 128,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3642,
+  "fnEnd": 4013,
+  "bodyStart": 3684,
+  "bodyEnd": 4013,
+  "sigText": "function isForwardRefRenderFunction(node)",
+  "doc": "@param {ASTNode} node A function node\n@returns {boolean} whether node is the render function passed to `forwardRef`, whose second argument is a ref, not context",
+  "bodyText": "{\n      const parent = node.parent;\n      if (!parent || !parent.arguments || parent.arguments[0] !== node || !utils.isPragmaComponentWrapper(parent)) {\n        return false;\n      }\n      const callee = parent.callee;\n      return (callee.type === 'MemberExpression' ? callee.property.name : callee.name) === 'forwardRef';\n    }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 6,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9231,
+   "er": 1,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791709950,
+   "maxTime": 1791709950,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_forbid-dom-props.js_29_getStaticPropValue",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/forbid-dom-props.js",
+  "fileHash": "9bf6dea2599ab9996446c0b2002deb02494c8d23",
+  "name": "getStaticPropValue",
+  "line": 29,
+  "endLine": 47,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 951,
+  "fnEnd": 1525,
+  "bodyStart": 985,
+  "bodyEnd": 1525,
+  "sigText": "function getStaticPropValue(node)",
+  "doc": "Gets an attribute's value, when it is statically known: `true` when it has no value, a string, or a string,\nnumber, or boolean literal or expression-free template literal in braces\n@param {ASTNode} node The JSXAttribute\n@returns {string|null} The value as a string, or null if it is not statically known",
+  "bodyText": "{\n  const value = node.value;\n  if (!value) {\n    return 'true';\n  }\n  if (value.type === 'Literal') {\n    return String(value.value);\n  }\n  if (value.type === 'JSXExpressionContainer') {\n    const expression = value.expression;\n    if (expression.type === 'Literal' && /^(?:string|number|boolean)$/.test(typeof expression.value)) {\n      return String(expression.value);\n    }\n    if (expression.type === 'TemplateLiteral' && expression.expressions.length === 0) {\n      return expression.quasis[0].value.cooked;\n    }\n  }\n  return null;\n}",
+  "metrics": {
+   "sloc": 19,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8917,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792646896,
+   "maxTime": 1792646991,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_122_isExportedWithLiveBinding",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "isExportedWithLiveBinding",
+  "line": 122,
+  "endLine": 131,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3626,
+  "fnEnd": 4101,
+  "bodyStart": 3676,
+  "bodyEnd": 4101,
+  "sigText": "function isExportedWithLiveBinding(context, node)",
+  "doc": "A function declaration exported with a live binding (`export function`, `export default function`, `export { name }`)\ncan't be converted safely: a module that imports it in an import cycle can call it before this module's body runs,\nwhich only works because a function declaration is initialized before any code runs, and a variable is not.\n@param {object} context\n@param {ASTNode} node\n@returns {boolean}",
+  "bodyText": "{\n  if (node.type !== 'FunctionDeclaration' || !node.parent) {\n    return false;\n  }\n  if (node.parent.type === 'ExportNamedDeclaration' || node.parent.type === 'ExportDefaultDeclaration') {\n    return true;\n  }\n  const variable = node.id && getDeclaredVariables(context, node).find((v) => v.name === node.id.name);\n  return !!variable && variable.references.some((ref) => ref.identifier.parent.type === 'ExportSpecifier');\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9129,
+   "er": 1,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792712022,
+   "maxTime": 1792712584,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_138_isStaticClassCode",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "isStaticClassCode",
+  "line": 138,
+  "endLine": 151,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4270,
+  "fnEnd": 4877,
+  "bodyStart": 4304,
+  "bodyEnd": 4877,
+  "sigText": "function isStaticClassCode(scope)",
+  "doc": "Whether a scope is a static class field's initializer or a static block, which run when the class is defined\n@param {object} scope\n@returns {boolean}",
+  "bodyText": "{\n  if (scope.type === 'class-static-block') {\n    return true;\n  }\n  const block = scope.block;\n  const field = block.parent;\n  const isStaticFieldValue = !!field\n    && (field.type === 'PropertyDefinition' || field.type === 'ClassProperty')\n    && field.value === block\n    && !!field.static;\n  // some parsers model a field's initializer as a function scope; a function value has its own scope below that\n  return isStaticFieldValue\n    && (scope.type === 'class-field-initializer' || (block.type !== 'FunctionExpression' && block.type !== 'ArrowFunctionExpression'));\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 9,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8866,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.4286,
+   "BC_score": 8,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792712584,
+   "maxTime": 1792712584,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_159_getRunningScope",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "getRunningScope",
+  "line": 159,
+  "endLine": 165,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5105,
+  "fnEnd": 5281,
+  "bodyStart": 5137,
+  "bodyEnd": 5281,
+  "sigText": "function getRunningScope(scope)",
+  "doc": "Finds the scope whose code runs when the given scope's code does: its variable scope,\nexcept that static class fields and static blocks run when the class is defined\n@param {object} scope\n@returns {object}",
+  "bodyText": "{\n  let current = scope.variableScope;\n  while (isStaticClassCode(current)) {\n    current = current.upper.variableScope;\n  }\n  return current;\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9481,
+   "er": 1,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792712584,
+   "maxTime": 1792712584,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_172_getInstanceFieldValue",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "getInstanceFieldValue",
+  "line": 172,
+  "endLine": 188,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5454,
+  "fnEnd": 5998,
+  "bodyStart": 5491,
+  "bodyEnd": 5998,
+  "sigText": "function getInstanceFieldValue(node)",
+  "doc": "Finds the instance class field whose initializer contains a node, outside of any function\n@param {ASTNode} node\n@returns {ASTNode | null} the initializer",
+  "bodyText": "{\n  let child = node;\n  for (let parent = node.parent; parent; child = parent, parent = parent.parent) {\n    if (\n      parent.type === 'FunctionDeclaration'\n      || parent.type === 'FunctionExpression'\n      || parent.type === 'ArrowFunctionExpression'\n      || parent.type === 'StaticBlock'\n    ) {\n      return null;\n    }\n    if ((parent.type === 'PropertyDefinition' || parent.type === 'ClassProperty') && parent.value === child) {\n      return parent.static ? null : child;\n    }\n  }\n  return null;\n}",
+  "metrics": {
+   "sloc": 17,
+   "cc": 10,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8713,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3214,
+   "BC_score": 9.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792725608,
+   "maxTime": 1792725608,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_197_getOutermostFunction",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "getOutermostFunction",
+  "line": 197,
+  "endLine": 207,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6287,
+  "fnEnd": 6770,
+  "bodyStart": 6351,
+  "bodyEnd": 6770,
+  "sigText": "function getOutermostFunction(identifier, scope, variableScope)",
+  "doc": "Finds the outermost function that contains a use, within the given variable scope\n@param {ASTNode} identifier the use\n@param {object} scope the scope of the use\n@param {object} variableScope\n@returns {ASTNode | null} null if the use is directly in `variableScope`",
+  "bodyText": "{\n  let current = getRunningScope(scope);\n  while (current !== variableScope && current.upper && getRunningScope(current.upper) !== variableScope) {\n    current = getRunningScope(current.upper);\n  }\n  if (current !== variableScope) {\n    return current.block;\n  }\n  // some scope managers have no scope for class field initializers, which run when the class is instantiated\n  return getInstanceFieldValue(identifier);\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 5,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9192,
+   "er": 1,
+   "C_norm": 0.9556,
+   "C_score": 2.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792712584,
+   "maxTime": 1792725608,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_220_isUsedBeforeDeclaration",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "isUsedBeforeDeclaration",
+  "line": 220,
+  "endLine": 237,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 7374,
+  "fnEnd": 8183,
+  "bodyStart": 7431,
+  "bodyEnd": 8183,
+  "sigText": "function isUsedBeforeDeclaration(context, node, jsxUses)",
+  "doc": "A function declaration is hoisted, but a `const` is not (and a `var` is `undefined` until assigned).\nConverting a declaration that is used earlier in the source would break that use,\nwhen it runs before the declaration: in the same function body, or at the top level.\nA use inside a nested function only runs when that function is called, which is usually later.\n@param {object} context\n@param {ASTNode} node\n@param {Array<{ identifier: ASTNode, scope: object }>} jsxUses\n  JSX element names, since eslint-scope does not create references for them\n@returns {boolean}",
+  "bodyText": "{\n  if (node.type !== 'FunctionDeclaration' || !node.id) {\n    return false;\n  }\n  const variable = getDeclaredVariables(context, node).find((v) => v.name === node.id.name);\n  if (!variable) {\n    return false;\n  }\n\n  const isEagerUseBefore = (identifier, scope) => identifier.range[0] < node.range[0]\n    && !getOutermostFunction(identifier, scope, variable.scope.variableScope);\n\n  // `export { name }` doesn't read the binding; see `isExportedWithLiveBinding`\n  return variable.references.some((ref) => ref.identifier.parent.type !== 'ExportSpecifier'\n    && isEagerUseBefore(ref.identifier, ref.from))\n    || jsxUses.some((use) => isEagerUseBefore(use.identifier, use.scope)\n      && resolveVariable(use.scope, use.identifier.name) === variable);\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 8,
+   "params": 3
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8986,
+   "er": 1,
+   "C_norm": 0.9667,
+   "C_score": 2.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792167619,
+   "maxTime": 1792725608,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_259_getBinding",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "getBinding",
+  "line": 259,
+  "endLine": 277,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 9202,
+  "fnEnd": 10082,
+  "bodyStart": 9226,
+  "bodyEnd": 10082,
+  "sigText": "function getBinding(fn)",
+  "doc": "Finds the declaration whose variable some code can only run through: `const f = () => {}`,\nor a method, or a field's function or instance initializer, of a class that is declared or assigned to a variable\n@param {ASTNode} fn a function, or a class field's initializer\n@returns {ASTNode | null} a VariableDeclarator or ClassDeclaration",
+  "bodyText": "{\n  const parent = fn.parent;\n  const isFunction = fn.type === 'FunctionExpression' || fn.type === 'ArrowFunctionExpression';\n  if (parent.type === 'VariableDeclarator') {\n    return isFunction && parent.init === fn && parent.id.type === 'Identifier' ? parent : null;\n  }\n  const isClassField = (parent.type === 'PropertyDefinition' || parent.type === 'ClassProperty') && parent.value === fn;\n  if (!(isFunction && parent.type === 'MethodDefinition') && !(isClassField && (isFunction || !parent.static))) {\n    return null;\n  }\n  const classNode = parent.parent.parent;\n  if (classNode.type === 'ClassDeclaration') {\n    return classNode.id ? classNode : null;\n  }\n  const declarator = classNode.parent;\n  return declarator.type === 'VariableDeclarator' && declarator.init === classNode && declarator.id.type === 'Identifier'\n    ? declarator\n    : null;\n}",
+  "metrics": {
+   "sloc": 19,
+   "cc": 18,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8254,
+   "er": 1,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 17,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792712584,
+   "maxTime": 1792712584,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_288_mayRunBefore",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "mayRunBefore",
+  "line": 288,
+  "endLine": 317,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 10388,
+  "fnEnd": 11548,
+  "bodyStart": 10451,
+  "bodyEnd": 11548,
+  "sigText": "function mayRunBefore(context, fn, position, jsxUses, visited)",
+  "doc": "Whether a function may be called before the code at `position` runs\n@param {object} context\n@param {ASTNode} fn\n@param {number} position\n@param {Array<{ identifier: ASTNode, scope: object }>} jsxUses\n@param {Set<ASTNode>} visited functions already checked\n@returns {boolean}",
+  "bodyText": "{\n  if (visited.has(fn)) {\n    return false;\n  }\n  visited.add(fn);\n  // the variable that the function is called through\n  let variable;\n  if (fn.type === 'FunctionDeclaration') {\n    // a function declaration can be called from anywhere, since it is hoisted\n    if (!fn.id || isExportedWithLiveBinding(context, fn)) {\n      return true;\n    }\n    variable = getDeclaredVariables(context, fn).find((v) => v.name === fn.id.name);\n  } else {\n    // any other function only exists once the code that creates it has run\n    if (fn.range[0] > position) {\n      return false;\n    }\n    const binding = getBinding(fn);\n    if (!binding) {\n      // e.g. a callback, which may be called right away\n      return true;\n    }\n    variable = getDeclaredVariables(context, binding).find((v) => v.name === binding.id.name);\n  }\n  return !variable || getUses(variable, jsxUses).some((use) => {\n    const outer = getOutermostFunction(use.identifier, use.scope, variable.scope.variableScope);\n    return outer ? mayRunBefore(context, outer, position, jsxUses, visited) : use.identifier.range[0] < position;\n  });\n}",
+  "metrics": {
+   "sloc": 26,
+   "cc": 9,
+   "params": 5
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 6,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8544,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 4.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3929,
+   "BC_score": 8.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792712584,
+   "maxTime": 1792725608,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_function-component-definition.js_327_mayBeUsedEarlyFromFunction",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/function-component-definition.js",
+  "fileHash": "8d3c1aa4243b68648ec55e8604212990f323f54b",
+  "name": "mayBeUsedEarlyFromFunction",
+  "line": 327,
+  "endLine": 340,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 11880,
+  "fnEnd": 12422,
+  "bodyStart": 11940,
+  "bodyEnd": 12422,
+  "sigText": "function mayBeUsedEarlyFromFunction(context, node, jsxUses)",
+  "doc": "Whether a function declaration may be used, from within another function, before its declaration runs.\nUses directly in its own scope are covered by `isUsedBeforeDeclaration`.\n@param {object} context\n@param {ASTNode} node\n@param {Array<{ identifier: ASTNode, scope: object }>} jsxUses\n@returns {boolean}",
+  "bodyText": "{\n  if (node.type !== 'FunctionDeclaration' || !node.id) {\n    return false;\n  }\n  const variable = getDeclaredVariables(context, node).find((v) => v.name === node.id.name);\n  if (!variable) {\n    return false;\n  }\n  const visited = new Set([node]);\n  return getUses(variable, jsxUses).some((use) => {\n    const fn = getOutermostFunction(use.identifier, use.scope, variable.scope.variableScope);\n    return !!fn && mayRunBefore(context, fn, node.range[0], jsxUses, visited);\n  });\n}",
+  "metrics": {
+   "sloc": 14,
+   "cc": 5,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9192,
+   "er": 1,
+   "C_norm": 0.9556,
+   "C_score": 2.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792167619,
+   "maxTime": 1792725608,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_no-arrow-function-lifecycle.js_24_getSignatureText",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/no-arrow-function-lifecycle.js",
+  "fileHash": "9c3f23ef0cc7a39fc71d2223f7d06a60f251e84a",
+  "name": "getSignatureText",
+  "line": 24,
+  "endLine": 32,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 793,
+  "fnEnd": 1220,
+  "bodyStart": 834,
+  "bodyEnd": 1220,
+  "sigText": "function getSignatureText(context, node)",
+  "doc": "the arrow function's type parameters, parameters, and return type, as written",
+  "bodyText": "{\n  const fn = node.value;\n  const params = fn.params.length > 0\n    ? getText(context).slice(fn.params[0].range[0], fn.params[fn.params.length - 1].range[1])\n    : '';\n  const typeParameters = fn.typeParameters ? getText(context, fn.typeParameters) : '';\n  const returnType = fn.returnType ? getText(context, fn.returnType) : '';\n  return `${typeParameters}(${params})${returnType}`;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9235,
+   "er": 1,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792615990,
+   "maxTime": 1792615990,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_no-arrow-function-lifecycle.js_60_getReturnBlockText",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/no-arrow-function-lifecycle.js",
+  "fileHash": "9c3f23ef0cc7a39fc71d2223f7d06a60f251e84a",
+  "name": "getReturnBlockText",
+  "line": 60,
+  "endLine": 74,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2182,
+  "fnEnd": 3112,
+  "bodyStart": 2261,
+  "bodyEnd": 3112,
+  "sigText": "function getReturnBlockText(context, node, previousComment, body, nextComment)",
+  "doc": "Build the `{ return ...; }` block that replaces an arrow function's expression body\n@param {Object} context The rule context\n@param {ASTNode} node The property whose value is the arrow function\n@param {Array} previousComment The comments before the body\n@param {ASTNode} body The expression body\n@param {Array} nextComment The comments after the body\n@returns {string} The block's text",
+  "bodyText": "{\n  const indent = /^\\s*/.exec(getSourceCode(context).lines[node.loc.start.line - 1])[0];\n  const commentsText = (comments) => comments.map((x) => getText(context, x)).join('');\n  const bodyText = getText(context, body);\n\n  // a line break between `return` and its expression would return `undefined`, so such comments go before it\n  const before = previousComment.some((x) => endsLine(context, x))\n    ? `{ ${previousComment.map((x) => `${getText(context, x)}${x.type === 'Line' ? `\\n${indent}` : ' '}`).join('')}return ${bodyText}`\n    : `{ return ${commentsText(previousComment)}${bodyText}`;\n\n  // a line comment would comment out the rest of the line, so end it with a line break\n  return nextComment.some((x) => endsLine(context, x))\n    ? `${before}; ${commentsText(nextComment)}\\n${indent}}`\n    : `${before}${commentsText(nextComment)}; }`;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 4,
+   "params": 5
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 6,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.919,
+   "er": 1,
+   "C_norm": 1,
+   "C_score": 4.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792615720,
+   "maxTime": 1792615720,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_rules_no-arrow-function-lifecycle.js_83_getHeadCommentsText",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/rules/no-arrow-function-lifecycle.js",
+  "fileHash": "9c3f23ef0cc7a39fc71d2223f7d06a60f251e84a",
+  "name": "getHeadCommentsText",
+  "line": 83,
+  "endLine": 95,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3475,
+  "fnEnd": 4223,
+  "bodyStart": 3530,
+  "bodyEnd": 4223,
+  "sigText": "function getHeadCommentsText(context, node, headRange)",
+  "doc": "The comments in the replaced head (e.g. between `=>` and the body), other than those kept by the signature text\n@param {Object} context The rule context\n@param {ASTNode} node The property whose value is the arrow function\n@param {Array} headRange The range being replaced\n@returns {string} The comments' text, to follow the new signature",
+  "bodyText": "{\n  const fn = node.value;\n  const kept = [fn.typeParameters, fn.returnType].filter(Boolean).map((x) => x.range);\n  if (fn.params.length > 0) {\n    kept.push([fn.params[0].range[0], fn.params[fn.params.length - 1].range[1]]);\n  }\n  const indent = /^\\s*/.exec(getSourceCode(context).lines[node.loc.start.line - 1])[0];\n  return getSourceCode(context).getAllComments()\n    .filter((comment) => comment.range[0] >= headRange[0] && comment.range[1] <= headRange[1])\n    .filter((comment) => !kept.some((range) => comment.range[0] >= range[0] && comment.range[1] <= range[1]))\n    .map((comment) => `${getText(context, comment)}${endsLine(context, comment) ? `\\n${indent}` : ' '}`)\n    .join('');\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 5,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9192,
+   "er": 1,
+   "C_norm": 0.9556,
+   "C_score": 2.6,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792615720,
+   "maxTime": 1792616080,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_util_Components.js_435_getWrappedComponentNode",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/util/Components.js",
+  "fileHash": "cabec4a0041961f57ece08f139f01c8a23f2a03d",
+  "name": "getWrappedComponentNode",
+  "line": 435,
+  "endLine": 441,
+  "kind": "ObjectMethod",
+  "isAsync": false,
+  "fnStart": 12951,
+  "fnEnd": 13195,
+  "bodyStart": 12981,
+  "bodyEnd": 13195,
+  "sigText": "getWrappedComponentNode(node)",
+  "doc": "Get the node wrapped by `memo`/`forwardRef` calls (possibly nested), e.g. the function in\n`React.memo(React.forwardRef((props, ref) => ...))`\n@param {ASTNode} node The node to unwrap\n@returns {ASTNode} The wrapped node, or the node itself if it is not a wrapper call",
+  "bodyText": "{\n      let currentNode = node;\n      while (this.isPragmaComponentWrapper(currentNode) && currentNode.arguments.length > 0) {\n        currentNode = currentNode.arguments[0];\n      }\n      return currentNode;\n    }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9478,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791698207,
+   "maxTime": 1791698207,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_util_propTypes.js_595_getQualifiedNameParts",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/util/propTypes.js",
+  "fileHash": "0075db5ba4d5835bbc941b24210ddaf9d5a36520",
+  "name": "getQualifiedNameParts",
+  "line": 595,
+  "endLine": 604,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 20049,
+  "fnEnd": 20372,
+  "bodyStart": 20086,
+  "bodyEnd": 20372,
+  "sigText": "function getQualifiedNameParts(node)",
+  "doc": "Returns the identifier names of a qualified type name, e.g. `A.B.Props` => ['A', 'B', 'Props']\n@param {ASTNode} node\n@return {string[]|undefined} undefined if a part is not a plain identifier",
+  "bodyText": "{\n    if (node.type === 'Identifier') {\n      return [node.name];\n    }\n    if (node.type === 'TSQualifiedName' && node.right.type === 'Identifier') {\n      const left = getQualifiedNameParts(node.left);\n      return left && left.concat(node.right.name);\n    }\n    return undefined;\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9333,
+   "er": 0,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792088956,
+   "maxTime": 1792088956,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_util_propTypes.js_612_getNamespaceMembers",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/util/propTypes.js",
+  "fileHash": "0075db5ba4d5835bbc941b24210ddaf9d5a36520",
+  "name": "getNamespaceMembers",
+  "line": 612,
+  "endLine": 629,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 20581,
+  "fnEnd": 21511,
+  "bodyStart": 20628,
+  "bodyEnd": 21511,
+  "sigText": "function getNamespaceMembers(statements, name)",
+  "doc": "Returns the statements of the `namespace` declarations with the given name, declared in `statements`.\n@param {ASTNode[]} statements\n@param {string} name\n@return {ASTNode[]}",
+  "bodyText": "{\n    return flatMap(statements, (item) => {\n      const declaration = item.type === 'ExportNamedDeclaration' && item.declaration ? item.declaration : item;\n      if (declaration.type !== 'TSModuleDeclaration' || !declaration.body) {\n        return [];\n      }\n      const names = declaration.namespaceNames || (declaration.id && getQualifiedNameParts(declaration.id));\n      if (!names || names[0] !== name) {\n        return [];\n      }\n      if (names.length > 1) {\n        // newer parsers represent `namespace A.B {}` as one declaration named `A.B`\n        return [{ type: 'TSModuleDeclaration', namespaceNames: names.slice(1), body: declaration.body }];\n      }\n      // older parsers represent `namespace A.B {}` as `namespace A`, whose body is `namespace B`\n      return declaration.body.type === 'TSModuleDeclaration' ? [declaration.body] : declaration.body.body;\n    });\n  }",
+  "metrics": {
+   "sloc": 16,
+   "cc": 11,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.878,
+   "er": 0,
+   "C_norm": 0.9778,
+   "C_score": 2.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.2857,
+   "BC_score": 10,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792088956,
+   "maxTime": 1792088956,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_util_propTypes.js_637_resolveNamespace",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/util/propTypes.js",
+  "fileHash": "0075db5ba4d5835bbc941b24210ddaf9d5a36520",
+  "name": "resolveNamespace",
+  "line": 637,
+  "endLine": 647,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 21865,
+  "fnEnd": 22409,
+  "bodyStart": 21905,
+  "bodyEnd": 22409,
+  "sigText": "function resolveNamespace(scopes, path)",
+  "doc": "Resolves a namespace path, like `['A', 'B']` for `A.B.Props`, against a list of scopes.\n@param {Array<ASTNode[]>} scopes the statements of each enclosing scope, innermost first\n@param {string[]} path\n@return {Array<ASTNode[]>} the scopes inside the namespace, innermost first; empty if it is not declared in this file",
+  "bodyText": "{\n    // like a type name, the first name refers to the innermost namespace with that name\n    const index = scopes.findIndex((statements) => getNamespaceMembers(statements, path[0]).length > 0);\n    if (index === -1) {\n      return [];\n    }\n    return path.reduce((namespaceScopes, name) => {\n      const members = namespaceScopes.length > 0 ? getNamespaceMembers(namespaceScopes[0], name) : [];\n      return members.length > 0 ? [members].concat(namespaceScopes) : [];\n    }, scopes.slice(index));\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9494,
+   "er": 0,
+   "C_norm": 0.9778,
+   "C_score": 2.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792088956,
+   "maxTime": 1792088956,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "lib_util_usedPropTypes.js_96_isParamOfInlineCallback",
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "set": "post-cutoff",
+  "file": "lib/util/usedPropTypes.js",
+  "fileHash": "ab1b28e684e087f9260f8f3ca07f9ed02d4d3900",
+  "name": "isParamOfInlineCallback",
+  "line": 96,
+  "endLine": 132,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3477,
+  "fnEnd": 4476,
+  "bodyStart": 3538,
+  "bodyEnd": 4476,
+  "sigText": "function isParamOfInlineCallback(context, node, name, utils)",
+  "doc": "Checks if the given name, resolved from the node's scope, is the parameter of an\ninline callback: a function that is not itself a component and is passed directly\nas a call argument or a JSX attribute value. Such a parameter receives whatever\nthe callee passes and is never the component's props, whatever it is named.\n@param {Context} context\n@param {ASTNode} node The AST node the name is used in.\n@param {string} name The variable name to resolve.\n@param {Object} utils\n@returns {boolean} True if the name is an inline callback's own parameter.",
+  "bodyText": "{\n  if (typeof name !== 'string') {\n    return false;\n  }\n  const variable = resolveVariable(getScope(context, node), name);\n  if (!variable || variable.defs.length === 0) {\n    return false;\n  }\n  const def = variable.defs[variable.defs.length - 1];\n  if (def.type !== 'Parameter') {\n    return false;\n  }\n  const fn = def.node;\n  if (utils.getStatelessComponent(fn)) {\n    return false;\n  }\n  let child = fn;\n  let parent = fn.parent;\n  while (\n    parent && (\n      parent.type === 'ObjectExpression'\n      || parent.type === 'ArrayExpression'\n      || parent.type === 'JSXExpressionContainer'\n      || (parent.type === 'Property' && parent.value === child)\n    )\n  ) {\n    child = parent;\n    parent = parent.parent;\n  }\n  if (!parent) {\n    return false;\n  }\n  if (astUtil.isCallExpression(parent) || parent.type === 'NewExpression') {\n    return parent.arguments.indexOf(child) !== -1;\n  }\n  return parent.type === 'JSXAttribute';\n}",
+  "metrics": {
+   "sloc": 37,
+   "cc": 15,
+   "params": 4
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.8319,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 14,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1786729799,
+   "maxTime": 1786729799,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ }
+]

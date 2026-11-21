@@ -1,0 +1,26 @@
+{
+  "repo": "cryptpad__cryptpad",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 2675,
+    "2_named": 1233,
+    "3_nontrivial_5plus_lines_branch_or_loop": 803,
+    "4_post_cutoff": 1,
+    "5_no_ai_commit_trace": 1,
+    "6_has_doc_comment (scout: test coverage not checked)": 1
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 1
+  },
+  "qualifyingBeforeTestFilter": 1,
+  "functions": [
+    {
+      "file": "src/worker/async-store.js",
+      "name": "getPadTeams",
+      "line": 1358,
+      "context": "file"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "repo": "chaijs__chai",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 285,
+    "2_named": 229,
+    "3_nontrivial_5plus_lines_branch_or_loop": 81
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {},
+  "qualifyingBeforeTestFilter": 0,
+  "functions": []
+}

@@ -1,0 +1,125 @@
+{
+  "repo": "sindresorhus__np",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 184,
+    "2_named": 156,
+    "3_nontrivial_5plus_lines_branch_or_loop": 110,
+    "4_post_cutoff": 20,
+    "5_no_ai_commit_trace": 20,
+    "6_has_doc_comment (scout: test coverage not checked)": 17
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "library": 2,
+    "project": 6,
+    "self_contained": 1,
+    "file": 8
+  },
+  "qualifyingBeforeTestFilter": 17,
+  "functions": [
+    {
+      "file": "source/breaking-changes.js",
+      "name": "findNewBreakingChangelogEntry",
+      "line": 22,
+      "context": "library"
+    },
+    {
+      "file": "source/breaking-changes.js",
+      "name": "getChangelogBreakingChanges",
+      "line": 76,
+      "context": "project"
+    },
+    {
+      "file": "source/breaking-changes.js",
+      "name": "getPotentialBreakingChanges",
+      "line": 110,
+      "context": "project"
+    },
+    {
+      "file": "source/cli-implementation.js",
+      "name": "prepareReleaseBranch",
+      "line": 165,
+      "context": "project"
+    },
+    {
+      "file": "source/cli-implementation.js",
+      "name": "warmUpPublishLookups",
+      "line": 244,
+      "context": "project"
+    },
+    {
+      "file": "source/npm/handle-npm-error.js",
+      "name": "getBrowserAuthentication",
+      "line": 15,
+      "context": "self_contained"
+    },
+    {
+      "file": "source/npm/handle-npm-error.js",
+      "name": "authenticateInBrowser",
+      "line": 29,
+      "context": "library"
+    },
+    {
+      "file": "source/npm/handle-npm-error.js",
+      "name": "getBrowserAuthenticationHint",
+      "line": 80,
+      "context": "project"
+    },
+    {
+      "file": "source/task-list/index.js",
+      "name": "withTerminal",
+      "line": 107,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/index.js",
+      "name": "withTerminal",
+      "line": 263,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/index.js",
+      "name": "run",
+      "line": 348,
+      "context": "project"
+    },
+    {
+      "file": "source/task-list/renderers.js",
+      "name": "getDetail",
+      "line": 58,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/renderers.js",
+      "name": "renderTasks",
+      "line": 85,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/renderers.js",
+      "name": "defaultRenderer",
+      "line": 117,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/renderers.js",
+      "name": "formatEvent",
+      "line": 184,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/renderers.js",
+      "name": "verboseRenderer",
+      "line": 221,
+      "context": "file"
+    },
+    {
+      "file": "source/task-list/renderers.js",
+      "name": "createRenderer",
+      "line": 260,
+      "context": "file"
+    }
+  ]
+}

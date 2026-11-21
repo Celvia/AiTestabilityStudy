@@ -1,16 +1,22 @@
 #!/usr/bin/env node
 'use strict';
-// Choose the functions to study
+// Step 2: filter a repo's functions down to the study candidates.
 //
+// usage:
 //   node select.js <config.json>           full selection (runs the project's tests + coverage first)
 //   node select.js <config.json> --scout   QUICK feasibility count: no tests, no coverage, no analyzer.
 //                                          Use this first to see if a project has enough new, human-written functions.
 //
-// Filters, in order (each one is counted in the report, so you can see where functions drop out):
-//   1 block body -> 2 named -> 3 non-trivial (>= minSloc lines AND a branch or loop)
-//   -> 4 post-cutoff (every line newer than cutoff + buffer, by git blame)  [or, for the pre-2021 set, every line older than beforeDate]
-//   -> 5 no AI-authored commit (4 traces from Liu et al.: bot account, AI email, AI author name, Co-authored-by AI)
-//   -> 6 executed by a passing test (coverage) -> 7 has a doc comment -> 8 (optional) reachable
+// Filters, in order:
+//  1 block body 
+//  2 named 
+//  3 non-trivial (>= minSloc lines AND a branch or loop)
+//  4 post-cutoff (every line newer than cutoff + buffer, by git blame)  [or, for the pre-2021 set, every line older than beforeDate]
+//  5 no AI-authored commit (4 traces from Liu et al.: bot account, AI email, AI author name, Co-authored-by AI)
+//  6 executed by a passing test (coverage) 
+//  7 has a doc comment 
+//  8 (optional) reachable
+
 const fs = require('fs');
 const path = require('path');
 const fg = require('fast-glob');
@@ -33,7 +39,7 @@ function main() {
     console.warn('WARNING: the repo has uncommitted changes to tracked files. Commit or stash them first.');
   }
 
-  // Coverage tells us which functions the existing tests execute (skipped in scout mode).
+  // Coverage maps each file to executed
   const covered = new Map(); // relFile -> Set of start lines of executed functions
   if (!scout) {
     console.log('Running coverage command (this also checks that the original tests pass)...');
@@ -42,18 +48,18 @@ function main() {
       console.error(cov.out.slice(-3000));
       throw new Error('The original test suite / coverage run failed. Fix this before continuing.');
     }
-    // The ORIGINAL tests must pass every time, otherwise a "fail" later could be noise.
+    // The original tests must pass every time, otherwise a "fail" later could be noise.
     for (let i = 0; i < cfg.flakyChecks; i++) {
       const again = C.sh(cfg.testCommand, { cwd: cfg.repoDir, timeout: cfg.testTimeoutSec * 1000 });
       if (again.code !== 0) throw new Error(`Original test suite failed on repeat run ${i + 1}: the suite is flaky. Fix it or drop this repo.`);
     }
     const covJson = JSON.parse(fs.readFileSync(path.join(cfg.repoDir, cfg.coverageFile), 'utf8'));
     for (const [absFile, fc] of Object.entries(covJson)) {
-      // Coverage files use full OS paths (C:\...\src\x.ts on Windows); normalize to "src/x.ts" like fast-glob.
+      // Normalize absolute coverage paths to repo-relative POSIX paths.      
       const rel = path.relative(path.resolve(cfg.repoDir), path.resolve(absFile)).split(path.sep).join('/').replace(/\\/g, '/');
       const set = covered.get(rel) || new Set();
       if (cfg.coverageBy === 'statements') {
-      // Some c8 + TypeScript setups (e.g. tsx) leave arrow functions out of fnMap; statements are still mapped.
+      // Some c8 + TS setups omit arrow functions from fnMap, so use statement lines instead.
       for (const [k, info] of Object.entries(fc.statementMap || {})) if ((fc.s[k] || 0) > 0) set.add(info.start.line);
       } else {
         for (const [k, info] of Object.entries(fc.fnMap || {})) {
@@ -103,7 +109,7 @@ function main() {
       bump('3_nontrivial_5plus_lines_branch_or_loop');
       if (changedSince && !changedSince.has(rel)) continue; // file untouched since the cutoff
       if (before === null) {
-        // fast pre-check without -C (dates can only get OLDER with -C -C, never newer)
+        // fast pre-check without -C (dates can only get older with -C -C, never newer)
         const q = C.blameInfo(cfg.repoDir, rel, fn.line, fn.endLine, false);
         if (!q || !q.times.length || q.times.filter((x) => x >= cutoff).length / q.times.length < cfg.postCutoffShare) continue;
       }
@@ -121,7 +127,7 @@ function main() {
       bump('5_no_ai_commit_trace');
       if (!scout) {
         const cs = covered.get(rel);
-        // 'statements': executed if a statement INSIDE the body ran (not the declaration on the first line).
+        // 'statements': executed if a statement inside the body ran (not the declaration on the first line).
         const ran = cfg.coverageBy === 'statements'
           ? !!cs && [...cs].some((l) => l > fn.line && l < fn.endLine)
           : !!cs && cs.has(fn.line);

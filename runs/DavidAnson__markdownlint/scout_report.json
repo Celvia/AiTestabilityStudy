@@ -1,0 +1,16 @@
+{
+  "repo": "DavidAnson__markdownlint",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 155,
+    "2_named": 132,
+    "3_nontrivial_5plus_lines_branch_or_loop": 106,
+    "4_post_cutoff": 2,
+    "5_no_ai_commit_trace": 2
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {},
+  "qualifyingBeforeTestFilter": 0,
+  "functions": []
+}

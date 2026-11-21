@@ -1,0 +1,350 @@
+[
+ {
+  "id": "src_i18next.js_31_configuredLanguageCodes",
+  "repo": "i18next__i18next",
+  "set": "post-cutoff",
+  "file": "src/i18next.js",
+  "fileHash": "e3254f2952f376c87487bd4c8599b5c871393ab2",
+  "name": "configuredLanguageCodes",
+  "line": 31,
+  "endLine": 43,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1587,
+  "fnEnd": 2115,
+  "bodyStart": 1600,
+  "bodyEnd": 2115,
+  "sigText": "const configuredLanguageCodes = (options) =>",
+  "doc": "The language codes the user configured at init() (supportedLngs, a fallbackLng that is not a function,\npreload, the languages in resources): changeLanguage() and loadLanguages() take them whatever their shape.\nTaken from the options as passed, so neither loadLanguages() (it extends preload) nor added resources, nor\na fallbackLng function that returns the code it gets, can make an outside code count as configured.",
+  "bodyText": "{\n  const codes = [].concat(options.supportedLngs || [], options.preload || []);\n  codes.push(...Object.keys(options.resources || {}));\n  const fallbackLng = options.fallbackLng;\n  if (isString(fallbackLng) || Array.isArray(fallbackLng)) codes.push(...[].concat(fallbackLng));\n  else if (fallbackLng && typeof fallbackLng === 'object') {\n    Object.keys(fallbackLng).forEach((code) => {\n      if (code !== 'default') codes.push(code);\n      codes.push(...[].concat(fallbackLng[code]));\n    });\n  }\n  return codes;\n}",
+  "metrics": {
+   "sloc": 13,
+   "cc": 9,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8521,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3571,
+   "BC_score": 9,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1794042209,
+   "maxTime": 1794042209,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_i18next.js_47_isRefusedLanguageCode",
+  "repo": "i18next__i18next",
+  "set": "post-cutoff",
+  "file": "src/i18next.js",
+  "fileHash": "e3254f2952f376c87487bd4c8599b5c871393ab2",
+  "name": "isRefusedLanguageCode",
+  "line": 47,
+  "endLine": 55,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 2368,
+  "fnEnd": 2837,
+  "bodyStart": 2384,
+  "bodyEnd": 2837,
+  "sigText": "const isRefusedLanguageCode = (i18n, code) =>",
+  "doc": "A code from lng, changeLanguage(), a detector or loadLanguages() with another shape than isSafeLanguageCode()\nallows is refused unless it is configured: apps put the language into <html lang>, URLs and file paths.",
+  "bodyText": "{\n  if (!isString(code) || isSafeLanguageCode(code) || i18n.configuredLngs?.has(code)) return false;\n  i18n.logger.once(\n    `lng:${code}`,\n    'warn',\n    `refused the language code '${code.slice(0, 64)}' from lng, changeLanguage(), the language detector or loadLanguages(): it is not configured and has other characters than letters, digits, '-', '_', '@' and '.' (or '..', or more than 128). List it in supportedLngs to use it`,\n  );\n  return true;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7978,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 0.25,
+   "EC_score": 1.5,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1794042209,
+   "maxTime": 1794042209,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_i18next.js_355_setModule",
+  "repo": "i18next__i18next",
+  "set": "post-cutoff",
+  "file": "src/i18next.js",
+  "fileHash": "e3254f2952f376c87487bd4c8599b5c871393ab2",
+  "name": "setModule",
+  "line": 355,
+  "endLine": 363,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 14053,
+  "fnEnd": 14575,
+  "bodyStart": 14063,
+  "bodyEnd": 14575,
+  "sigText": "const setModule = (type) =>",
+  "doc": "a second backend, detector, i18nFormat or formatter replaces the first one",
+  "bodyText": "{\n      if (this.modules[type] && this.modules[type] !== module) {\n        const msg = `use: this ${type} replaces the ${type} passed to an earlier use() call; only one ${type} is used per instance`;\n        // use() mostly runs before init() has set up the logger (and debug), so the warning waits for init()\n        if (this.isInitializing || this.isInitialized) this.logger.warn(msg);\n        else (this.pendingWarnings = this.pendingWarnings || []).push(msg);\n      }\n      this.modules[type] = module;\n    }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 6,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 10,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7661,
+   "er": 0,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6071,
+   "BC_score": 5.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793569739,
+   "maxTime": 1793569739,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_i18next.js_812_copyData",
+  "repo": "i18next__i18next",
+  "set": "post-cutoff",
+  "file": "src/i18next.js",
+  "fileHash": "e3254f2952f376c87487bd4c8599b5c871393ab2",
+  "name": "copyData",
+  "line": 812,
+  "endLine": 818,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 30255,
+  "fnEnd": 30507,
+  "bodyStart": 30262,
+  "bodyEnd": 30507,
+  "sigText": "const copyData = obj =>",
+  "doc": "faster than const clonedData = JSON.parse(JSON.stringify(this.store.data))",
+  "bodyText": "{\n        const copied = Array.isArray(obj) ? [...obj] : { ...obj };\n        Object.keys(copied).forEach(k => {\n          if (copied[k] && typeof copied[k] === 'object') copied[k] = copyData(copied[k]);\n        });\n        return copied;\n      }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9277,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792696560,
+   "maxTime": 1792696560,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_logger.js_56_once",
+  "repo": "i18next__i18next",
+  "set": "post-cutoff",
+  "file": "src/logger.js",
+  "fileHash": "ecc36908179de25df9a9c0c9cb4ed1aef057f352",
+  "name": "once",
+  "line": 56,
+  "endLine": 60,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1256,
+  "fnEnd": 1422,
+  "bodyStart": 1280,
+  "bodyEnd": 1422,
+  "sigText": "once(key, lvl, ...args)",
+  "doc": "A debug message logged once per key. ponytail: remembers 1000 keys per logger, then stays quiet",
+  "bodyText": "{\n    if (!this.debug || this.seen.has(key) || this.seen.size >= 1000) return null;\n    this.seen.add(key);\n    return this[lvl](...args);\n  }",
+  "metrics": {
+   "sloc": 5,
+   "cc": 4,
+   "params": 3
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9694,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1793569739,
+   "maxTime": 1793569739,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/runtime/eventEmitter.test.js",
+   "test/runtime/i18next.interpolation.skipOnVariables.test.js",
+   "test/runtime/i18next.use.test.js",
+   "test/runtime/v27.test.js",
+   "test/runtime/backend/backendConnector.signatures.test.js"
+  ]
+ },
+ {
+  "id": "src_ResourceStore.js_13_assertSeparateArguments",
+  "repo": "i18next__i18next",
+  "set": "post-cutoff",
+  "file": "src/ResourceStore.js",
+  "fileHash": "76d92ee30ed3fc3a01e04eeb987a93ac72438ea3",
+  "name": "assertSeparateArguments",
+  "line": 13,
+  "endLine": 19,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 783,
+  "fnEnd": 1060,
+  "bodyStart": 804,
+  "bodyEnd": 1060,
+  "sigText": "const assertSeparateArguments = (method, ...args) =>",
+  "doc": "The dotted form, addResource('en.translation.key', value), was removed in v27: without this check its\nvalue would land in options.ns, or an object would and break the next lookup",
+  "bodyText": "{\n  if (args.some((a) => !isString(a))) {\n    throw new TypeError(\n      `${method}: pass language, namespace${method === 'addResource' ? ' and key' : ''} as separate strings; the dotted form ('en.translation.key') was removed in i18next v27`,\n    );\n  }\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7966,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1794042209,
+   "maxTime": 1794042209,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ }
+]
