@@ -1,0 +1,102 @@
+{
+  "repo": "isomorphic-git__isomorphic-git",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 633,
+    "2_named": 547,
+    "3_nontrivial_5plus_lines_branch_or_loop": 372,
+    "4_post_cutoff": 23,
+    "5_no_ai_commit_trace": 22,
+    "6_has_doc_comment (scout: test coverage not checked)": 13
+  },
+  "removedByAiTrace": {
+    "coauthor_ai": 1
+  },
+  "contextLevels": {
+    "self_contained": 5,
+    "project": 7,
+    "library": 1
+  },
+  "qualifyingBeforeTestFilter": 13,
+  "functions": [
+    {
+      "file": "src/api/add.js",
+      "name": "isTracked",
+      "line": 79,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/getRemoteInfo.js",
+      "name": "assignRefPath",
+      "line": 31,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/api/status.js",
+      "name": "hasExactCasePath",
+      "line": 212,
+      "context": "project"
+    },
+    {
+      "file": "src/commands/cherryPick.js",
+      "name": "findLocalChanges",
+      "line": 193,
+      "context": "project"
+    },
+    {
+      "file": "src/managers/GitRefManager.js",
+      "name": "isUnbornBranch",
+      "line": 381,
+      "context": "project"
+    },
+    {
+      "file": "src/models/FileSystem.js",
+      "name": "isNotFoundError",
+      "line": 11,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/models/GitPackIndex.js",
+      "name": "resolveInflated",
+      "line": 81,
+      "context": "project"
+    },
+    {
+      "file": "src/models/GitWalkerFs.js",
+      "name": "flush",
+      "line": 200,
+      "context": "project"
+    },
+    {
+      "file": "src/utils/compareStrings.js",
+      "name": "isLoneSurrogate",
+      "line": 6,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/join.js",
+      "name": "assertPath",
+      "line": 27,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/mkdirp.js",
+      "name": "mkdirp",
+      "line": 28,
+      "context": "project"
+    },
+    {
+      "file": "src/utils/writeWorkingTreeEntry.js",
+      "name": "writeWorkingTreeEntry",
+      "line": 20,
+      "context": "project"
+    },
+    {
+      "file": "src/http/node/index.js",
+      "name": "redirectRequest",
+      "line": 82,
+      "context": "library"
+    }
+  ]
+}

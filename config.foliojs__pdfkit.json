@@ -1,0 +1,37 @@
+{
+  "name": "foliojs__pdfkit",
+  "set": "post-cutoff",
+  "repoDir": "./repos/foliojs__pdfkit",
+  "runDir": "./runs/foliojs__pdfkit",
+  "analyzerDir": "../JSTestabilityStudy",
+  "boundsFile": "../JSTestabilityStudy/outputs/outputs_v4/global_bounds.json",
+  "srcGlobs": [
+    "lib/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"
+  ],
+  "testGlobs": [
+    "**/test/**/*",
+    "**/tests/**/*",
+    "**/__tests__/**/*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/fixtures/**/*"
+  ],
+  "testCommand": "npx vitest run --testTimeout 30000 --exclude \"tests/tools/**\"",
+  "affectedTestCommand": null,
+  "compileCommand": null,
+  "coverageCommand": "npx vitest run --testTimeout 30000 --exclude \"tests/tools/**\" --coverage --coverage.provider=v8 --coverage.reporter=json --coverage.reportsDirectory=coverage --coverage.include=\"lib/**\"",
+  "coverageFile": "coverage/coverage-final.json",
+  "cutoffDate": "2026-07-01",
+  "bufferDays": 31,
+  "sampleSize": 150,
+  "seed": 42,
+  "conditions": [
+    "baseline"
+  ],
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "maxTokens": 8000
+  }
+}

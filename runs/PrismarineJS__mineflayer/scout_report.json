@@ -1,0 +1,37 @@
+{
+  "repo": "PrismarineJS__mineflayer",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 535,
+    "2_named": 354,
+    "3_nontrivial_5plus_lines_branch_or_loop": 228,
+    "4_post_cutoff": 6,
+    "5_no_ai_commit_trace": 5,
+    "6_has_doc_comment (scout: test coverage not checked)": 2
+  },
+  "removedByAiTrace": {
+    "ai_email": 1,
+    "ai_author_name": 1,
+    "coauthor_ai": 1
+  },
+  "contextLevels": {
+    "file": 1,
+    "self_contained": 1
+  },
+  "qualifyingBeforeTestFilter": 2,
+  "functions": [
+    {
+      "file": "lib/plugins/inventory.js",
+      "name": "_ensureHasSentCarriedItem",
+      "line": 720,
+      "context": "file"
+    },
+    {
+      "file": "lib/plugins/inventory.js",
+      "name": "playerInventorySlotToWindow",
+      "line": 823,
+      "context": "self_contained"
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "repo": "Acode-Foundation__Acode",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 6430,
+    "2_named": 4954,
+    "3_nontrivial_5plus_lines_branch_or_loop": 2745,
+    "4_post_cutoff": 353,
+    "5_no_ai_commit_trace": 334,
+    "6_has_doc_comment (scout: test coverage not checked)": 113
+  },
+  "removedByAiTrace": {
+    "coauthor_ai": 19
+  },
+  "contextLevels": {
+    "library": 12,
+    "self_contained": 14,
+    "file": 72,
+    "project": 15
+  },
+  "qualifyingBeforeTestFilter": 113,
+  "functions": [
+    {
+      "file": "src/cm/baseExtensions.ts",
+      "name": "blur",
+      "line": 63,
+      "context": "library"
+    },
+    {
+      "file": "src/cm/canvasOptions.ts",
+      "name": "translucentActiveLine",
+      "line": 155,
+      "context": "library"
+    },
+    {
+      "file": "src/cm/canvasOptions.ts",
+      "name": "hasPictureBehind",
+      "line": 170,
+      "context": "library"
+    },
+    {
+      "file": "src/cm/canvasOptions.ts",
+      "name": "watchEditorStyles",
+      "line": 187,
+      "context": "library"
+    },
+    {
+      "file": "src/cm/editorReadOnly.ts",
+      "name": "shouldCommitReadOnlyTap",
+      "line": 166,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/cm/editorReadOnly.ts",
+      "name": "placeReadOnlyCursor",
+      "line": 184,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/editorReadOnly.ts",
+      "name": "resolveReadOnlyContextSelection",
+      "line": 199,
+      "context": "library"
+    },
+    {
+      "file": "src/cm/indentedLineWrapping.ts",
+      "name": "wrappedIndentColumns",
+      "line": 24,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/cm/indentedLineWrapping.ts",
+      "name": "indentedLineWrapping",
+      "line": 188,
+      "context": "project"
+    },
+    {
+      "file": "src/cm/modelist.ts",
+      "name": "getFormatAsMode",
+      "line": 360,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/scrollPastEnd.ts",
+      "name": "horizontalScrollPastEnd",
+      "line": 10,
+      "context": "library"
+    },
+    {
+      "file": "src/cm/selectionMenuUtils.ts",
+      "name": "bindSelectionMenuButton",
+      "line": 15,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/selectionMenuUtils.ts",
+      "name": "partitionSelectionMenuItems",
+      "line": 98,
+      "context": "file"
+    },
+    {
+      "file": "src/components/settingsPage.js",
+      "name": "setItemVisibility",
+      "line": 191,
+      "context": "file"
+    },
+    {
+      "file": "src/components/settingsPage.js",
+      "name": "onClose",
+      "line": 206,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/quickToolsState.js",
+      "name": "shouldCaptureModifierInput",
+      "line": 8,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/readOnlyQuickToolsCapture.ts",
+      "name": "createReadOnlyQuickToolsCaptureSession",
+      "line": 49,
+      "context": "library"
+    },
+    {
+      "file": "src/handlers/readOnlyQuickToolsCapture.ts",
+      "name": "captureReadOnlyQuickToolsKey",
+      "line": 73,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/tabContextMenu.js",
+      "name": "openTabContextMenu",
+      "line": 32,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/tabContextMenu.js",
+      "name": "suppressSyntheticClick",
+      "line": 53,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/tabContextMenu.js",
+      "name": "openTabContextMenuOnRelease",
+      "line": 110,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/tabContextMenu.js",
+      "name": "getEventClientPos",
+      "line": 168,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/handlers/tabContextMenu.js",
+      "name": "positionMenu",
+      "line": 196,
+      "context": "file"
+    },
+    {
+      "file": "src/handlers/tabContextMenu.js",
+      "name": "repositionMenu",
+      "line": 225,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/adRewardBannerPolicy.mjs",
+      "name": "syncRewardBannerSuppression",
+      "line": 23,
+      "context": "project"
+    },
+    {
+      "file": "src/lib/adRewardBannerPolicy.mjs",
+      "name": "createRewardStateLifecycle",
+      "line": 58,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/adRewardBannerPolicy.mjs",
+      "name": "applyNormalizedState",
+      "line": 99,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/commands.js",
+      "name": "saveFiles",
+      "line": 168,
+      "context": "project"
+    },
+    {
+      "file": "src/lib/commands.js",
+      "name": "close-tab",
+      "line": 334,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/consoleRuntime.js",
+      "name": "executeConsoleScript",
+      "line": 192,
+      "context": "library"
+    },
+    {
+      "file": "src/lib/editorFile.js",
+      "name": "oncontextmenu",
+      "line": 751,
+      "context": "project"
+    },
+    {
+      "file": "src/lib/editorFile.js",
+      "name": "load",
+      "line": 1697,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/editorFile.js",
+      "name": "respondWith",
+      "line": 2195,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/editorManager.js",
+      "name": "revealEditorRange",
+      "line": 3648,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/editorManager.js",
+      "name": "batchFileRemoval",
+      "line": 4428,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/fileIcons.ts",
+      "name": "bindPlugin",
+      "line": 458,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/fileIcons.ts",
+      "name": "register",
+      "line": 538,
+      "context": "project"
+    },
+    {
+      "file": "src/lib/fileIconsBuiltin.ts",
+      "name": "assignConfigVariants",
+      "line": 10,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/lib/fileSessionPersistence.js",
+      "name": "promoteSessionPersistence",
+      "line": 9,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/lib/fullscreen.js",
+      "name": "setBackHandler",
+      "line": 80,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/openFolder.js",
+      "name": "pasteEntries",
+      "line": 924,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/orientation.js",
+      "name": "lock",
+      "line": 7,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/pluginContext.js",
+      "name": "connectInternal",
+      "line": 108,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/privacyChoicesController.mjs",
+      "name": "bindPrivacyChoices",
+      "line": 15,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/quickToolsAdapter.js",
+      "name": "createQuickToolsAdapterRegistry",
+      "line": 8,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/rewardedAd.js",
+      "name": "showRewardedAd",
+      "line": 27,
+      "context": "project"
+    },
+    {
+      "file": "src/lib/saveState.js",
+      "name": "deferSaveState",
+      "line": 17,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/startAd.js",
+      "name": "subscribePrivacyState",
+      "line": 52,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/webview.js",
+      "name": "normalizeProfileName",
+      "line": 223,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/lib/webview.js",
+      "name": "normalizeSettings",
+      "line": 239,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/webview.js",
+      "name": "getInfo",
+      "line": 618,
+      "context": "project"
+    },
+    {
+      "file": "src/lib/webview.js",
+      "name": "onAny",
+      "line": 678,
+      "context": "file"
+    },
+    {
+      "file": "src/lib/webview.js",
+      "name": "getCapabilities",
+      "line": 900,
+      "context": "project"
+    },
+    {
+      "file": "src/settings/formatterSettings.js",
+      "name": "inheritedText",
+      "line": 32,
+      "context": "file"
+    },
+    {
+      "file": "src/utils/codeHighlight.js",
+      "name": "applyHighlightStyles",
+      "line": 250,
+      "context": "file"
+    },
+    {
+      "file": "src/utils/helpers.js",
+      "name": "friendlyErrorMessage",
+      "line": 136,
+      "context": "library"
+    },
+    {
+      "file": "src/utils/remoteFilePreview.js",
+      "name": "readRemoteFilePreview",
+      "line": 12,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/shell.js",
+      "name": "quotePosixShellArg",
+      "line": 7,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/utils/Uri.js",
+      "name": "getDisplayPath",
+      "line": 95,
+      "context": "file"
+    },
+    {
+      "file": "src/utils/Url.js",
+      "name": "isSameOrDescendant",
+      "line": 53,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/lsp/locationUtils.ts",
+      "name": "normalizeLocations",
+      "line": 6,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/cm/lsp/positionUtils.ts",
+      "name": "safeLspPositionToOffset",
+      "line": 4,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/cm/lsp/tooltipExtensions.ts",
+      "name": "handleDocumentationLinks",
+      "line": 360,
+      "context": "file"
+    },
+    {
+      "file": "src/components/contextmenu/index.js",
+      "name": "isActionableItem",
+      "line": 132,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/components/contextmenu/index.js",
+      "name": "getFocusedItem",
+      "line": 165,
+      "context": "file"
+    },
+    {
+      "file": "src/components/contextmenu/index.js",
+      "name": "moveFocus",
+      "line": 176,
+      "context": "file"
+    },
+    {
+      "file": "src/components/contextmenu/index.js",
+      "name": "activateItem",
+      "line": 209,
+      "context": "file"
+    },
+    {
+      "file": "src/components/contextmenu/index.js",
+      "name": "isMenuKeyEvent",
+      "line": 232,
+      "context": "file"
+    },
+    {
+      "file": "src/components/tooltip/longPress.js",
+      "name": "installIconTooltips",
+      "line": 2,
+      "context": "library"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onTouchStart",
+      "line": 77,
+      "context": "project"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onTouchMove",
+      "line": 114,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onTouchEnd",
+      "line": 145,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onContextMenu",
+      "line": 170,
+      "context": "project"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onMouseDown",
+      "line": 194,
+      "context": "project"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onMouseMove",
+      "line": 215,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onClick",
+      "line": 240,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "onKeydown",
+      "line": 249,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "startDrag",
+      "line": 268,
+      "context": "project"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "frame",
+      "line": 321,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "updateTarget",
+      "line": 364,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "finishDrag",
+      "line": 400,
+      "context": "project"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "replayContextMenu",
+      "line": 451,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "createGhost",
+      "line": 467,
+      "context": "library"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "getDropList",
+      "line": 499,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "canDropInto",
+      "line": 517,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "getParentUrl",
+      "line": 540,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "getScroller",
+      "line": 551,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/dragMove.js",
+      "name": "isHandled",
+      "line": 584,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "start",
+      "line": 77,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "syncBar",
+      "line": 117,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "onClick",
+      "line": 126,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "onContextMenu",
+      "line": 153,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "onTreeMutation",
+      "line": 189,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "onRemoveFolder",
+      "line": 207,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "toggle",
+      "line": 218,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "selectRange",
+      "line": 230,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "selectWave",
+      "line": 260,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "setSelected",
+      "line": 276,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "markEntry",
+      "line": 289,
+      "context": "library"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "update",
+      "line": 301,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "updateBarSize",
+      "line": 421,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "getEntry",
+      "line": 450,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "getRoot",
+      "line": 482,
+      "context": "file"
+    },
+    {
+      "file": "src/sidebarApps/files/selection.js",
+      "name": "isOnLead",
+      "line": 493,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/sidebarApps/searchInFiles/navigateToResult.js",
+      "name": "navigateToResult",
+      "line": 6,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/modes/javascript/index.ts",
+      "name": "javascriptSupport",
+      "line": 22,
+      "context": "project"
+    },
+    {
+      "file": "src/cm/modes/jsdoc/index.ts",
+      "name": "skipQuoted",
+      "line": 77,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/cm/modes/jsdoc/index.ts",
+      "name": "inlineTag",
+      "line": 201,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/modes/jsdoc/index.ts",
+      "name": "typeExpression",
+      "line": 224,
+      "context": "file"
+    },
+    {
+      "file": "src/cm/modes/jsdoc/index.ts",
+      "name": "optionalParam",
+      "line": 262,
+      "context": "file"
+    },
+    {
+      "file": "src/plugins/admob/www/admob.js",
+      "name": "listener",
+      "line": 106,
+      "context": "file"
+    },
+    {
+      "file": "src/plugins/admob/www/admob.js",
+      "name": "onMessageFromNative",
+      "line": 548,
+      "context": "file"
+    },
+    {
+      "file": "src/plugins/terminal/www/Terminal.js",
+      "name": "migrateLegacyHome",
+      "line": 581,
+      "context": "project"
+    }
+  ]
+}

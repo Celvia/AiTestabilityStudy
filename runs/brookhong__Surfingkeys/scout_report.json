@@ -1,0 +1,563 @@
+{
+  "repo": "brookhong__Surfingkeys",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 3166,
+    "2_named": 1744,
+    "3_nontrivial_5plus_lines_branch_or_loop": 1057,
+    "4_post_cutoff": 146,
+    "5_no_ai_commit_trace": 146,
+    "6_has_doc_comment (scout: test coverage not checked)": 90
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 52,
+    "self_contained": 15,
+    "project": 16,
+    "library": 7
+  },
+  "qualifyingBeforeTestFilter": 90,
+  "functions": [
+    {
+      "file": "src/background/llm.js",
+      "name": "fail",
+      "line": 155,
+      "context": "file"
+    },
+    {
+      "file": "src/background/nvim.js",
+      "name": "armInstance",
+      "line": 55,
+      "context": "file"
+    },
+    {
+      "file": "src/background/nvim.js",
+      "name": "deliver",
+      "line": 72,
+      "context": "file"
+    },
+    {
+      "file": "src/background/nvim.js",
+      "name": "request",
+      "line": 175,
+      "context": "file"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "deliverNativeSettings",
+      "line": 45,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "readNativeSettings",
+      "line": 79,
+      "context": "project"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "readSnippets",
+      "line": 843,
+      "context": "project"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "splitWithTab",
+      "line": 1567,
+      "context": "file"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "chromeCall",
+      "line": 1591,
+      "context": "library"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "finished",
+      "line": 2540,
+      "context": "file"
+    },
+    {
+      "file": "src/background/start.js",
+      "name": "llmAbort",
+      "line": 2624,
+      "context": "file"
+    },
+    {
+      "file": "src/user_scripts/index.js",
+      "name": "withChannelScope",
+      "line": 324,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "toMarkdown",
+      "line": 60,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "selectionToMarkdown",
+      "line": 92,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "hiddenTest",
+      "line": 117,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "emphasis",
+      "line": 314,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "fencedCode",
+      "line": 350,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "link",
+      "line": 387,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "image",
+      "line": 411,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "imageSource",
+      "line": 431,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "tableRows",
+      "line": 503,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "table",
+      "line": 530,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "form",
+      "line": 557,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "input",
+      "line": 575,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/pageMarkdown.js",
+      "name": "describeLabel",
+      "line": 702,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/common/runtime.js",
+      "name": "initialChannelScope",
+      "line": 19,
+      "context": "library"
+    },
+    {
+      "file": "src/content_scripts/common/utils.js",
+      "name": "llmRequest",
+      "line": 290,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/common/utils.js",
+      "name": "widestLineRect",
+      "line": 581,
+      "context": "library"
+    },
+    {
+      "file": "src/content_scripts/common/visual.js",
+      "name": "highlightMatches",
+      "line": 774,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "highlight",
+      "line": 134,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "defaultSystemPrompt",
+      "line": 183,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "agentDefs",
+      "line": 220,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "renderHeader",
+      "line": 259,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "listAgents",
+      "line": 285,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "describeCall",
+      "line": 384,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "isPreAllowed",
+      "line": 515,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "readSiteTools",
+      "line": 535,
+      "context": "library"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "storedSiteTools",
+      "line": 545,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "siteToolKeys",
+      "line": 558,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "allSiteGrants",
+      "line": 578,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "adoptSite",
+      "line": 593,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "grantForSite",
+      "line": 614,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "revokeSiteAllowed",
+      "line": 644,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "confirmChoicesFor",
+      "line": 711,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "answerConfirm",
+      "line": 729,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "renderConfirmRequest",
+      "line": 776,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "confirmToolUse",
+      "line": 827,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "onEsc",
+      "line": 940,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "showSystemLines",
+      "line": 1169,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "conversationMarkdown",
+      "line": 1525,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "originOf",
+      "line": 1581,
+      "context": "library"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "trimForStorage",
+      "line": 1619,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "otherConversationKeys",
+      "line": 1644,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "persist",
+      "line": 1683,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "stripToolTurns",
+      "line": 1731,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "mergeAdjacent",
+      "line": 1759,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmchat.js",
+      "name": "unansweredToolCalls",
+      "line": 2095,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "privateHostWarning",
+      "line": 177,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "chunkAt",
+      "line": 215,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "parseParams",
+      "line": 358,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "showValue",
+      "line": 378,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "pageText",
+      "line": 408,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "tabMarkdown",
+      "line": 445,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "readTabFailure",
+      "line": 477,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "excerpt",
+      "line": 489,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "pageLinks",
+      "line": 526,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "outlineOf",
+      "line": 580,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "hostOf",
+      "line": 639,
+      "context": "library"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "tabIdsOf",
+      "line": 655,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "resolveTabs",
+      "line": 678,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "nameTabs",
+      "line": 702,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "nameOneTab",
+      "line": 731,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "noteRead",
+      "line": 843,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "sameOrigin",
+      "line": 866,
+      "context": "library"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "reusableTab",
+      "line": 915,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "groupInWindow",
+      "line": 957,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "groupOpenedTab",
+      "line": 975,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "reuseOpenedTab",
+      "line": 1012,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "putInBackgroundTab",
+      "line": 1106,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "tabTargetClause",
+      "line": 1193,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "awaitLoaded",
+      "line": 1212,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "engineName",
+      "line": 1261,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "searchEngineFor",
+      "line": 1294,
+      "context": "project"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "warn",
+      "line": 2027,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "trailer",
+      "line": 2105,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "schemasFor",
+      "line": 2287,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "explain",
+      "line": 2336,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/llmtools.js",
+      "name": "run",
+      "line": 2374,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/omnibar.js",
+      "name": "escapePressed",
+      "line": 386,
+      "context": "file"
+    },
+    {
+      "file": "src/content_scripts/ui/omnibar.js",
+      "name": "openURL",
+      "line": 673,
+      "context": "project"
+    }
+  ]
+}

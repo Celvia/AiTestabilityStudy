@@ -1,0 +1,101 @@
+{
+  "repo": "notionnext-org__NotionNext",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 726,
+    "2_named": 490,
+    "3_nontrivial_5plus_lines_branch_or_loop": 365,
+    "4_post_cutoff": 49,
+    "5_no_ai_commit_trace": 49,
+    "6_has_doc_comment (scout: test coverage not checked)": 13
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 4,
+    "file": 6,
+    "library": 2,
+    "self_contained": 1
+  },
+  "qualifyingBeforeTestFilter": 13,
+  "functions": [
+    {
+      "file": "lib/cache/cache_manager.js",
+      "name": "clearDataCache",
+      "line": 203,
+      "context": "project"
+    },
+    {
+      "file": "lib/cache/invalidation.js",
+      "name": "localGeneration",
+      "line": 17,
+      "context": "file"
+    },
+    {
+      "file": "lib/plugins/busuanzi.js",
+      "name": "apiBaseFromScriptUrl",
+      "line": 154,
+      "context": "library"
+    },
+    {
+      "file": "lib/plugins/busuanzi.js",
+      "name": "fetchVercountApi",
+      "line": 168,
+      "context": "file"
+    },
+    {
+      "file": "lib/server/postAccess.js",
+      "name": "verifyPostPassword",
+      "line": 7,
+      "context": "library"
+    },
+    {
+      "file": "lib/server/postAccess.js",
+      "name": "resolveUuidPostAccess",
+      "line": 33,
+      "context": "project"
+    },
+    {
+      "file": "lib/server/requestSecurity.js",
+      "name": "allowPasswordAttempt",
+      "line": 10,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/publicPost.js",
+      "name": "redactPost",
+      "line": 7,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/utils/publicPost.js",
+      "name": "redactProtectedBlocks",
+      "line": 41,
+      "context": "file"
+    },
+    {
+      "file": "lib/utils/publicPost.js",
+      "name": "getPublicPostBlockMap",
+      "line": 97,
+      "context": "file"
+    },
+    {
+      "file": "lib/db/notion/getNotionPost.js",
+      "name": "normalizeId",
+      "line": 20,
+      "context": "project"
+    },
+    {
+      "file": "lib/db/notion/getNotionPost.js",
+      "name": "getBlogSpaceIds",
+      "line": 47,
+      "context": "file"
+    },
+    {
+      "file": "lib/db/notion/getNotionPost.js",
+      "name": "deriveBlogSpaceIds",
+      "line": 80,
+      "context": "project"
+    }
+  ]
+}

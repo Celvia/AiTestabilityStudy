@@ -1,0 +1,154 @@
+{
+  "repo": "jsx-eslint__eslint-plugin-react",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1371,
+    "2_named": 1154,
+    "3_nontrivial_5plus_lines_branch_or_loop": 734,
+    "4_post_cutoff": 25,
+    "5_no_ai_commit_trace": 25,
+    "6_has_doc_comment (scout: test coverage not checked)": 22
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 3,
+    "file": 14,
+    "self_contained": 5
+  },
+  "qualifyingBeforeTestFilter": 22,
+  "functions": [
+    {
+      "file": "lib/rules/boolean-prop-naming.js",
+      "name": "getWrapperPropsTypeArgument",
+      "line": 255,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/destructuring-assignment.js",
+      "name": "getComponent",
+      "line": 107,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/destructuring-assignment.js",
+      "name": "isForwardRefRenderFunction",
+      "line": 121,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/forbid-dom-props.js",
+      "name": "getStaticPropValue",
+      "line": 29,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "isExportedWithLiveBinding",
+      "line": 122,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "isStaticClassCode",
+      "line": 138,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "getRunningScope",
+      "line": 159,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "getInstanceFieldValue",
+      "line": 172,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "getOutermostFunction",
+      "line": 197,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "isUsedBeforeDeclaration",
+      "line": 220,
+      "context": "project"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "getBinding",
+      "line": 259,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "mayRunBefore",
+      "line": 288,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/function-component-definition.js",
+      "name": "mayBeUsedEarlyFromFunction",
+      "line": 327,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/jsx-sort-props.js",
+      "name": "hasAmbiguousComment",
+      "line": 80,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/no-arrow-function-lifecycle.js",
+      "name": "getSignatureText",
+      "line": 24,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/no-arrow-function-lifecycle.js",
+      "name": "getReturnBlockText",
+      "line": 60,
+      "context": "file"
+    },
+    {
+      "file": "lib/rules/no-arrow-function-lifecycle.js",
+      "name": "getHeadCommentsText",
+      "line": 83,
+      "context": "file"
+    },
+    {
+      "file": "lib/util/Components.js",
+      "name": "getWrappedComponentNode",
+      "line": 435,
+      "context": "file"
+    },
+    {
+      "file": "lib/util/propTypes.js",
+      "name": "getQualifiedNameParts",
+      "line": 595,
+      "context": "self_contained"
+    },
+    {
+      "file": "lib/util/propTypes.js",
+      "name": "getNamespaceMembers",
+      "line": 612,
+      "context": "file"
+    },
+    {
+      "file": "lib/util/propTypes.js",
+      "name": "resolveNamespace",
+      "line": 637,
+      "context": "file"
+    },
+    {
+      "file": "lib/util/usedPropTypes.js",
+      "name": "isParamOfInlineCallback",
+      "line": 96,
+      "context": "project"
+    }
+  ]
+}

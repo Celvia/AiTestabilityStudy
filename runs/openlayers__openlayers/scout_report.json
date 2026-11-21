@@ -1,0 +1,125 @@
+{
+  "repo": "openlayers__openlayers",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 3878,
+    "2_named": 3480,
+    "3_nontrivial_5plus_lines_branch_or_loop": 1910,
+    "4_post_cutoff": 18,
+    "5_no_ai_commit_trace": 18,
+    "6_has_doc_comment (scout: test coverage not checked)": 17
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 2,
+    "file": 8,
+    "self_contained": 5,
+    "library": 2
+  },
+  "qualifyingBeforeTestFilter": 17,
+  "functions": [
+    {
+      "file": "src/ol/Map.js",
+      "name": "handleCtrlKey_",
+      "line": 1252,
+      "context": "project"
+    },
+    {
+      "file": "src/ol/expr/expression.js",
+      "name": "returnsColor",
+      "line": 958,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "readCoordinateEndpoints_",
+      "line": 1632,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "resolveCoordinateLabel_",
+      "line": 1654,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "withChunkCache",
+      "line": 2073,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "get",
+      "line": 2077,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "getTileSizeForChunk",
+      "line": 2149,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "parseFillValue",
+      "line": 2164,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "normalizeV2Metadata",
+      "line": 2181,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "storeFetch",
+      "line": 2223,
+      "context": "library"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "getArrayMeta",
+      "line": 2237,
+      "context": "file"
+    },
+    {
+      "file": "src/ol/source/GeoZarr.js",
+      "name": "flipChunkRows",
+      "line": 2267,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/ol/source/Raster.js",
+      "name": "arrayForType",
+      "line": 67,
+      "context": "library"
+    },
+    {
+      "file": "src/ol/source/Raster.js",
+      "name": "toInput",
+      "line": 235,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/ol/source/Raster.js",
+      "name": "sliceInput",
+      "line": 258,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/ol/render/canvas/ImageBuilder.js",
+      "name": "drawAnchoredImages_",
+      "line": 295,
+      "context": "project"
+    },
+    {
+      "file": "src/ol/renderer/canvas/Layer.js",
+      "name": "getCanvasContext",
+      "line": 421,
+      "context": "file"
+    }
+  ]
+}

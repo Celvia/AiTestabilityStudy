@@ -1,0 +1,46 @@
+{
+  "repo": "i18next__react-i18next",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 83,
+    "2_named": 56,
+    "3_nontrivial_5plus_lines_branch_or_loop": 40,
+    "4_post_cutoff": 5,
+    "5_no_ai_commit_trace": 5,
+    "6_has_doc_comment (scout: test coverage not checked)": 4
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "project": 1,
+    "self_contained": 1,
+    "file": 2
+  },
+  "qualifyingBeforeTestFilter": 4,
+  "functions": [
+    {
+      "file": "src/index.react-server.js",
+      "name": "warnOnGlobalInstance",
+      "line": 19,
+      "context": "project"
+    },
+    {
+      "file": "src/useTranslation.js",
+      "name": "subscribeToEvents",
+      "line": 55,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/useTranslation.js",
+      "name": "getSnapshot",
+      "line": 99,
+      "context": "file"
+    },
+    {
+      "file": "src/utils.js",
+      "name": "escapeStringValues",
+      "line": 111,
+      "context": "file"
+    }
+  ]
+}
