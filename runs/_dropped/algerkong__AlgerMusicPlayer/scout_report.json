@@ -1,0 +1,251 @@
+{
+  "repo": "algerkong__AlgerMusicPlayer",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 1455,
+    "2_named": 1056,
+    "3_nontrivial_5plus_lines_branch_or_loop": 637,
+    "4_post_cutoff": 102,
+    "5_no_ai_commit_trace": 102,
+    "6_has_doc_comment (scout: test coverage not checked)": 38
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 16,
+    "project": 13,
+    "self_contained": 8,
+    "library": 1
+  },
+  "qualifyingBeforeTestFilter": 38,
+  "functions": [
+    {
+      "file": "src/main/modules/downloadManager.ts",
+      "name": "queueCompletionNotice",
+      "line": 999,
+      "context": "file"
+    },
+    {
+      "file": "src/main/modules/downloadMetadata.ts",
+      "name": "getCoverMime",
+      "line": 35,
+      "context": "file"
+    },
+    {
+      "file": "src/main/modules/downloadMetadata.ts",
+      "name": "buildMp3TagPatch",
+      "line": 67,
+      "context": "file"
+    },
+    {
+      "file": "src/main/modules/downloadMetadata.ts",
+      "name": "extractLyricsText",
+      "line": 113,
+      "context": "file"
+    },
+    {
+      "file": "src/main/modules/pluginMediaProxy.ts",
+      "name": "initPluginMediaProxy",
+      "line": 12,
+      "context": "project"
+    },
+    {
+      "file": "src/main/modules/webdavClient.ts",
+      "name": "downloadBackup",
+      "line": 93,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/hooks/IndexDBHook.ts",
+      "name": "closeDatabase",
+      "line": 19,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/hooks/useWindowControls.ts",
+      "name": "requestClose",
+      "line": 54,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicDB.ts",
+      "name": "withDB",
+      "line": 81,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/services/webdavSync.ts",
+      "name": "runWebdavSync",
+      "line": 222,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/webdavSync.ts",
+      "name": "initWebdavAutoSync",
+      "line": 270,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/utils/backupData.ts",
+      "name": "stableStringify",
+      "line": 105,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/utils/backupData.ts",
+      "name": "hashBackupData",
+      "line": 119,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/utils/backupData.ts",
+      "name": "planCategorySync",
+      "line": 137,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/utils/backupData.ts",
+      "name": "parseBackupFile",
+      "line": 184,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/utils/lxListParser.ts",
+      "name": "stripBom",
+      "line": 24,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/utils/lxListParser.ts",
+      "name": "splitTxtLine",
+      "line": 31,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/utils/lxListParser.ts",
+      "name": "parseLxTxt",
+      "line": 39,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/utils/lxListParser.ts",
+      "name": "parseCsvRows",
+      "line": 60,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/utils/lxListParser.ts",
+      "name": "parseLxCsv",
+      "line": 117,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/utils/musicSourcePlugin.ts",
+      "name": "hashMusicSource",
+      "line": 174,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/services/musicSource/migration.ts",
+      "name": "buildLegacyKeyRemap",
+      "line": 29,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/migration.ts",
+      "name": "remapSongLevelConfigs",
+      "line": 56,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/services/musicSource/migration.ts",
+      "name": "migrateLegacyMusicSources",
+      "line": 84,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/PluginSandboxRunner.ts",
+      "name": "toPluginItem",
+      "line": 105,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/services/musicSource/PluginSandboxRunner.ts",
+      "name": "adaptRawMediaSource",
+      "line": 145,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/PluginSandboxRunner.ts",
+      "name": "getMediaSource",
+      "line": 364,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/pluginStore.ts",
+      "name": "installFromSource",
+      "line": 70,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/pluginStore.ts",
+      "name": "checkUpdate",
+      "line": 205,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/registry.ts",
+      "name": "orderedProviders",
+      "line": 66,
+      "context": "file"
+    },
+    {
+      "file": "src/renderer/services/musicSource/resolver.ts",
+      "name": "effectiveSourceKeys",
+      "line": 94,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/resolver.ts",
+      "name": "resolveSong",
+      "line": 110,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/providers/builtin.ts",
+      "name": "extractLegacyUrl",
+      "line": 27,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/services/musicSource/workers/pluginSandbox.worker.ts",
+      "name": "toBytes",
+      "line": 181,
+      "context": "project"
+    },
+    {
+      "file": "src/renderer/services/musicSource/workers/pluginSandbox.worker.ts",
+      "name": "tuneAxiosLikeMusicFree",
+      "line": 337,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/services/musicSource/workers/pluginSandbox.worker.ts",
+      "name": "withDefault",
+      "line": 411,
+      "context": "library"
+    },
+    {
+      "file": "src/renderer/services/musicSource/workers/pluginSandbox.worker.ts",
+      "name": "unwrapDefault",
+      "line": 457,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/renderer/services/musicSource/workers/pluginSandbox.worker.ts",
+      "name": "initializePlugin",
+      "line": 732,
+      "context": "file"
+    }
+  ]
+}

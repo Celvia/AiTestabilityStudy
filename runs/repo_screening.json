@@ -24,6 +24,14 @@
     {
       "date": "2026-11-21T06:53:54.446Z",
       "maxPages": 33
+    },
+    {
+      "date": "2026-11-21T17:34:02.608Z",
+      "maxPages": 33
+    },
+    {
+      "date": "2026-11-21T17:37:03.820Z",
+      "maxPages": 33
     }
   ],
   "strategy": "mature",
@@ -31,7 +39,8 @@
   "modelCutoff": "2026-07-01",
   "cutoffDate": "2026-08-01",
   "queries": [
-    "language:javascript stars:>=500 created:<2025-01-01 pushed:>2026-08-01 archived:false fork:false"
+    "language:javascript stars:>=500 created:<2025-01-01 pushed:>2026-08-01 archived:false fork:false",
+    "language:typescript stars:>=500 created:<2025-01-01 pushed:>2026-08-01 archived:false fork:false"
   ],
   "order": "GitHub search results, sorted by stars (descending), screened in that order",
   "thresholds": {
@@ -39,8 +48,8 @@
     "MIN_POST_CUTOFF_COMMITS": 20,
     "MAX_AI_COMMIT_RATIO": 0.1,
     "MIN_FUNCTIONS": 5,
-    "TARGET_FUNCTIONS": 1500,
-    "MAX_ACCEPTED": 35,
+    "TARGET_FUNCTIONS": 99999,
+    "MAX_ACCEPTED": 29,
     "MAX_CHECKED": 1200
   },
   "candidates": [
@@ -15587,12 +15596,368 @@
       "decision": "accepted",
       "localPath": "repos\\brookhong__Surfingkeys",
       "config": "config.brookhong__Surfingkeys.json"
+    },
+    {
+      "repo": "SocketCluster/socketcluster",
+      "stars": 6199,
+      "language": "JavaScript",
+      "createdAt": "2013-09-23T12:11:47Z",
+      "pushedAt": "2026-10-09T10:51:47Z",
+      "url": "https://github.com/SocketCluster/socketcluster",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "quarto-dev/quarto-cli",
+      "stars": 6197,
+      "language": "JavaScript",
+      "createdAt": "2020-09-25T13:25:46Z",
+      "pushedAt": "2026-11-21T11:51:53Z",
+      "url": "https://github.com/quarto-dev/quarto-cli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "gz-yami/mall4cloud",
+      "stars": 6177,
+      "language": "JavaScript",
+      "createdAt": "2021-08-04T03:04:36Z",
+      "pushedAt": "2026-11-16T01:23:11Z",
+      "url": "https://github.com/gz-yami/mall4cloud",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "module-federation/module-federation-examples",
+      "stars": 6149,
+      "language": "JavaScript",
+      "createdAt": "2020-04-30T21:02:25Z",
+      "pushedAt": "2026-11-07T03:50:47Z",
+      "url": "https://github.com/module-federation/module-federation-examples",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest --config=jest.config.cjs --maxworkers=2",
+        "usesTs": false
+      },
+      "agentFiles": [
+        ".claude"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "nodeca/pako",
+      "stars": 6139,
+      "language": "JavaScript",
+      "createdAt": "2014-01-25T13:57:00Z",
+      "pushedAt": "2026-10-26T21:03:28Z",
+      "url": "https://github.com/nodeca/pako",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "node --test",
+        "testCmd": "npm run lint && npm run build && npm run type-check && node --test",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 7,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 7 commits since 2026-08-01"
+    },
+    {
+      "repo": "graphite-project/graphite-web",
+      "stars": 6138,
+      "language": "JavaScript",
+      "createdAt": "2012-05-07T21:30:55Z",
+      "pushedAt": "2026-11-16T10:04:08Z",
+      "url": "https://github.com/graphite-project/graphite-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "FilipePS/Traduzir-paginas-web",
+      "stars": 6089,
+      "language": "JavaScript",
+      "createdAt": "2020-02-15T16:54:52Z",
+      "pushedAt": "2026-10-29T19:17:11Z",
+      "url": "https://github.com/FilipePS/Traduzir-paginas-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no test script"
+      },
+      "decision": "rejected",
+      "reason": "no test script"
+    },
+    {
+      "repo": "clash-verge-rev/clash-verge-rev",
+      "stars": 159767,
+      "language": "TypeScript",
+      "createdAt": "2023-11-21T18:24:03Z",
+      "pushedAt": "2026-11-21T13:06:06Z",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": true
+      },
+      "agentFiles": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "tabler/tabler",
+      "stars": 42108,
+      "language": "TypeScript",
+      "createdAt": "2018-02-01T09:08:59Z",
+      "pushedAt": "2026-11-21T17:14:36Z",
+      "url": "https://github.com/tabler/tabler",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unsupported test command: \"turbo test\""
+      },
+      "decision": "rejected",
+      "reason": "unsupported test command: \"turbo test\""
+    },
+    {
+      "repo": "infinitered/ignite",
+      "stars": 19953,
+      "language": "TypeScript",
+      "createdAt": "2016-02-10T16:06:07Z",
+      "pushedAt": "2026-11-11T23:07:46Z",
+      "url": "https://github.com/infinitered/ignite",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "ts_jest_disable_ver_checker=true jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 1,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 1 commits since 2026-08-01"
+    },
+    {
+      "repo": "ionic-team/ionicons",
+      "stars": 18260,
+      "language": "TypeScript",
+      "createdAt": "2013-10-10T14:34:18Z",
+      "pushedAt": "2026-11-19T20:47:07Z",
+      "url": "https://github.com/ionic-team/ionicons",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "run-s test.spec test.e2e",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 3,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "decision": "rejected",
+      "reason": "only 3 commits since 2026-08-01"
+    },
+    {
+      "repo": "algerkong/AlgerMusicPlayer",
+      "stars": 17785,
+      "language": "TypeScript",
+      "createdAt": "2023-10-27T15:52:55Z",
+      "pushedAt": "2026-11-20T15:34:46Z",
+      "url": "https://github.com/algerkong/AlgerMusicPlayer",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "vitest",
+        "testCmd": "vitest run",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 39,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 38,
+      "stages": {
+        "1_functions_with_block_body": 1455,
+        "2_named": 1056,
+        "3_nontrivial_5plus_lines_branch_or_loop": 637,
+        "4_post_cutoff": 102,
+        "5_no_ai_commit_trace": 102,
+        "6_has_doc_comment (scout: test coverage not checked)": 38
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\algerkong__AlgerMusicPlayer",
+      "config": "config.algerkong__AlgerMusicPlayer.json"
+    },
+    {
+      "repo": "thesysdev/openui",
+      "stars": 15390,
+      "language": "TypeScript",
+      "createdAt": "2024-12-02T10:40:06Z",
+      "pushedAt": "2026-11-21T13:45:22Z",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"pnpm -r run test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"pnpm -r run test\""
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "stars": 15356,
+      "language": "TypeScript",
+      "createdAt": "2020-06-19T18:34:03Z",
+      "pushedAt": "2026-11-18T18:50:52Z",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unrecognized test command: \"playwright test\""
+      },
+      "decision": "rejected",
+      "reason": "unrecognized test command: \"playwright test\""
+    },
+    {
+      "repo": "Stremio/stremio-web",
+      "stars": 15212,
+      "language": "TypeScript",
+      "createdAt": "2018-06-04T12:45:05Z",
+      "pushedAt": "2026-11-20T13:51:24Z",
+      "url": "https://github.com/Stremio/stremio-web",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "jest",
+        "testCmd": "jest",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "decision": "rejected",
+      "reason": "monorepo (pnpm-workspace.yaml)"
+    },
+    {
+      "repo": "google/brotli",
+      "stars": 15128,
+      "language": "TypeScript",
+      "createdAt": "2014-10-09T14:35:14Z",
+      "pushedAt": "2026-11-20T16:49:46Z",
+      "url": "https://github.com/google/brotli",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "no root package.json"
+      },
+      "decision": "rejected",
+      "reason": "no root package.json"
+    },
+    {
+      "repo": "plait-board/drawnix",
+      "stars": 15100,
+      "language": "TypeScript",
+      "createdAt": "2024-06-04T14:49:58Z",
+      "pushedAt": "2026-09-08T03:15:08Z",
+      "url": "https://github.com/plait-board/drawnix",
+      "source": "GitHub search",
+      "tests": {
+        "ok": false,
+        "reason": "unsupported test command: \"nx run-many -t=test\""
+      },
+      "decision": "rejected",
+      "reason": "unsupported test command: \"nx run-many -t=test\""
+    },
+    {
+      "repo": "konvajs/konva",
+      "stars": 15004,
+      "language": "TypeScript",
+      "createdAt": "2015-01-09T10:14:35Z",
+      "pushedAt": "2026-11-20T02:23:32Z",
+      "url": "https://github.com/konvajs/konva",
+      "source": "GitHub search",
+      "tests": {
+        "ok": true,
+        "runner": "mocha",
+        "testCmd": "npm run test:types && npm run test:browser && npm run test:node && npm run test:import",
+        "usesTs": true
+      },
+      "agentFiles": [],
+      "clone": "cloned",
+      "commits": 245,
+      "botCommitsIgnored": 0,
+      "aiCommits": 0,
+      "aiRatio": 0,
+      "aiMentionCommits": 0,
+      "aiMentionRatio": 0,
+      "qualifying": 21,
+      "stages": {
+        "1_functions_with_block_body": 952,
+        "2_named": 823,
+        "3_nontrivial_5plus_lines_branch_or_loop": 412,
+        "4_post_cutoff": 36,
+        "5_no_ai_commit_trace": 36,
+        "6_has_doc_comment (scout: test coverage not checked)": 21
+      },
+      "removedByAiTrace": {},
+      "decision": "accepted",
+      "localPath": "repos\\konvajs__konva",
+      "config": "config.konvajs__konva.json"
     }
   ],
   "summary": {
-    "accepted": 27,
-    "totalScoutFunctions": 1506,
-    "rejected": 820,
+    "accepted": 29,
+    "totalScoutFunctions": 1565,
+    "rejected": 836,
     "error": 3
   }
 }

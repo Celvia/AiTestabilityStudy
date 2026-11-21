@@ -1,0 +1,5294 @@
+[
+ {
+  "id": "src_core_rate_sampler.js_82_sample",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/core/rate_sampler.js",
+  "fileHash": "e7ac4da872600f0f734953e05737426ddac704ee",
+  "name": "sample",
+  "line": 82,
+  "endLine": 117,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2620,
+  "fnEnd": 3942,
+  "bodyStart": 2629,
+  "bodyEnd": 3942,
+  "sigText": "sample()",
+  "doc": "Take one sample of every counter. Runs on the timer, and may also be\ncalled on demand by readers (see _ensureFresh) or directly by tests.\n@returns {void}",
+  "bodyText": "{\n    const now = this._nowFn();\n    this._lastSampleMs = now;\n    this._networkSamples = this._pushSample(\n      this._networkSamples, Context.networkStats.inBytes, Context.networkStats.outBytes, now);\n    this._networkRates = this._ratesOf(this._networkSamples);\n\n    /** @type {Set<string>} */\n    const liveKeys = new Set();\n    Context.broadcasts.forEach((broadcast, key) => {\n      liveKeys.add(key);\n      let inBytes = 0;\n      let outBytes = 0;\n      if (broadcast.publisher !== null && broadcast.publisher !== undefined) {\n        inBytes = broadcast.publisher.inBytes || 0;\n      }\n      broadcast.subscribers?.forEach(subscriber => {\n        outBytes += subscriber.outBytes || 0;\n      });\n      let state = this._streamStates.get(key);\n      if (state === undefined) {\n        state = { samples: [], inBps: 0, outBps: 0 };\n        this._streamStates.set(key, state);\n      }\n      state.samples = this._pushSample(state.samples, inBytes, outBytes, now);\n      const rates = this._ratesOf(state.samples);\n      state.inBps = rates.inBps;\n      state.outBps = rates.outBps;\n    });\n    // streams that disappeared (broadcast destroyed) stop accumulating history\n    for (const key of this._streamStates.keys()) {\n      if (!liveKeys.has(key)) {\n        this._streamStates.delete(key);\n      }\n    }\n  }",
+  "metrics": {
+   "sloc": 33,
+   "cc": 8,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 14,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.5854,
+   "er": 0,
+   "C_norm": 0.6333,
+   "C_score": -0.3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.4643,
+   "BC_score": 7.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 15.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/rate_sampler.test.js"
+  ]
+ },
+ {
+  "id": "src_core_rate_sampler.js_133_getStreamRates",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/core/rate_sampler.js",
+  "fileHash": "e7ac4da872600f0f734953e05737426ddac704ee",
+  "name": "getStreamRates",
+  "line": 133,
+  "endLine": 137,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 4401,
+  "fnEnd": 4617,
+  "bodyStart": 4428,
+  "bodyEnd": 4617,
+  "sigText": "getStreamRates(streamPath)",
+  "doc": "Rates of one stream right now, in bytes per second; zeros when unknown.\n@param {string} streamPath - Stream path, e.g. \"/live/stream\"\n@returns {{inBps: number, outBps: number}}",
+  "bodyText": "{\n    this._ensureFresh();\n    const state = this._streamStates.get(streamPath);\n    return state === undefined ? { inBps: 0, outBps: 0 } : { inBps: state.inBps, outBps: state.outBps };\n  }",
+  "metrics": {
+   "sloc": 5,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9244,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/rate_sampler.test.js"
+  ]
+ },
+ {
+  "id": "src_core_rate_sampler.js_149__pushSample",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/core/rate_sampler.js",
+  "fileHash": "e7ac4da872600f0f734953e05737426ddac704ee",
+  "name": "_pushSample",
+  "line": 149,
+  "endLine": 159,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5083,
+  "fnEnd": 5461,
+  "bodyStart": 5128,
+  "bodyEnd": 5461,
+  "sigText": "_pushSample(samples, inBytes, outBytes, now)",
+  "doc": "Append one sample to a window, dropping the oldest when full. A decrease\nof either counter means the underlying session was replaced: rebase the\nhistory so the next rate is computed from a fresh baseline.\n@param {Array<{t: number, inBytes: number, outBytes: number}>} samples\n@param {number} inBytes\n@param {number} outBytes\n@param {number} now\n@returns {Array<{t: number, inBytes: number, outBytes: number}>}",
+  "bodyText": "{\n    const prev = samples[samples.length - 1];\n    if (prev !== undefined && (inBytes < prev.inBytes || outBytes < prev.outBytes)) {\n      samples = [];\n    }\n    samples.push({ t: now, inBytes, outBytes });\n    if (samples.length > this.window) {\n      samples.splice(0, samples.length - this.window);\n    }\n    return samples;\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 5,
+   "params": 4
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9592,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_rate_sampler.js_166__ratesOf",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/core/rate_sampler.js",
+  "fileHash": "e7ac4da872600f0f734953e05737426ddac704ee",
+  "name": "_ratesOf",
+  "line": 166,
+  "endLine": 180,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5663,
+  "fnEnd": 6107,
+  "bodyStart": 5681,
+  "bodyEnd": 6107,
+  "sigText": "_ratesOf(samples)",
+  "doc": "Average rate over the whole window, in bytes per second.\n@param {Array<{t: number, inBytes: number, outBytes: number}>} samples\n@returns {{inBps: number, outBps: number}}",
+  "bodyText": "{\n    if (samples.length < 2) {\n      return { inBps: 0, outBps: 0 };\n    }\n    const first = samples[0];\n    const last = samples[samples.length - 1];\n    const seconds = (last.t - first.t) / 1000;\n    if (seconds <= 0) {\n      return { inBps: 0, outBps: 0 };\n    }\n    return {\n      inBps: Math.round((last.inBytes - first.inBytes) / seconds),\n      outBps: Math.round((last.outBytes - first.outBytes) / seconds)\n    };\n  }",
+  "metrics": {
+   "sloc": 15,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9478,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_core_rate_sampler.js_187__ensureFresh",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/core/rate_sampler.js",
+  "fileHash": "e7ac4da872600f0f734953e05737426ddac704ee",
+  "name": "_ensureFresh",
+  "line": 187,
+  "endLine": 191,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6296,
+  "fnEnd": 6439,
+  "bodyStart": 6311,
+  "bodyEnd": 6439,
+  "sigText": "_ensureFresh()",
+  "doc": "Reads can outpace the periodic sampler (the API may be mounted without\nthe full server), so sample on demand when the last sample went stale.\n@returns {void}",
+  "bodyText": "{\n    if (this._lastSampleMs === null || this._nowFn() - this._lastSampleMs >= this.intervalMs) {\n      this.sample();\n    }\n  }",
+  "metrics": {
+   "sloc": 5,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7387,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_92_parseUrl",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "parseUrl",
+  "line": 92,
+  "endLine": 118,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2385,
+  "fnEnd": 3194,
+  "bodyStart": 2410,
+  "bodyEnd": 3194,
+  "sigText": "static parseUrl(rtmpUrl)",
+  "doc": "Parse an RTMP URL.\n@param {string} rtmpUrl\n@returns {RtmpUrl}",
+  "bodyText": "{\n    const url = new URL(rtmpUrl);\n    if (url.protocol !== \"rtmp:\") {\n      throw new Error(`Unsupported RTMP URL scheme: ${url.protocol}`);\n    }\n\n    const pathParts = url.pathname.split(\"/\").filter(Boolean);\n    if (pathParts.length < 2) {\n      throw new Error(\"RTMP URL must include app and stream name\");\n    }\n\n    const query = Object.fromEntries(url.searchParams.entries());\n    if (url.username) {\n      query.user = decodeURIComponent(url.username);\n    }\n    if (url.password) {\n      query.pass = decodeURIComponent(url.password);\n    }\n\n    return {\n      host: url.hostname,\n      port: parseInt(url.port, 10) || RTMP_DEFAULT_PORT,\n      app: decodeURIComponent(pathParts[0]),\n      streamName: decodeURIComponent(pathParts.slice(1).join(\"/\")),\n      query\n    };\n  }",
+  "metrics": {
+   "sloc": 24,
+   "cc": 6,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 5,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6549,
+   "er": 0,
+   "C_norm": 0,
+   "C_score": -6.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.074074074
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_125_connect",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "connect",
+  "line": 125,
+  "endLine": 170,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 3335,
+  "fnEnd": 4612,
+  "bodyStart": 3352,
+  "bodyEnd": 4612,
+  "sigText": "connect(rtmpUrl)",
+  "doc": "Connect to an RTMP server and complete the simple handshake.\n@param {string} rtmpUrl\n@returns {Promise<void>}",
+  "bodyText": "{\n    return new Promise((resolve, reject) => {\n      if (this.socket || this.connected) {\n        reject(new Error(\"RTMP client is already connected\"));\n        return;\n      }\n\n      try {\n        this.urlInfo = RtmpClient.parseUrl(rtmpUrl);\n      } catch (error) {\n        reject(error);\n        return;\n      }\n\n      this.baseUri = rtmpUrl;\n      this.resetProtocolState();\n      this.handshakeReject = reject;\n\n      const socket = net.createConnection({\n        host: this.urlInfo.host,\n        port: this.urlInfo.port\n      });\n      this.socket = socket;\n\n      socket.on(\"connect\", () => {\n        this.connected = true;\n        this.sendClientHandshake();\n      });\n      socket.on(\"data\", this.handleData);\n      socket.on(\"close\", (hadError) => {\n        this.connected = false;\n        this.socket = null;\n        this.stopHeartbeat();\n        this.rejectAllPending(new Error(\"RTMP connection closed\"));\n        this.rejectHandshake(new Error(\"RTMP connection closed during handshake\"));\n        this.onCloseCallback(hadError);\n      });\n      socket.on(\"error\", (error) => {\n        this.connected = false;\n        this.onErrorCallback(error);\n        this.rejectHandshake(error);\n      });\n\n      this.onHandshakeCallback = resolve;\n    });\n  }",
+  "metrics": {
+   "sloc": 41,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 23,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.5585,
+   "er": 0,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 0,
+   "EC_score": 6,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0.0217,
+   "SEI_score": 0.02173913
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_285_sendConnect",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "sendConnect",
+  "line": 285,
+  "endLine": 302,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 8054,
+  "fnEnd": 8501,
+  "bodyStart": 8068,
+  "bodyEnd": 8501,
+  "sigText": "sendConnect()",
+  "doc": "Send NetConnection.connect.\n@returns {Promise<any>}",
+  "bodyText": "{\n    if (!this.urlInfo) {\n      return Promise.reject(new Error(\"RTMP URL is not initialized\"));\n    }\n    this.setChunkSize(this.outChunkSize);\n    return this.sendCommand(\"connect\", {\n      cmdObj: {\n        app: this.urlInfo.app,\n        tcUrl: this.baseUri,\n        flashVer: \"FMLE/3.0\",\n        capabilities: 15,\n        audioCodecs: 4071,\n        videoCodecs: 252,\n        objectEncoding: 0\n      },\n      args: []\n    });\n  }",
+  "metrics": {
+   "sloc": 18,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 6,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9422,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_308_sendCreateStream",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "sendCreateStream",
+  "line": 308,
+  "endLine": 315,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 8608,
+  "fnEnd": 8911,
+  "bodyStart": 8633,
+  "bodyEnd": 8911,
+  "sigText": "async sendCreateStream()",
+  "doc": "Send createStream and return the allocated stream id.\n@returns {Promise<number>}",
+  "bodyText": "{\n    const response = await this.sendCommand(\"createStream\", { cmdObj: null });\n    if (typeof response?.info !== \"number\") {\n      throw new Error(\"RTMP createStream response did not contain a stream id\");\n    }\n    this.streamId = response.info;\n    return this.streamId;\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8707,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_372_invokeHandler",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "invokeHandler",
+  "line": 372,
+  "endLine": 416,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 10119,
+  "fnEnd": 11831,
+  "bodyStart": 10135,
+  "bodyEnd": 11831,
+  "sigText": "invokeHandler()",
+  "doc": "Handle incoming server commands and resolve pending requests.\n@returns {void}",
+  "bodyText": "{\n    const offset = this.parserPacket.header.type === 17 ? 1 : 0;\n    const payload = this.parserPacket.payload.subarray(offset, this.parserPacket.header.length);\n    const message = AMF.decodeAmf0Cmd(payload);\n    const transId = typeof message.transId === \"number\" ? message.transId : 0;\n\n    if (message.cmd === \"_result\" || message.cmd === \"_error\") {\n      const pending = this.pendingCommands.get(transId);\n      if (!pending) {\n        logger.warn(`RTMP client received ${message.cmd} for unknown transaction ${transId}`);\n        return;\n      }\n      this.pendingCommands.delete(transId);\n      if (message.cmd === \"_error\") {\n        pending.reject(new Error(message.info?.description || \"RTMP command failed\"));\n      } else {\n        pending.resolve(message);\n      }\n      return;\n    }\n\n    if (message.cmd === \"onStatus\") {\n      const code = message.info?.code || \"\";\n      this.onStatusCallback(code, message.info || {});\n      const pending = [...this.pendingCommands.entries()].find(([, value]) => (\n        (value.cmd === \"play\" && code === \"NetStream.Play.Start\") ||\n        (value.cmd === \"publish\" && code === \"NetStream.Publish.Start\") ||\n        ((value.cmd === \"play\" || value.cmd === \"publish\") && /Failed|BadName|Rejected|Error/.test(code))\n      ));\n      if (!pending) {\n        return;\n      }\n      this.pendingCommands.delete(pending[0]);\n      if (/Failed|BadName|Rejected|Error/.test(code)) {\n        pending[1].reject(new Error(message.info?.description || code));\n      } else {\n        pending[1].resolve(message);\n      }\n      return;\n    }\n\n    if (message.cmd === \"close\" || message.cmd === \"deleteStream\") {\n      this.onCloseCallback(false);\n    }\n  }",
+  "metrics": {
+   "sloc": 42,
+   "cc": 22,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 9,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.5038,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0,
+   "BC_score": 21.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0,
+   "SEI_score": 0.022222222
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_422_controlHandler",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "controlHandler",
+  "line": 422,
+  "endLine": 438,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 11938,
+  "fnEnd": 12406,
+  "bodyStart": 11955,
+  "bodyEnd": 12406,
+  "sigText": "controlHandler()",
+  "doc": "Handle RTMP control messages and acknowledge the receive window.\n@returns {void}",
+  "bodyText": "{\n    const payload = this.parserPacket.payload;\n    switch (this.parserPacket.header.type) {\n    case 1:\n      this.inChunkSize = payload.readUInt32BE();\n      break;\n    case 5:\n      this.ackSize = payload.readUInt32BE();\n      break;\n    default:\n      break;\n    }\n    if (this.ackSize > 0 && this.receivedBytes - this.lastAckBytes >= this.ackSize) {\n      this.sendACK(this.receivedBytes);\n      this.lastAckBytes = this.receivedBytes;\n    }\n  }",
+  "metrics": {
+   "sloc": 17,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 12,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7636,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_446_eventHandler",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "eventHandler",
+  "line": 446,
+  "endLine": 462,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 12637,
+  "fnEnd": 13126,
+  "bodyStart": 12652,
+  "bodyEnd": 13126,
+  "sigText": "eventHandler()",
+  "doc": "Handle user control messages: answer server pings with a pong.\nEvent types follow both the nginx-rtmp convention (6=ping, 7=pong)\nand the FMS convention (7=ping request, 8=pong).\n@returns {void}",
+  "bodyText": "{\n    const payload = this.parserPacket.payload;\n    if (payload.length < 6) {\n      return;\n    }\n    const eventType = payload.readUInt16BE(0);\n    if (eventType === 6 || eventType === 7) {\n      const pong = Buffer.alloc(18);\n      pong[0] = 0x02;\n      pong.writeUIntBE(0, 1, 3);\n      pong.writeUIntBE(6, 4, 3);\n      pong[7] = 0x04;\n      pong.writeUInt16BE(eventType === 6 ? 7 : 8, 12);\n      payload.copy(pong, 14, 2, 6);\n      this.onOutputCallback(pong);\n    }\n  }",
+  "metrics": {
+   "sloc": 17,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7528,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_509_rejectAllPending",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "rejectAllPending",
+  "line": 509,
+  "endLine": 514,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 14280,
+  "fnEnd": 14437,
+  "bodyStart": 14304,
+  "bodyEnd": 14437,
+  "sigText": "rejectAllPending(error)",
+  "doc": "Reject and clear every pending command.\n@param {Error} error",
+  "bodyText": "{\n    for (const pending of this.pendingCommands.values()) {\n      pending.reject(error);\n    }\n    this.pendingCommands.clear();\n  }",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8152,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_520_write",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "write",
+  "line": 520,
+  "endLine": 525,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 14522,
+  "fnEnd": 14688,
+  "bodyStart": 14536,
+  "bodyEnd": 14688,
+  "sigText": "write(buffer)",
+  "doc": "Write data to the connected socket.\n@param {Buffer} buffer",
+  "bodyText": "{\n    if (!this.socket || this.socket.destroyed) {\n      throw new Error(\"RTMP client socket is not writable\");\n    }\n    this.socket.write(buffer);\n  }",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.805,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_protocol_rtmp_client.js_531_rejectHandshake",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/protocol/rtmp_client.js",
+  "fileHash": "12d6c971312f02e9d72aab792a9874bd05c48bfd",
+  "name": "rejectHandshake",
+  "line": 531,
+  "endLine": 537,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 14771,
+  "fnEnd": 14945,
+  "bodyStart": 14794,
+  "bodyEnd": 14945,
+  "sigText": "rejectHandshake(error)",
+  "doc": "Reject the connection Promise once.\n@param {Error} error",
+  "bodyText": "{\n    if (this.handshakeReject !== null) {\n      const reject = this.handshakeReject;\n      this.handshakeReject = null;\n      reject(error);\n    }\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8152,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787558050,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_broadcast_server.js_33_audioTrackKeyOf",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/broadcast_server.js",
+  "fileHash": "22dada5c1e9fa7842a9eb6c8879d76a0544326b9",
+  "name": "audioTrackKeyOf",
+  "line": 33,
+  "endLine": 40,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1214,
+  "fnEnd": 1492,
+  "bodyStart": 1247,
+  "bodyEnd": 1492,
+  "sigText": "function audioTrackKeyOf(packet)",
+  "doc": "Audio tracks are identified by the Enhanced RTMP multitrack trackIndex;\nplain (non-multitrack) audio maps to track 0.\n@param {AVPacket} packet - Audio sequence header packet (flags === 0)\n@returns {string} Track cache key",
+  "bodyText": "{\n  const data = packet.data;\n  // OneTrack multitrack layout: [0]=0x9X|5, [1]=types, [2..5]=FourCC, [6]=trackIndex\n  if (data.length > 6 && data[0] >> 4 === 9 && (data[0] & 0x0f) === 5) {\n    return `track:${data[6]}`;\n  }\n  return \"track:0\";\n}",
+  "metrics": {
+   "sloc": 7,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9376,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1792111745,
+   "maxTime": 1792111745,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_broadcast_server.js_253__resumePublish",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/broadcast_server.js",
+  "fileHash": "22dada5c1e9fa7842a9eb6c8879d76a0544326b9",
+  "name": "_resumePublish",
+  "line": 253,
+  "endLine": 265,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 7512,
+  "fnEnd": 7957,
+  "bodyStart": 7525,
+  "bodyEnd": 7957,
+  "sigText": "(session) =>",
+  "doc": "The same client reconnected within the grace window: carry the accumulated\nstats over to the new session and free the publisher slot for it.\n@param {BaseSession} session",
+  "bodyText": "{\n    const prev = this.publisher;\n    clearTimeout(this._publishGraceTimer);\n    this._publishGraceTimer = null;\n    this.publisher = null;\n    for (const field of RESUMABLE_FIELDS) {\n      session[field] = prev[field];\n    }\n    // continue the timeline: shift the new session's timestamps past the previous last dts\n    for (const codecType of [8, 9]) {\n      this._dtsOffset[codecType] = this._lastDts[codecType] || 0;\n    }\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 7,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7017,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4706,
+   "EL_score": 4.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787489217,
+   "maxTime": 1787561230,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_broadcast_server.js_300_getPublishStatus",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/broadcast_server.js",
+  "fileHash": "22dada5c1e9fa7842a9eb6c8879d76a0544326b9",
+  "name": "getPublishStatus",
+  "line": 300,
+  "endLine": 305,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 9028,
+  "fnEnd": 9178,
+  "bodyStart": 9034,
+  "bodyEnd": 9178,
+  "sigText": "() =>",
+  "doc": "Real publish state: the publisher object is held through the grace window,\nso a non-null publisher alone does not mean the stream is live.\n@returns {\"publishing\" | \"reconnecting\" | \"idle\"}",
+  "bodyText": "{\n    if (this._publishGraceTimer !== null) {\n      return \"reconnecting\";\n    }\n    return this.publisher !== null ? \"publishing\" : \"idle\";\n  }",
+  "metrics": {
+   "sloc": 6,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9152,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787475178,
+   "maxTime": 1787489217,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/broadcast.test.js",
+   "test/playurls.test.js",
+   "test/rate_sampler.test.js"
+  ]
+ },
+ {
+  "id": "src_server_history_server.js_78_stop",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/history_server.js",
+  "fileHash": "9cbb5cbc2ed8af84979df08041abe771e64b896b",
+  "name": "stop",
+  "line": 78,
+  "endLine": 85,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2290,
+  "fnEnd": 2497,
+  "bodyStart": 2297,
+  "bodyEnd": 2497,
+  "sigText": "stop()",
+  "doc": "Stop listening; registered handlers are removed.\n@returns {void}",
+  "bodyText": "{\n    if (!this.isRunning) {\n      return;\n    }\n    Context.eventEmitter.removeListener(\"donePublish\", this._onDonePublish);\n    this.isRunning = false;\n    logger.info(\"History server stopped\");\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.6197,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 0,
+   "SEI_score": 0.125
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_server_http_server.js_103_handleListenError",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/http_server.js",
+  "fileHash": "c1099529c920f58d142fcd5e355786e06c0b745b",
+  "name": "handleListenError",
+  "line": 103,
+  "endLine": 113,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 3578,
+  "fnEnd": 4030,
+  "bodyStart": 3594,
+  "bodyEnd": 4030,
+  "sigText": "(name, port) =>",
+  "doc": "Log a friendly message and exit when a listener fails (e.g. port already in use).\n@param {string} name - Service name for log messages\n@param {number} port - The port that failed to listen\n@returns {(err: Error) => void}",
+  "bodyText": "{\n    return (err) => {\n      if (err.code === \"EADDRINUSE\") {\n        logger.error(`${name} failed to start: port ${Context.config.bind}:${port} is already in use.`);\n        logger.error(\"Another process (possibly a previous instance of this server) is using it. Stop it or change the port in bin/config.json.\");\n      } else {\n        logger.error(`${name} failed to start: ${err.message}`);\n      }\n      process.exit(1);\n    };\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 4
+   }
+  },
+  "human": {
+   "cts": 0.7752,
+   "er": 0,
+   "C_norm": 0.7333,
+   "C_score": 0.6,
+   "O_norm": 1,
+   "O_score": 2.5,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 0,
+   "SEI_score": 0.363636364
+  },
+  "blame": {
+   "minTime": 1789032820,
+   "maxTime": 1789032820,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_http_server.js_135_stop",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/http_server.js",
+  "fileHash": "c1099529c920f58d142fcd5e355786e06c0b745b",
+  "name": "stop",
+  "line": 135,
+  "endLine": 150,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 4908,
+  "fnEnd": 5304,
+  "bodyStart": 4915,
+  "bodyEnd": 5304,
+  "sigText": "stop()",
+  "doc": "Stop HTTP/HTTPS listeners, close WebSocket servers and their clients.\n@returns {void}",
+  "bodyText": "{\n    for (const ws of this.wsServer?.clients ?? []) {\n      ws.close();\n    }\n    for (const ws of this.wssServer?.clients ?? []) {\n      ws.close();\n    }\n    this.wsServer?.close();\n    this.wssServer?.close();\n    this.httpServer?.close(() => {\n      logger.info(\"HTTP server stopped\");\n    });\n    this.httpsServer?.close(() => {\n      logger.info(\"HTTPS server stopped\");\n    });\n  }",
+  "metrics": {
+   "sloc": 16,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 6,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.6059,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0,
+   "SEI_score": 0.125
+  },
+  "blame": {
+   "minTime": 1787557647,
+   "maxTime": 1787557839,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_server_record_server.js_72__safeRecordFilePath",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/record_server.js",
+  "fileHash": "4bba056ebe917d68bf2772941dfa39188d3a1376",
+  "name": "_safeRecordFilePath",
+  "line": 72,
+  "endLine": 80,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2678,
+  "fnEnd": 3067,
+  "bodyStart": 2710,
+  "bodyEnd": 3067,
+  "sigText": "_safeRecordFilePath(streamPath)",
+  "doc": "Build the record file path for a streamPath, ensuring the result stays\ninside the configured record root (defense-in-depth against\npath-traversal streamPaths, see issue #709).\n@param {string} streamPath - Stream path like \"/live/stream\"\n@returns {string|null} Absolute-safe joined file path, or null when the\n  path would escape the record root.",
+  "bodyText": "{\n    const recordRoot = path.resolve(Context.config.record.path);\n    const target = path.resolve(path.join(recordRoot, streamPath, Date.now() + \".flv\"));\n    if (!target.startsWith(recordRoot + path.sep)) {\n      logger.warn(`Record refused: streamPath ${streamPath} escapes the record root ${recordRoot}`);\n      return null;\n    }\n    return target;\n  }",
+  "metrics": {
+   "sloc": 9,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 4,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7552,
+   "er": 0,
+   "C_norm": 0.7111,
+   "C_score": 0.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 0,
+   "SEI_score": 0.222222222
+  },
+  "blame": {
+   "minTime": 1792316402,
+   "maxTime": 1792316402,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_record_server.js_146_stop",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/record_server.js",
+  "fileHash": "4bba056ebe917d68bf2772941dfa39188d3a1376",
+  "name": "stop",
+  "line": 146,
+  "endLine": 154,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5205,
+  "fnEnd": 5471,
+  "bodyStart": 5212,
+  "bodyEnd": 5471,
+  "sigText": "stop()",
+  "doc": "Stop accepting new recordings and finalize all active record sessions.\n@returns {void}",
+  "bodyText": "{\n    this._running = false;\n    Context.eventEmitter.off(\"postPublish\", this._onPostPublish);\n    for (const session of this._activeRecords.values()) {\n      session.stop();\n    }\n    this._activeRecords.clear();\n    logger.info(\"Record server stopped\");\n  }",
+  "metrics": {
+   "sloc": 9,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.5693,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4118,
+   "EL_score": 5,
+   "SEI_norm": 0,
+   "SEI_score": 0.111111111
+  },
+  "blame": {
+   "minTime": 1787557647,
+   "maxTime": 1787655998,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_server_record_server.js_161__trackRecords",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/record_server.js",
+  "fileHash": "4bba056ebe917d68bf2772941dfa39188d3a1376",
+  "name": "_trackRecords",
+  "line": 161,
+  "endLine": 196,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5655,
+  "fnEnd": 6725,
+  "bodyStart": 5671,
+  "bodyEnd": 6725,
+  "sigText": "_trackRecords()",
+  "doc": "Persist recording metadata (files, duration, size) into the store's\n\"records\" collection so the webadmin can list and delete recordings.\n@returns {void}",
+  "bodyText": "{\n    const store = Context.store;\n    if (!store) {\n      return;\n    }\n    Context.eventEmitter.on(\"postRecord\", (session) => {\n      const records = store.collection(\"records\");\n      records.set(session.id, {\n        streamPath: session.streamPath,\n        app: session.streamApp,\n        name: session.streamName,\n        filePath: session.filePath,\n        publisherId: session.publisherId,\n        startTime: session.createTime,\n        endTime: 0,\n        duration: 0,\n        size: 0,\n        status: \"recording\"\n      });\n    });\n    Context.eventEmitter.on(\"doneRecord\", (session) => {\n      this._activeRecords.delete(session.streamPath);\n      const records = store.collection(\"records\");\n      const doc = records.get(session.id);\n      if (!doc || doc.status === \"done\") {\n        return;\n      }\n      const endTime = session.endTime || Date.now();\n      records.update(session.id, {\n        status: \"done\",\n        endTime,\n        duration: Math.max(0, endTime - session.createTime),\n        size: session.outBytes\n      });\n    });\n  }",
+  "metrics": {
+   "sloc": 36,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.4362,
+   "er": 0,
+   "C_norm": 0.6333,
+   "C_score": -0.3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 0,
+   "EC_score": 3,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.027777778
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787558659,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_record_server.js_204__recoverStaleRecords",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/record_server.js",
+  "fileHash": "4bba056ebe917d68bf2772941dfa39188d3a1376",
+  "name": "_recoverStaleRecords",
+  "line": 204,
+  "endLine": 224,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6996,
+  "fnEnd": 7711,
+  "bodyStart": 7019,
+  "bodyEnd": 7711,
+  "sigText": "_recoverStaleRecords()",
+  "doc": "Mark records left in \"recording\" state by a previous unclean shutdown\nas done, using the actual file size and modification time when available.\nMust be called after the store has finished loading persisted collections.\n@returns {void}",
+  "bodyText": "{\n    const records = Context.store.collection(\"records\");\n    for (const doc of records.find({ status: \"recording\" })) {\n      let size = doc.size;\n      let endTime = Date.now();\n      try {\n        const stat = fs.statSync(doc.filePath);\n        size = stat.size;\n        endTime = stat.mtimeMs;\n      } catch (error) {\n        logger.warn(`Recovering record ${doc.id}: file ${doc.filePath} not accessible, using fallback values`);\n      }\n      records.update(doc.id, {\n        status: \"done\",\n        endTime,\n        duration: Math.max(0, endTime - doc.startTime),\n        size\n      });\n      logger.info(`Recovered stale record ${doc.id} ${doc.streamPath}, marked as done`);\n    }\n  }",
+  "metrics": {
+   "sloc": 21,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.6318,
+   "er": 0,
+   "C_norm": 0.6222,
+   "C_score": -0.4,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 0,
+   "SEI_score": 0.19047619
+  },
+  "blame": {
+   "minTime": 1787557293,
+   "maxTime": 1787557293,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_relay_server.js_68__restoreTasks",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/relay_server.js",
+  "fileHash": "c283893cf80f5cf751ac904ccfa56694ab4d3ad8",
+  "name": "_restoreTasks",
+  "line": 68,
+  "endLine": 88,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1991,
+  "fnEnd": 2710,
+  "bodyStart": 2007,
+  "bodyEnd": 2710,
+  "sigText": "_restoreTasks()",
+  "doc": "Re-create relay tasks persisted by a previous run.\n@returns {void}",
+  "bodyText": "{\n    const store = Context.store;\n    if (!store?.opened) {\n      return;\n    }\n    const persisted = store.collection(\"relay_tasks\").all();\n    if (persisted.length === 0) {\n      return;\n    }\n    logger.info(`NodeRelayServer restoring ${persisted.length} persisted task(s)`);\n    for (const doc of persisted) {\n      try {\n        this.addTask(doc.config);\n      } catch (error) {\n        // drop persisted tasks that no longer pass validation (e.g. legacy\n        // streamPath with path-traversal segments) instead of retrying forever\n        logger.error(`NodeRelayServer restore task ${doc.id} failed: ${error.message}`);\n        store.collection(\"relay_tasks\").delete(doc.id);\n      }\n    }\n  }",
+  "metrics": {
+   "sloc": 19,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.5857,
+   "er": 0,
+   "C_norm": 0.6333,
+   "C_score": -0.3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.095238095
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1792316402,
+   "postShare": 1,
+   "commits": 4
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_server_relay_server.js_96__persistTask",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/server/relay_server.js",
+  "fileHash": "c283893cf80f5cf751ac904ccfa56694ab4d3ad8",
+  "name": "_persistTask",
+  "line": 96,
+  "endLine": 107,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2912,
+  "fnEnd": 3205,
+  "bodyStart": 2942,
+  "bodyEnd": 3205,
+  "sigText": "_persistTask(taskKey, config)",
+  "doc": "Persist or drop a task config so task state survives restarts.\n@param {string} taskKey\n@param {object|null} config - Null removes the persisted task.\n@returns {void}",
+  "bodyText": "{\n    const store = Context.store;\n    if (!store?.opened) {\n      return;\n    }\n    const relayTasks = store.collection(\"relay_tasks\");\n    if (config === null) {\n      relayTasks.delete(taskKey);\n    } else {\n      relayTasks.set(taskKey, { config });\n    }\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8109,
+   "er": 0,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787557839,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_75_run",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "run",
+  "line": 75,
+  "endLine": 88,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": true,
+  "fnStart": 2340,
+  "fnEnd": 2687,
+  "bodyStart": 2352,
+  "bodyEnd": 2687,
+  "sigText": "async () =>",
+  "doc": "Start the relay session.\n@returns {Promise<void>}",
+  "bodyText": "{\n    if (this.isRunning) {\n      return;\n    }\n    this.isRunning = true;\n    this.createTime = Date.now();\n    Context.sessions.set(this.id, this);\n    try {\n      await this.connectAndStart();\n    } catch (error) {\n      logger.error(`RTMP session ${this.id} start failed: ${error.message}`);\n      this.handleReconnect();\n    }\n  }",
+  "metrics": {
+   "sloc": 14,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.5497,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0,
+   "SEI_score": 0.142857143
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787395768,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/relay.test.js"
+  ]
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_94_connectAndStart",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "connectAndStart",
+  "line": 94,
+  "endLine": 109,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": true,
+  "fnStart": 2802,
+  "fnEnd": 3367,
+  "bodyStart": 2814,
+  "bodyEnd": 3367,
+  "sigText": "async () =>",
+  "doc": "Connect, negotiate and register the session.\n@returns {Promise<void>}",
+  "bodyText": "{\n    await this.rtmpClient.connect(this.url);\n    await this.rtmpClient.sendConnect();\n    await this.rtmpClient.sendCreateStream();\n    if (this.mode === \"pull\") {\n      await this.rtmpClient.sendPlay(this.rtmpClient.urlInfo.streamName);\n      this.registerPull();\n    } else {\n      await this.rtmpClient.sendPublish(this.rtmpClient.urlInfo.streamName);\n      this.registerPush();\n    }\n    this.rtmpClient.startHeartbeat();\n    this.startTimeoutCheck();\n    this.reconnectAttempts = 0;\n    this.currentReconnectInterval = this.reconnectInterval;\n  }",
+  "metrics": {
+   "sloc": 16,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 16,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6565,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0,
+   "AC_score": 5,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787395768,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_130_registerPush",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "registerPush",
+  "line": 130,
+  "endLine": 141,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 4080,
+  "fnEnd": 4434,
+  "bodyStart": 4086,
+  "bodyEnd": 4434,
+  "sigText": "() =>",
+  "doc": "Register a push session as a subscriber of the local stream.",
+  "bodyText": "{\n    this.broadcast = Context.broadcasts.get(this.streamPath) ?? null;\n    if (!this.broadcast) {\n      throw new Error(`Local stream not found: ${this.streamPath}`);\n    }\n    const error = this.broadcast.postPlay(this);\n    if (error !== null) {\n      throw new Error(error);\n    }\n    this.isPublisher = false;\n    this.isRegistered = true;\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7689,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787395768,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_147_onPacket",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "onPacket",
+  "line": 147,
+  "endLine": 153,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 4571,
+  "fnEnd": 4773,
+  "bodyStart": 4583,
+  "bodyEnd": 4773,
+  "sigText": "(packet) =>",
+  "doc": "Handle packets received from the remote RTMP server.\n@param {import(\"../core/avpacket.js\")} packet",
+  "bodyText": "{\n    this.inBytes += packet.size;\n    Context.networkStats.inBytes += packet.size;\n    if (this.mode === \"pull\" && this.broadcast) {\n      this.broadcast.broadcastMessage(packet);\n    }\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.795,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787409029,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_180_startTimeoutCheck",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "startTimeoutCheck",
+  "line": 180,
+  "endLine": 188,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5434,
+  "fnEnd": 5679,
+  "bodyStart": 5440,
+  "bodyEnd": 5679,
+  "sigText": "() =>",
+  "doc": "Start periodic remote activity checks.",
+  "bodyText": "{\n    this.stopTimeoutCheck();\n    this.timeoutTimer = setInterval(() => {\n      if (this.rtmpClient.isTimedOut()) {\n        logger.warn(`RTMP session ${this.id} timed out`);\n        this.rtmpClient.disconnect();\n      }\n    }, 10000);\n  }",
+  "metrics": {
+   "sloc": 9,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 5,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.4877,
+   "er": 0,
+   "C_norm": 0.5444,
+   "C_score": -1.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.222222222
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787395768,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_193_stopTimeoutCheck",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "stopTimeoutCheck",
+  "line": 193,
+  "endLine": 198,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5758,
+  "fnEnd": 5885,
+  "bodyStart": 5764,
+  "bodyEnd": 5885,
+  "sigText": "() =>",
+  "doc": "Stop periodic remote activity checks.",
+  "bodyText": "{\n    if (this.timeoutTimer !== null) {\n      clearInterval(this.timeoutTimer);\n      this.timeoutTimer = null;\n    }\n  }",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7834,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787395768,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_session_rtmp_client_session.js_275_close",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/session/rtmp_client_session.js",
+  "fileHash": "eda4f06e356c3dd3dab920c6c21d40efad041728",
+  "name": "close",
+  "line": 275,
+  "endLine": 289,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 7964,
+  "fnEnd": 8312,
+  "bodyStart": 7970,
+  "bodyEnd": 8312,
+  "sigText": "() =>",
+  "doc": "Close the session and release all resources.",
+  "bodyText": "{\n    if (this.isClosing) {\n      return;\n    }\n    this.isClosing = true;\n    this.isRunning = false;\n    if (this.reconnectTimer !== null) {\n      clearTimeout(this.reconnectTimer);\n      this.reconnectTimer = null;\n    }\n    this.stopTimeoutCheck();\n    this.unregisterBroadcast();\n    this.rtmpClient.disconnect();\n    this.cleanup();\n  }",
+  "metrics": {
+   "sloc": 15,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 10,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7732,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787395768,
+   "maxTime": 1787395768,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/auth.test.js",
+   "test/events.test.js",
+   "test/persistence.test.js",
+   "test/playurls.test.js",
+   "test/rate_sampler.test.js",
+   "test/relay.test.js",
+   "test/store.test.js",
+   "test/store_crash.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_59__markDirty",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "_markDirty",
+  "line": 59,
+  "endLine": 72,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1707,
+  "fnEnd": 2032,
+  "bodyStart": 1723,
+  "bodyEnd": 2032,
+  "sigText": "_markDirty(ids)",
+  "doc": "Report changed ids to the owning store.\n@param {string[]} ids\n@returns {void}",
+  "bodyText": "{\n    if (ids.length === 0) {\n      return;\n    }\n    const partitions = this._partitions;\n    if (partitions <= 1) {\n      this.dirtyPartitions.add(0);\n    } else {\n      for (const id of ids) {\n        this.dirtyPartitions.add(partitionIndexForId(id, partitions));\n      }\n    }\n    this.onDirty?.(ids);\n  }",
+  "metrics": {
+   "sloc": 14,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7629,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_collection.js_79_insert",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "insert",
+  "line": 79,
+  "endLine": 89,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2204,
+  "fnEnd": 2501,
+  "bodyStart": 2216,
+  "bodyEnd": 2501,
+  "sigText": "insert(doc)",
+  "doc": "Insert a document. Generates an id when missing; rejects duplicate ids.\n@param {object} doc\n@returns {object} The stored document (with id).",
+  "bodyText": "{\n    const id = doc.id ?? generateId();\n    if (this.docs.has(id)) {\n      throw new TypeError(`duplicate id ${id} in collection ${this.name}`);\n    }\n    const stored = { ...doc, id };\n    this.docs.set(id, stored);\n    this._trim();\n    this._markDirty([id]);\n    return stored;\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9042,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_96_insertMany",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "insertMany",
+  "line": 96,
+  "endLine": 112,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 2628,
+  "fnEnd": 3061,
+  "bodyStart": 2645,
+  "bodyEnd": 3061,
+  "sigText": "insertMany(docs)",
+  "doc": "Insert many documents at once.\n@param {object[]} docs\n@returns {object[]} The stored documents.",
+  "bodyText": "{\n    const stored = [];\n    const ids = [];\n    for (const doc of docs) {\n      const id = doc.id ?? generateId();\n      if (this.docs.has(id)) {\n        throw new TypeError(`duplicate id ${id} in collection ${this.name}`);\n      }\n      const copy = { ...doc, id };\n      this.docs.set(id, copy);\n      stored.push(copy);\n      ids.push(id);\n    }\n    this._trim();\n    this._markDirty(ids);\n    return stored;\n  }",
+  "metrics": {
+   "sloc": 17,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8889,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_143_update",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "update",
+  "line": 143,
+  "endLine": 153,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 3747,
+  "fnEnd": 4024,
+  "bodyStart": 3767,
+  "bodyEnd": 4024,
+  "sigText": "update(id, changes)",
+  "doc": "Shallow-merge changes into an existing document. The id is immutable.\n@param {string} id\n@param {object} changes\n@returns {object | null} Updated document, or null when the id is unknown.",
+  "bodyText": "{\n    const current = this.docs.get(id);\n    if (!current) {\n      return null;\n    }\n    const { id: _ignored, ...rest } = changes;\n    const stored = { ...current, ...rest };\n    this.docs.set(id, stored);\n    this._markDirty([id]);\n    return stored;\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9571,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/playurls.test.js",
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_160_delete",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "delete",
+  "line": 160,
+  "endLine": 166,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 4152,
+  "fnEnd": 4284,
+  "bodyStart": 4163,
+  "bodyEnd": 4284,
+  "sigText": "delete(id)",
+  "doc": "Delete a document by id.\n@param {string} id\n@returns {boolean} True when a document was removed.",
+  "bodyText": "{\n    const removed = this.docs.delete(id);\n    if (removed) {\n      this._markDirty([id]);\n    }\n    return removed;\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9412,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/rate_sampler.test.js",
+   "test/relay.test.js",
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_173_deleteMany",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "deleteMany",
+  "line": 173,
+  "endLine": 187,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 4471,
+  "fnEnd": 4782,
+  "bodyStart": 4495,
+  "bodyEnd": 4782,
+  "sigText": "deleteMany(filter = {})",
+  "doc": "Delete all documents matching a filter.\n@param {object} [filter] - Query filter; omitted deletes everything.\n@returns {number} Number of removed documents.",
+  "bodyText": "{\n    const ids = [];\n    for (const [id, doc] of this.docs) {\n      if (matchesFilter(doc, filter)) {\n        ids.push(id);\n      }\n    }\n    for (const id of ids) {\n      this.docs.delete(id);\n    }\n    if (ids.length > 0) {\n      this._markDirty(ids);\n    }\n    return ids.length;\n  }",
+  "metrics": {
+   "sloc": 15,
+   "cc": 5,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9035,
+   "er": 0,
+   "C_norm": 0.8222,
+   "C_score": 1.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_198_find",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "find",
+  "line": 198,
+  "endLine": 211,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 5153,
+  "fnEnd": 5587,
+  "bodyStart": 5185,
+  "bodyEnd": 5587,
+  "sigText": "find(filter = {}, options = {})",
+  "doc": "Find documents matching a filter.\n@param {object} [filter] - Query filter (empty matches all).\n@param {object} [options]\n@param {object|Array<[string, number]>} [options.sort] - Sort spec.\n@param {number} [options.skip] - Documents to skip.\n@param {number} [options.limit] - Max documents to return.\n@returns {object[]}",
+  "bodyText": "{\n    const results = [];\n    for (const doc of this.docs.values()) {\n      if (matchesFilter(doc, filter)) {\n        results.push(doc);\n      }\n    }\n    if (options.sort) {\n      sortDocs(results, options.sort);\n    }\n    const skip = options.skip ?? 0;\n    const sliced = skip > 0 ? results.slice(skip) : results;\n    return options.limit !== undefined ? sliced.slice(0, options.limit) : sliced;\n  }",
+  "metrics": {
+   "sloc": 14,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.9137,
+   "er": 0,
+   "C_norm": 0.9778,
+   "C_score": 2.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/playurls.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_229_count",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "count",
+  "line": 229,
+  "endLine": 240,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6019,
+  "fnEnd": 6274,
+  "bodyStart": 6038,
+  "bodyEnd": 6274,
+  "sigText": "count(filter = {})",
+  "doc": "Count documents, optionally matching a filter.\n@param {object} [filter]\n@returns {number}",
+  "bodyText": "{\n    if (Object.keys(filter).length === 0) {\n      return this.docs.size;\n    }\n    let total = 0;\n    for (const doc of this.docs.values()) {\n      if (matchesFilter(doc, filter)) {\n        total++;\n      }\n    }\n    return total;\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.9305,
+   "er": 0,
+   "C_norm": 0.8222,
+   "C_score": 1.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/auth.test.js",
+   "test/broadcast.test.js",
+   "test/persistence.test.js",
+   "test/store.test.js",
+   "test/store_crash.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_254_clear",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "clear",
+  "line": 254,
+  "endLine": 264,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6509,
+  "fnEnd": 6762,
+  "bodyStart": 6517,
+  "bodyEnd": 6762,
+  "sigText": "clear()",
+  "doc": "Remove all documents.\n@returns {number} Number of removed documents.",
+  "bodyText": "{\n    const removed = this.docs.size;\n    this.docs.clear();\n    if (removed > 0) {\n      for (const index of this._allPartitionIndexes()) {\n        this.dirtyPartitions.add(index);\n      }\n      this.onDirty?.([]);\n    }\n    return removed;\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9101,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/auth.test.js",
+   "test/relay.test.js",
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_collection.js_277__trim",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/collection.js",
+  "fileHash": "d59c0a479d4d2119474d135c529087665ffac13d",
+  "name": "_trim",
+  "line": 277,
+  "endLine": 298,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 7006,
+  "fnEnd": 7545,
+  "bodyStart": 7014,
+  "bodyEnd": 7545,
+  "sigText": "_trim()",
+  "doc": "Enforce maxDocs by evicting the oldest-inserted documents.\n@returns {void}",
+  "bodyText": "{\n    if (this.docs.size <= this.maxDocs) {\n      return;\n    }\n    const excess = this.docs.size - this.maxDocs;\n    const evicted = [];\n    for (const id of this.docs.keys()) {\n      if (evicted.length >= excess) {\n        break;\n      }\n      evicted.push(id);\n    }\n    for (const id of evicted) {\n      this.docs.delete(id);\n    }\n    if (evicted.length > 0) {\n      const partitions = this._partitions;\n      for (const id of evicted) {\n        this.dirtyPartitions.add(partitionIndexForId(id, partitions));\n      }\n    }\n  }",
+  "metrics": {
+   "sloc": 22,
+   "cc": 7,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 8,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7164,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_128_open",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "open",
+  "line": 128,
+  "endLine": 197,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 4139,
+  "fnEnd": 6348,
+  "bodyStart": 4152,
+  "bodyEnd": 6348,
+  "sigText": "async open()",
+  "doc": "Open the data directory: clean stale tmp files, take the lock, load\nevery collection file found on disk, and install exit hooks.\n@returns {Promise<void>}",
+  "bodyText": "{\n    if (this._opened) {\n      throw new Error(\"store is already open\");\n    }\n    await ensureDir(this.options.dir);\n    const removed = await cleanupTmpFiles(this.options.dir);\n    for (const file of removed) {\n      this._safeEmitError(new Error(`removed stale tmp file ${file}`), false);\n    }\n    if (this.options.lock) {\n      await acquireLock(this.options.dir);\n    }\n\n    let entries = [];\n    try {\n      entries = await fsp.readdir(this.options.dir);\n    } catch {\n      entries = [];\n    }\n    /** @type {Map<string, string[]>} */\n    const filesByCollection = new Map();\n    for (const entry of entries) {\n      if (!entry.endsWith(\".json\")) {\n        continue;\n      }\n      const name = collectionNameFromFile(entry);\n      if (name === null) {\n        continue;\n      }\n      if (!filesByCollection.has(name)) {\n        filesByCollection.set(name, []);\n      }\n      filesByCollection.get(name).push(path.join(this.options.dir, entry));\n    }\n\n    const files = Array.from(filesByCollection.values()).flat();\n    await parallelLimit(files, this.options.maxConcurrentIO, async (file) => {\n      const { docs, corrupted } = await loadFile(file);\n      if (corrupted) {\n        this._safeEmitError(new Error(`corrupt store file moved aside: ${file}.corrupt`), false);\n      }\n      if (docs.length === 0) {\n        return;\n      }\n      const name = collectionNameFromFile(path.basename(file));\n      if (name === null) {\n        return;\n      }\n      const collection = this._getOrCreateCollection(name, {});\n      for (const doc of docs) {\n        if (doc && typeof doc.id === \"string\" && !collection.docs.has(doc.id)) {\n          collection.docs.set(doc.id, doc);\n        } else if (doc && typeof doc.id !== \"string\") {\n          // tolerate legacy rows without an id: give them one\n          collection.docs.set(generateId(), doc);\n        }\n      }\n    });\n\n    this._opened = true;\n    process.on(\"exit\", this._onExit);\n    if (this.options.signals) {\n      process.on(\"SIGINT\", this._onSignal);\n      process.on(\"SIGTERM\", this._onSignal);\n    }\n    // writes that queued while opening can be flushed now\n    if (this._dirty.size > 0) {\n      this._scheduleFlush();\n    }\n  }",
+  "metrics": {
+   "sloc": 64,
+   "cc": 20,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 6,
+    "file": 20,
+    "project": 6
+   }
+  },
+  "human": {
+   "cts": 0.1373,
+   "er": 0,
+   "C_norm": 0.2111,
+   "C_score": -4.1,
+   "O_norm": 0.75,
+   "O_score": 1.5,
+   "BC_norm": 0,
+   "BC_score": 20,
+   "AC_norm": 0,
+   "AC_score": 6,
+   "EC_norm": 0,
+   "EC_score": 4.5,
+   "EL_norm": 0,
+   "EL_score": 15.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.042857143
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/store.test.js",
+   "test/store_crash.test.js"
+  ]
+ },
+ {
+  "id": "src_store_lightweight_store.js_229_flush",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "flush",
+  "line": 229,
+  "endLine": 238,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 7080,
+  "fnEnd": 7347,
+  "bodyStart": 7088,
+  "bodyEnd": 7347,
+  "sigText": "flush()",
+  "doc": "Flush all pending changes to disk and resolve when durable per options.\n@returns {Promise<void>}",
+  "bodyText": "{\n    this._assertUsable();\n    if (this._timer) {\n      clearTimeout(this._timer);\n      this._timer = null;\n    }\n    const task = this._flushChain.then(() => this._drainDirty(3));\n    this._flushChain = task.then(() => { }, () => { });\n    return task;\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 2,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 7,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6658,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.1765,
+   "EL_score": 7,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js",
+   "test/store.test.js",
+   "test/store_crash.test.js"
+  ]
+ },
+ {
+  "id": "src_store_lightweight_store.js_244_close",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "close",
+  "line": 244,
+  "endLine": 262,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 7475,
+  "fnEnd": 7933,
+  "bodyStart": 7489,
+  "bodyEnd": 7933,
+  "sigText": "async close()",
+  "doc": "Final flush, timer shutdown, lock release. The store must not be used after.\n@returns {Promise<void>}",
+  "bodyText": "{\n    this._assertUsable();\n    if (this._timer) {\n      clearTimeout(this._timer);\n      this._timer = null;\n    }\n    if (this._retryTimer) {\n      clearTimeout(this._retryTimer);\n      this._retryTimer = null;\n    }\n    await this.flush().catch((error) => {\n      this._safeEmitError(error, true);\n    });\n    this._closed = true;\n    this._removeExitHooks();\n    if (this.options.lock) {\n      await releaseLock(this.options.dir);\n    }\n  }",
+  "metrics": {
+   "sloc": 19,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 2,
+    "file": 13,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.4599,
+   "er": 0,
+   "C_norm": 0.4333,
+   "C_score": -2.1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 0,
+   "AC_score": 4,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 10.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/auth.test.js",
+   "test/events.test.js",
+   "test/persistence.test.js",
+   "test/playurls.test.js",
+   "test/rate_sampler.test.js",
+   "test/relay.test.js",
+   "test/store.test.js",
+   "test/store_crash.test.js"
+  ]
+ },
+ {
+  "id": "src_store_lightweight_store.js_268_flushSync",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "flushSync",
+  "line": 268,
+  "endLine": 285,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 8075,
+  "fnEnd": 8653,
+  "bodyStart": 8087,
+  "bodyEnd": 8653,
+  "sigText": "flushSync()",
+  "doc": "Synchronous writeback of all dirty partitions (process-exit safety net).\n@returns {number} Number of files written.",
+  "bodyText": "{\n    const jobs = this._snapshotJobs();\n    let written = 0;\n    for (const job of jobs) {\n      const fileName = collectionFileName(job.name, job.index, job.collection._partitions);\n      const file = path.join(this.options.dir, fileName);\n      writeAtomicSync(file, JSON.stringify(job.docs, null, this.options.pretty ? 2 : 0));\n      job.collection.dirtyPartitions.delete(job.index);\n      written++;\n    }\n    this._dirty.clear();\n    this._ops = 0;\n    if (this._timer) {\n      clearTimeout(this._timer);\n      this._timer = null;\n    }\n    return written;\n  }",
+  "metrics": {
+   "sloc": 18,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 2,
+    "file": 8,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7583,
+   "er": 0,
+   "C_norm": 0.5222,
+   "C_score": -1.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 8.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_292__getOrCreateCollection",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_getOrCreateCollection",
+  "line": 292,
+  "endLine": 301,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 8751,
+  "fnEnd": 9126,
+  "bodyStart": 8789,
+  "bodyEnd": 9126,
+  "sigText": "_getOrCreateCollection(name, options)",
+  "doc": "@param {string} name\n@param {object} options\n@returns {Collection}",
+  "bodyText": "{\n    let collection = this._collections.get(name);\n    if (!collection) {\n      collection = new Collection(name, options);\n      collection._partitions = this.options.partitions;\n      collection.onDirty = (ids) => this._onCollectionDirty(name, ids.length);\n    }\n    this._collections.set(name, collection);\n    return collection;\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8967,
+   "er": 0,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4706,
+   "EL_score": 4.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_309__onCollectionDirty",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_onCollectionDirty",
+  "line": 309,
+  "endLine": 324,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 9338,
+  "fnEnd": 9807,
+  "bodyStart": 9372,
+  "bodyEnd": 9807,
+  "sigText": "_onCollectionDirty(name, opCount)",
+  "doc": "Dirty-mark callback from collections; arms the flush scheduler.\n@param {string} name - Collection name.\n@param {number} opCount - Number of mutations reported.\n@returns {void}",
+  "bodyText": "{\n    if (this._closed) {\n      throw new Error(\"store is closed\");\n    }\n    let partitions = this._dirty.get(name);\n    if (!partitions) {\n      partitions = new Set();\n      this._dirty.set(name, partitions);\n    }\n    const collection = this._collections.get(name);\n    for (const index of collection?.dirtyPartitions ?? []) {\n      partitions.add(index);\n    }\n    this._ops += Math.max(1, opCount);\n    this._scheduleFlush();\n  }",
+  "metrics": {
+   "sloc": 16,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 6,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6996,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.2941,
+   "EL_score": 6,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_330__scheduleFlush",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_scheduleFlush",
+  "line": 330,
+  "endLine": 350,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 9924,
+  "fnEnd": 10507,
+  "bodyStart": 9941,
+  "bodyEnd": 10507,
+  "sigText": "_scheduleFlush()",
+  "doc": "Arm the flush timer, or trigger an immediate flush once maxOps is reached.\n@returns {void}",
+  "bodyText": "{\n    if (this._closed) {\n      return;\n    }\n    const urgent = this._ops >= this.options.maxOps;\n    if (this._timer) {\n      if (!urgent) {\n        return;\n      }\n      // promote a pending interval flush to an immediate one\n      clearTimeout(this._timer);\n      this._timer = null;\n    }\n    // a zero delay still lets the rest of the current tick batch into the same flush\n    const timer = setTimeout(() => {\n      this._timer = null;\n      this._autoFlush();\n    }, urgent ? 0 : this.options.flushInterval);\n    timer.unref?.();\n    this._timer = timer;\n  }",
+  "metrics": {
+   "sloc": 19,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 2,
+    "file": 10,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.3117,
+   "er": 0,
+   "C_norm": 0.4444,
+   "C_score": -2,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.0588,
+   "EL_score": 8,
+   "SEI_norm": 0,
+   "SEI_score": 0.047619048
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_356__autoFlush",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_autoFlush",
+  "line": 356,
+  "endLine": 367,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 10614,
+  "fnEnd": 10934,
+  "bodyStart": 10627,
+  "bodyEnd": 10934,
+  "sigText": "_autoFlush()",
+  "doc": "Fire-and-forget flush used by the scheduler; retries on failure.\n@returns {void}",
+  "bodyText": "{\n    this._timer = null;\n    if (this._dirty.size === 0 || this._closed || !this._opened) {\n      return;\n    }\n    const task = this._flushChain.then(() => this._drainDirty(1));\n    this._flushChain = task.then(() => {\n      this._retryTimer = null;\n    }, () => {\n      this._scheduleRetry();\n    });\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 9,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.4932,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 9,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_390__drainDirty",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_drainDirty",
+  "line": 390,
+  "endLine": 397,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 11467,
+  "fnEnd": 11767,
+  "bodyStart": 11495,
+  "bodyEnd": 11767,
+  "sigText": "async _drainDirty(attempts)",
+  "doc": "Flush rounds until nothing is dirty, bounded by attempts.\n@param {number} attempts - Max flush rounds before giving up.\n@returns {Promise<void>}",
+  "bodyText": "{\n    for (let round = 0; round < attempts && this._dirty.size > 0; round++) {\n      await this._runFlushOnce();\n    }\n    if (this._dirty.size > 0) {\n      throw new Error(`flush gave up after ${attempts} rounds; ${this._dirty.size} collection(s) still dirty`);\n    }\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6561,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 0.5,
+   "AC_score": 1,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_404__runFlushOnce",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_runFlushOnce",
+  "line": 404,
+  "endLine": 448,
+  "kind": "ClassMethod",
+  "isAsync": true,
+  "fnStart": 11963,
+  "fnEnd": 13526,
+  "bodyStart": 11985,
+  "bodyEnd": 13526,
+  "sigText": "async _runFlushOnce()",
+  "doc": "One flush round: snapshot dirty partitions, atomically rewrite each file\nwith bounded concurrency. Failures re-mark their partitions dirty.\n@returns {Promise<void>}",
+  "bodyText": "{\n    const jobs = this._snapshotJobs();\n    this._dirty.clear();\n    this._ops = 0;\n    if (jobs.length === 0) {\n      return;\n    }\n\n    const pretty = this.options.pretty ? 2 : 0;\n    const fsync = this.options.durability === \"fsync\";\n    const startedAt = Date.now();\n    let bytes = 0;\n    let files = 0;\n    /** @type {Error[]} */\n    const errors = [];\n\n    await parallelLimit(jobs, this.options.maxConcurrentIO, async (job) => {\n      const fileName = collectionFileName(job.name, job.index, job.collection._partitions);\n      const file = path.join(this.options.dir, fileName);\n      const content = JSON.stringify(job.docs, null, pretty);\n      try {\n        await writeAtomic(file, content, fsync);\n        job.collection.dirtyPartitions.delete(job.index);\n        bytes += content.length;\n        files++;\n        this.emit(\"write\", { file, docs: job.docs.length, bytes: content.length });\n      } catch (error) {\n        // keep the data marked dirty so a later flush retries it\n        let partitions = this._dirty.get(job.name);\n        if (!partitions) {\n          partitions = new Set();\n          this._dirty.set(job.name, partitions);\n        }\n        partitions.add(job.index);\n        errors.push(/** @type {Error} */ (error));\n      }\n    });\n\n    if (errors.length > 0) {\n      const error = new Error(`flush wrote ${files}/${jobs.length} files: ${errors[0].message}`);\n      this._safeEmitError(error, true);\n      throw error;\n    }\n    this.emit(\"flush\", { files, bytes, durationMs: Date.now() - startedAt });\n  }",
+  "metrics": {
+   "sloc": 40,
+   "cc": 6,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 12,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.1705,
+   "er": 0,
+   "C_norm": 0.6222,
+   "C_score": -0.4,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 0,
+   "EC_score": 2,
+   "EL_norm": 0,
+   "EL_score": 9,
+   "SEI_norm": 0,
+   "SEI_score": 0.044444444
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_455__snapshotJobs",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_snapshotJobs",
+  "line": 455,
+  "endLine": 483,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 13778,
+  "fnEnd": 14797,
+  "bodyStart": 13794,
+  "bodyEnd": 14797,
+  "sigText": "_snapshotJobs()",
+  "doc": "Snapshot the dirty partitions with their documents. Partitioned\ncollections are bucketized in a single pass (one hash per document).\n@returns {Array<{name: string, collection: Collection, index: number, docs: object[]}>}",
+  "bodyText": "{\n    /** @type {Array<{name: string, collection: Collection, index: number, docs: object[]}>} */\n    const jobs = [];\n    for (const [name, dirtyIndexes] of this._dirty) {\n      const collection = this._collections.get(name);\n      if (!collection || dirtyIndexes.size === 0) {\n        continue;\n      }\n      if (collection._partitions <= 1) {\n        jobs.push({ name, collection, index: 0, docs: Array.from(collection.docs.values()) });\n        continue;\n      }\n      /** @type {Map<number, object[]>} */\n      const buckets = new Map();\n      for (const doc of collection.docs.values()) {\n        const index = partitionIndexForId(String(doc.id), collection._partitions);\n        let bucket = buckets.get(index);\n        if (!bucket) {\n          bucket = [];\n          buckets.set(index, bucket);\n        }\n        bucket.push(doc);\n      }\n      for (const index of dirtyIndexes) {\n        jobs.push({ name, collection, index, docs: buckets.get(index) ?? [] });\n      }\n    }\n    return jobs;\n  }",
+  "metrics": {
+   "sloc": 27,
+   "cc": 9,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7833,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.3571,
+   "BC_score": 9,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.4706,
+   "EL_score": 4.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_491__safeEmitError",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_safeEmitError",
+  "line": 491,
+  "endLine": 497,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 15001,
+  "fnEnd": 15203,
+  "bodyStart": 15032,
+  "bodyEnd": 15203,
+  "sigText": "_safeEmitError(error, serious)",
+  "doc": "Emit \"error\" without crashing when no listener is attached.\n@param {Error} error\n@param {boolean} serious - Serious errors fall back to console output.\n@returns {void}",
+  "bodyText": "{\n    if (this.listenerCount(\"error\") > 0) {\n      this.emit(\"error\", error);\n    } else if (serious) {\n      console.error(\"[LightweightStore]\", error.message);\n    }\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.78,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 0.5,
+   "EC_score": 1,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_511__assertUsable",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "_assertUsable",
+  "line": 511,
+  "endLine": 518,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 15460,
+  "fnEnd": 15647,
+  "bodyStart": 15476,
+  "bodyEnd": 15647,
+  "sigText": "_assertUsable()",
+  "doc": "@returns {void}",
+  "bodyText": "{\n    if (!this._opened) {\n      throw new Error(\"store is not open; call open() first\");\n    }\n    if (this._closed) {\n      throw new Error(\"store is closed\");\n    }\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7555,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_lightweight_store.js_526_collectionNameFromFile",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/lightweight_store.js",
+  "fileHash": "94275b1096cadc60c1d54f36826da7021554b6a3",
+  "name": "collectionNameFromFile",
+  "line": 526,
+  "endLine": 534,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 15838,
+  "fnEnd": 16161,
+  "bodyStart": 15880,
+  "bodyEnd": 16161,
+  "sigText": "function collectionNameFromFile(fileName)",
+  "doc": "Derive the collection name from a store file name, or null.\n@param {string} fileName - File base name such as \"users.json\" or \"users_p003.json\".\n@returns {string | null}",
+  "bodyText": "{\n  if (!fileName.endsWith(\".json\")) {\n    return null;\n  }\n  const base = fileName.slice(0, -5);\n  const partitionMatch = base.match(/^(.*)_p\\d{3}$/);\n  const name = partitionMatch ? partitionMatch[1] : base;\n  return /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(name) ? name : null;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9376,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_21_fnv1a",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "fnv1a",
+  "line": 21,
+  "endLine": 28,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 635,
+  "fnEnd": 826,
+  "bodyStart": 657,
+  "bodyEnd": 826,
+  "sigText": "function fnv1a(value)",
+  "doc": "@param {string} value\n@returns {number}",
+  "bodyText": "{\n  let hash = 0x811c9dc5;\n  for (let i = 0; i < value.length; i++) {\n    hash ^= value.charCodeAt(i);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return hash >>> 0;\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.958,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_36_partitionIndexForId",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "partitionIndexForId",
+  "line": 36,
+  "endLine": 41,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1041,
+  "fnEnd": 1165,
+  "bodyStart": 1086,
+  "bodyEnd": 1165,
+  "sigText": "function partitionIndexForId(id, partitions)",
+  "doc": "Compute the partition file index for a document id.\n@param {string} id - Document id.\n@param {number} partitions - Partition count (>= 1).\n@returns {number} Partition index in [0, partitions).",
+  "bodyText": "{\n  if (partitions <= 1) {\n    return 0;\n  }\n  return fnv1a(id) % partitions;\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9639,
+   "er": 0,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_50_collectionFileName",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "collectionFileName",
+  "line": 50,
+  "endLine": 55,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1410,
+  "fnEnd": 1582,
+  "bodyStart": 1463,
+  "bodyEnd": 1582,
+  "sigText": "function collectionFileName(name, index, partitions)",
+  "doc": "Build the file name for a collection partition.\n@param {string} name - Collection name.\n@param {number} index - Partition index.\n@param {number} partitions - Partition count.\n@returns {string} File name (not full path).",
+  "bodyText": "{\n  if (partitions <= 1) {\n    return `${name}.json`;\n  }\n  return `${name}_p${String(index).padStart(3, \"0\")}.json`;\n}",
+  "metrics": {
+   "sloc": 6,
+   "cc": 2,
+   "params": 3
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9898,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_85_cleanupTmpFiles",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "cleanupTmpFiles",
+  "line": 85,
+  "endLine": 100,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 2347,
+  "fnEnd": 2696,
+  "bodyStart": 2383,
+  "bodyEnd": 2696,
+  "sigText": "async function cleanupTmpFiles(dir)",
+  "doc": "Remove leftover `.tmp` files from a previous crash.\n@param {string} dir\n@returns {Promise<string[]>} Removed file names.",
+  "bodyText": "{\n  const removed = [];\n  let entries = [];\n  try {\n    entries = await fsp.readdir(dir);\n  } catch {\n    return removed;\n  }\n  for (const entry of entries) {\n    if (entry.endsWith(\".tmp\")) {\n      await fsp.unlink(path.join(dir, entry)).catch(() => { });\n      removed.push(entry);\n    }\n  }\n  return removed;\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 3,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7597,
+   "er": 0,
+   "C_norm": 0.7444,
+   "C_score": 0.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 0,
+   "AC_score": 4,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_109_loadFile",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "loadFile",
+  "line": 109,
+  "endLine": 126,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 3021,
+  "fnEnd": 3481,
+  "bodyStart": 3051,
+  "bodyEnd": 3481,
+  "sigText": "async function loadFile(file)",
+  "doc": "Load one collection partition file from disk.\nA corrupted file is moved aside to `<file>.corrupt` and reported, never thrown:\na media server should boot with partial data rather than die on one bad file.\n@param {string} file - Full file path.\n@returns {Promise<{docs: object[], corrupted: boolean}>}",
+  "bodyText": "{\n  let raw;\n  try {\n    raw = await fsp.readFile(file, \"utf8\");\n  } catch {\n    return { docs: [], corrupted: false };\n  }\n  try {\n    const parsed = JSON.parse(raw);\n    if (!Array.isArray(parsed)) {\n      throw new TypeError(\"expected a JSON array\");\n    }\n    return { docs: parsed, corrupted: false };\n  } catch {\n    await fsp.rename(file, `${file}.corrupt`).catch(() => { });\n    return { docs: [], corrupted: true };\n  }\n}",
+  "metrics": {
+   "sloc": 18,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 2,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7697,
+   "er": 0,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 0,
+   "AC_score": 4,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_136_writeAtomic",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "writeAtomic",
+  "line": 136,
+  "endLine": 156,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 3844,
+  "fnEnd": 4333,
+  "bodyStart": 3897,
+  "bodyEnd": 4333,
+  "sigText": "async function writeAtomic(file, content, fsyncFile)",
+  "doc": "Atomically replace a file's content (temp + rename, optional fsync).\nAt any crash point the target is either the old or the new complete file.\n@param {string} file - Target file path.\n@param {string} content - Serialized content.\n@param {boolean} fsyncFile - fsync temp file before rename and directory after.\n@returns {Promise<void>}",
+  "bodyText": "{\n  const tmp = `${file}.tmp`;\n  const handle = await fsp.open(tmp, \"w\");\n  try {\n    await handle.writeFile(content, \"utf8\");\n    if (fsyncFile) {\n      await handle.sync();\n    }\n  } finally {\n    await handle.close();\n  }\n  await fsp.rename(tmp, file);\n  if (fsyncFile) {\n    const dirHandle = await fsp.open(path.dirname(file), \"r\");\n    try {\n      await dirHandle.sync();\n    } finally {\n      await dirHandle.close();\n    }\n  }\n}",
+  "metrics": {
+   "sloc": 21,
+   "cc": 3,
+   "params": 3
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 4,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6488,
+   "er": 0,
+   "C_norm": 0.9556,
+   "C_score": 2.6,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 0,
+   "AC_score": 8,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_178_parallelLimit",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "parallelLimit",
+  "line": 178,
+  "endLine": 188,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 4913,
+  "fnEnd": 5245,
+  "bodyStart": 4964,
+  "bodyEnd": 5245,
+  "sigText": "async function parallelLimit(items, limit, worker)",
+  "doc": "Run async workers over items with bounded concurrency.\n@template T\n@param {T[]} items\n@param {number} limit - Max concurrent workers (>= 1).\n@param {(item: T) => Promise<void>} worker\n@returns {Promise<void>}",
+  "bodyText": "{\n  const size = Math.max(1, limit);\n  let cursor = 0;\n  const runners = Array.from({ length: Math.min(size, items.length) }, async () => {\n    while (cursor < items.length) {\n      const item = items[cursor++];\n      await worker(item);\n    }\n  });\n  await Promise.all(runners);\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 2,
+   "params": 3
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7041,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 0,
+   "AC_score": 4,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_198_acquireLock",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "acquireLock",
+  "line": 198,
+  "endLine": 233,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 5551,
+  "fnEnd": 6442,
+  "bodyStart": 5583,
+  "bodyEnd": 6442,
+  "sigText": "async function acquireLock(dir)",
+  "doc": "Acquire a best-effort single-process lock for a data directory.\n@param {string} dir - Data directory.\n@returns {Promise<void>} Rejects when another live process holds the lock.",
+  "bodyText": "{\n  if (lockedDirs.has(dir)) {\n    throw new Error(`data dir ${dir} is already opened by this process`);\n  }\n  const lockPath = path.join(dir, \".lock\");\n  const pid = String(process.pid);\n  try {\n    await fsp.writeFile(lockPath, pid, { flag: \"wx\" });\n    lockedDirs.add(dir);\n    return;\n  } catch (error) {\n    if (error.code !== \"EEXIST\") {\n      throw error;\n    }\n  }\n  let holder = \"\";\n  try {\n    holder = (await fsp.readFile(lockPath, \"utf8\")).trim();\n  } catch {\n    holder = \"\";\n  }\n  let alive = false;\n  try {\n    if (holder) {\n      process.kill(Number(holder), 0);\n      alive = true;\n    }\n  } catch (error) {\n    alive = error.code === \"EPERM\";\n  }\n  if (alive && holder !== pid) {\n    throw new Error(`data dir ${dir} is locked by live process pid ${holder}`);\n  }\n  await fsp.writeFile(lockPath, pid, { flag: \"w\" });\n  lockedDirs.add(dir);\n}",
+  "metrics": {
+   "sloc": 36,
+   "cc": 9,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 6,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.3819,
+   "er": 0,
+   "C_norm": 0.4778,
+   "C_score": -1.7,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.3571,
+   "BC_score": 9,
+   "AC_norm": 0,
+   "AC_score": 3,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.027777778
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_persister.js_240_releaseLock",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/persister.js",
+  "fileHash": "5ba51f6c2c03e5cf9fde22a336fc7c75651a93af",
+  "name": "releaseLock",
+  "line": 240,
+  "endLine": 251,
+  "kind": "FunctionDeclaration",
+  "isAsync": true,
+  "fnStart": 6578,
+  "fnEnd": 6910,
+  "bodyStart": 6610,
+  "bodyEnd": 6910,
+  "sigText": "async function releaseLock(dir)",
+  "doc": "Release the lock if it still belongs to this process.\n@param {string} dir - Data directory.\n@returns {Promise<void>}",
+  "bodyText": "{\n  lockedDirs.delete(dir);\n  const lockPath = path.join(dir, \".lock\");\n  try {\n    const holder = (await fsp.readFile(lockPath, \"utf8\")).trim();\n    if (holder === String(process.pid)) {\n      await fsp.unlink(lockPath);\n    }\n  } catch {\n    // missing or unreadable lock — nothing to release\n  }\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 4,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6012,
+   "er": 0,
+   "C_norm": 0.6222,
+   "C_score": -0.4,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_query.js_17_getField",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "getField",
+  "line": 17,
+  "endLine": 27,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 620,
+  "fnEnd": 911,
+  "bodyStart": 654,
+  "bodyEnd": 911,
+  "sigText": "function getField(doc, fieldPath)",
+  "doc": "Read a (possibly nested) field from a document using dot notation.\n@param {object} doc - Document to read from.\n@param {string} fieldPath - Field path such as \"stream.name\".\n@returns {unknown} The field value, or undefined when any segment is missing.",
+  "bodyText": "{\n  const parts = fieldPath.split(\".\");\n  let current = doc;\n  for (const part of parts) {\n    if (current === null || current === undefined || typeof current !== \"object\") {\n      return undefined;\n    }\n    current = current[part];\n  }\n  return current;\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9382,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_query.js_35_deepEqual",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "deepEqual",
+  "line": 35,
+  "endLine": 43,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1056,
+  "fnEnd": 1277,
+  "bodyStart": 1081,
+  "bodyEnd": 1277,
+  "sigText": "function deepEqual(a, b)",
+  "doc": "Equality with array deep-compare (documents are plain JSON data).\n@param {unknown} a\n@param {unknown} b\n@returns {boolean}",
+  "bodyText": "{\n  if (a === b) {\n    return true;\n  }\n  if (Array.isArray(a) && Array.isArray(b)) {\n    return a.length === b.length && a.every((item, index) => deepEqual(item, b[index]));\n  }\n  return false;\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9333,
+   "er": 0,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/config.test.js",
+   "test/playurls.test.js",
+   "test/rate_sampler.test.js",
+   "test/relay.test.js",
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_query.js_50_isOrderedGreater",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "isOrderedGreater",
+  "line": 50,
+  "endLine": 58,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1353,
+  "fnEnd": 1576,
+  "bodyStart": 1385,
+  "bodyEnd": 1576,
+  "sigText": "function isOrderedGreater(a, b)",
+  "doc": "@param {unknown} a\n@param {unknown} b\n@returns {boolean}",
+  "bodyText": "{\n  if (typeof a === \"number\" && typeof b === \"number\") {\n    return a > b;\n  }\n  if (typeof a === \"string\" && typeof b === \"string\") {\n    return a > b;\n  }\n  return String(a) > String(b);\n}",
+  "metrics": {
+   "sloc": 9,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9433,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_query.js_66_matchCondition",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "matchCondition",
+  "line": 66,
+  "endLine": 77,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1828,
+  "fnEnd": 2270,
+  "bodyStart": 1870,
+  "bodyEnd": 2270,
+  "sigText": "function matchCondition(condition, value)",
+  "doc": "Evaluate a single field condition (either an operator object or an equality value).\n@param {unknown} condition - Operator object (e.g. { $gte: 1 }) or literal value.\n@param {unknown} value - Actual field value.\n@returns {boolean}",
+  "bodyText": "{\n  if (condition !== null && typeof condition === \"object\" && !Array.isArray(condition)) {\n    const flags = typeof condition.$options === \"string\" ? condition.$options : \"\";\n    for (const [operator, operand] of Object.entries(condition)) {\n      if (!matchOperator(operator, operand, value, flags)) {\n        return false;\n      }\n    }\n    return true;\n  }\n  return deepEqual(condition, value);\n}",
+  "metrics": {
+   "sloc": 12,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8927,
+   "er": 0,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_query.js_87_matchOperator",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "matchOperator",
+  "line": 87,
+  "endLine": 134,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 2573,
+  "fnEnd": 4344,
+  "bodyStart": 2634,
+  "bodyEnd": 4344,
+  "sigText": "function matchOperator(operator, operand, value, regexFlags)",
+  "doc": "Evaluate one operator against a field value.\n@param {string} operator - Operator name such as \"$gte\".\n@param {unknown} operand - Operator operand.\n@param {unknown} value - Actual field value.\n@param {string} regexFlags - Flags from a sibling $options key.\n@returns {boolean}",
+  "bodyText": "{\n  switch (operator) {\n  case \"$eq\":\n    return deepEqual(operand, value);\n  case \"$ne\":\n    return !deepEqual(operand, value);\n  case \"$gt\":\n    return value !== undefined && value !== null && isOrderedGreater(value, operand);\n  case \"$gte\":\n    return value !== undefined && value !== null &&\n        (deepEqual(value, operand) || isOrderedGreater(value, operand));\n  case \"$lt\":\n    return value !== undefined && value !== null && isOrderedGreater(operand, value);\n  case \"$lte\":\n    return value !== undefined && value !== null &&\n        (deepEqual(value, operand) || isOrderedGreater(operand, value));\n  case \"$in\":\n    return Array.isArray(operand) && operand.some((item) => deepEqual(item, value));\n  case \"$nin\":\n    return !(Array.isArray(operand) && operand.some((item) => deepEqual(item, value)));\n  case \"$exists\":\n    return operand ? value !== undefined : value === undefined;\n  case \"$regex\": {\n    if (typeof value !== \"string\") {\n      return false;\n    }\n    const flags = operand instanceof RegExp\n      ? operand.flags\n      : (typeof operand === \"object\" && operand !== null && typeof operand.flags === \"string\"\n        ? operand.flags\n        : regexFlags);\n    const pattern = operand instanceof RegExp ? operand.source : String(operand);\n    return new RegExp(pattern, flags).test(value);\n  }\n  case \"$options\":\n    return true; // consumed by $regex\n  case \"$contains\":\n    if (typeof value === \"string\" && typeof operand === \"string\") {\n      return value.includes(operand);\n    }\n    if (Array.isArray(value)) {\n      return value.some((item) => deepEqual(item, operand));\n    }\n    return false;\n  default:\n    throw new TypeError(`Unsupported query operator: ${operator}`);\n  }\n}",
+  "metrics": {
+   "sloc": 48,
+   "cc": 35,
+   "params": 4
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 11,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7631,
+   "er": 0,
+   "C_norm": 0.9889,
+   "C_score": 2.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 34.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.3529,
+   "EL_score": 5.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_query.js_142_matchesFilter",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "matchesFilter",
+  "line": 142,
+  "endLine": 172,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4544,
+  "fnEnd": 5347,
+  "bodyStart": 4580,
+  "bodyEnd": 5347,
+  "sigText": "function matchesFilter(doc, filter)",
+  "doc": "Check whether a document matches a filter.\n@param {object} doc - Document to test.\n@param {object} filter - Filter object; an empty object matches everything.\n@returns {boolean}",
+  "bodyText": "{\n  for (const [key, condition] of Object.entries(filter)) {\n    switch (key) {\n    case \"$and\":\n      if (!Array.isArray(condition) || !condition.every((sub) => matchesFilter(doc, sub))) {\n        return false;\n      }\n      break;\n    case \"$or\":\n      if (!Array.isArray(condition) || !condition.some((sub) => matchesFilter(doc, sub))) {\n        return false;\n      }\n      break;\n    case \"$nor\":\n      if (!Array.isArray(condition) || condition.some((sub) => matchesFilter(doc, sub))) {\n        return false;\n      }\n      break;\n    case \"$not\":\n      if (matchesFilter(doc, condition)) {\n        return false;\n      }\n      break;\n    default:\n      if (!matchCondition(condition, getField(doc, key))) {\n        return false;\n      }\n    }\n  }\n  return true;\n}",
+  "metrics": {
+   "sloc": 31,
+   "cc": 14,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7813,
+   "er": 0,
+   "C_norm": 0.8222,
+   "C_score": 1.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0,
+   "BC_score": 14,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_store_query.js_180_compareForSort",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "compareForSort",
+  "line": 180,
+  "endLine": 194,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 5493,
+  "fnEnd": 5768,
+  "bodyStart": 5523,
+  "bodyEnd": 5768,
+  "sigText": "function compareForSort(a, b)",
+  "doc": "Compare two values for sorting (missing/null first when ascending).\n@param {unknown} a\n@param {unknown} b\n@returns {number}",
+  "bodyText": "{\n  if (a === b) {\n    return 0;\n  }\n  if (a === undefined || a === null) {\n    return -1;\n  }\n  if (b === undefined || b === null) {\n    return 1;\n  }\n  if (isOrderedGreater(a, b)) {\n    return 1;\n  }\n  return isOrderedGreater(b, a) ? -1 : 0;\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 8,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8927,
+   "er": 0,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_store_query.js_202_sortDocs",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/store/query.js",
+  "fileHash": "2e4d328a310a86ab21d465756bc1a832f449b4dc",
+  "name": "sortDocs",
+  "line": 202,
+  "endLine": 216,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 6010,
+  "fnEnd": 6478,
+  "bodyStart": 6040,
+  "bodyEnd": 6478,
+  "sigText": "function sortDocs(docs, sort)",
+  "doc": "Sort documents in place by a sort spec.\n@param {object[]} docs - Documents to sort.\n@param {object|Array<[string, number]>} sort - Either { field: 1|-1 } or [[\"field\", 1|-1]].\n@returns {object[]} The same array, sorted.",
+  "bodyText": "{\n  const entries = Array.isArray(sort)\n    ? sort.map((entry) => Array.isArray(entry) ? entry : [entry, 1])\n    : Object.entries(sort);\n  docs.sort((a, b) => {\n    for (const [field, direction] of entries) {\n      const result = compareForSort(getField(a, field), getField(b, field));\n      if (result !== 0) {\n        return direction === -1 || direction === \"desc\" ? -result : result;\n      }\n    }\n    return 0;\n  });\n  return docs;\n}",
+  "metrics": {
+   "sloc": 15,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8878,
+   "er": 0,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5357,
+   "BC_score": 6.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/store.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_auth.js_200_migratePassword",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/auth.js",
+  "fileHash": "366be54a6ec4570ccd5f85608ee11bf23873d24c",
+  "name": "migratePassword",
+  "line": 200,
+  "endLine": 211,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6176,
+  "fnEnd": 6616,
+  "bodyStart": 6205,
+  "bodyEnd": 6616,
+  "sigText": "static migratePassword(user)",
+  "doc": "Upgrade a user's plaintext password to a scrypt hash and persist it\nwhen Context.configFile is set (CLI mode).\n@param {{username: string, password: string}} user - Config user entry",
+  "bodyText": "{\n    const plain = String(user.password);\n    user.password = hashPassword(plain);\n    logger.info(`API: Password storage for user ${user.username} upgraded to scrypt hash`);\n    if (Context.configFile) {\n      try {\n        fs.writeFileSync(Context.configFile, JSON.stringify(Context.config, null, 4));\n      } catch (error) {\n        logger.error(`Persist config failed: ${error.message}`);\n      }\n    }\n  }",
+  "metrics": {
+   "sloc": 12,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 0,
+    "project": 6
+   }
+  },
+  "human": {
+   "cts": 0.6177,
+   "er": 0,
+   "C_norm": 0.7,
+   "C_score": 0.3,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.25
+  },
+  "blame": {
+   "minTime": 1787536486,
+   "maxTime": 1787569459,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_config.js_93_getPath",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/config.js",
+  "fileHash": "41b8e0615942190c45f8eae073bfe3312438c8f5",
+  "name": "getPath",
+  "line": 93,
+  "endLine": 100,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3512,
+  "fnEnd": 3721,
+  "bodyStart": 3540,
+  "bodyEnd": 3721,
+  "sigText": "function getPath(obj, path)",
+  "doc": "Read a dotted path (\"rtmp.port\") from a nested object.",
+  "bodyText": "{\n  let node = obj;\n  for (const key of path) {\n    if (node === undefined || node === null || typeof node !== \"object\") return undefined;\n    node = node[key];\n  }\n  return node;\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9382,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787564891,
+   "maxTime": 1787564891,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_config.js_103_setPath",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/config.js",
+  "fileHash": "41b8e0615942190c45f8eae073bfe3312438c8f5",
+  "name": "setPath",
+  "line": 103,
+  "endLine": 112,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 3803,
+  "fnEnd": 4077,
+  "bodyStart": 3838,
+  "bodyEnd": 4077,
+  "sigText": "function setPath(obj, path, value)",
+  "doc": "Write a dotted path into a nested object, creating intermediate objects.",
+  "bodyText": "{\n  let node = obj;\n  for (let i = 0; i < path.length - 1; i++) {\n    if (typeof node[path[i]] !== \"object\" || node[path[i]] === null) {\n      node[path[i]] = {};\n    }\n    node = node[path[i]];\n  }\n  node[path[path.length - 1]] = value;\n}",
+  "metrics": {
+   "sloc": 10,
+   "cc": 4,
+   "params": 3
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8214,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787563324,
+   "maxTime": 1787564891,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_config.js_120_crossFieldErrors",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/config.js",
+  "fileHash": "41b8e0615942190c45f8eae073bfe3312438c8f5",
+  "name": "crossFieldErrors",
+  "line": 120,
+  "endLine": 131,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 4292,
+  "fnEnd": 4830,
+  "bodyStart": 4326,
+  "bodyEnd": 4830,
+  "sigText": "function crossFieldErrors(config)",
+  "doc": "Cross-field rules checked against the merged configuration after the\npatch is applied. Returns a list of error messages.\n@param {object} config - merged Context.config\n@returns {Array<string>}",
+  "bodyText": "{\n  const errors = [];\n  if ((config.auth?.play || config.auth?.publish) && !String(config.auth?.secret ?? \"\").trim()) {\n    errors.push(\"auth.secret must be non-empty when auth.play or auth.publish is enabled\");\n  }\n  for (const tls of [\"rtmps\", \"https\"]) {\n    if (config[tls]?.port && (String(config[tls].key ?? \"\").trim() === \"\" || String(config[tls].cert ?? \"\").trim() === \"\")) {\n      errors.push(`${tls}.key and ${tls}.cert must be non-empty when ${tls}.port is set`);\n    }\n  }\n  return errors;\n}",
+  "metrics": {
+   "sloc": 12,
+   "cc": 11,
+   "params": 1
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8611,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.25,
+   "BC_score": 10.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787564891,
+   "maxTime": 1787564891,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_config.js_146_getConfig",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/config.js",
+  "fileHash": "41b8e0615942190c45f8eae073bfe3312438c8f5",
+  "name": "getConfig",
+  "line": 146,
+  "endLine": 155,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5258,
+  "fnEnd": 5512,
+  "bodyStart": 5272,
+  "bodyEnd": 5512,
+  "sigText": "(req, res) =>",
+  "doc": "Get the current configuration (editable subset only).\nGET /api/v1/config\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    const data = {};\n    for (const path of EDITABLE_PATHS) {\n      const value = getPath(Context.config, path);\n      if (value !== undefined) {\n        setPath(data, path, value);\n      }\n    }\n    res.json({ success: true, data });\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8115,
+   "er": 0,
+   "C_norm": 0.8444,
+   "C_score": 1.6,
+   "O_norm": 0.25,
+   "O_score": 0.5,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787563324,
+   "maxTime": 1787564891,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_config.js_164_updateConfig",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/config.js",
+  "fileHash": "41b8e0615942190c45f8eae073bfe3312438c8f5",
+  "name": "updateConfig",
+  "line": 164,
+  "endLine": 231,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5772,
+  "fnEnd": 8300,
+  "bodyStart": 5786,
+  "bodyEnd": 8300,
+  "sigText": "(req, res) =>",
+  "doc": "Validate and apply a configuration patch, then persist to the config file.\nPUT /api/v1/config\nBody: partial config object, e.g. { rtmp: { port: 1936 } }\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    try {\n      const patch = req.body;\n      if (!patch || typeof patch !== \"object\" || Array.isArray(patch)) {\n        res.status(400).json({ success: false, error: \"Request body must be a config object\" });\n        return;\n      }\n\n      // Collect the patch fields that fall inside the editable whitelist.\n      const applied = [];\n      for (const path of EDITABLE_PATHS) {\n        const dotted = path.join(\".\");\n        const value = getPath(patch, path);\n        if (value === undefined) continue;\n\n        const validator = FIELD_VALIDATORS[dotted];\n        const error = typeof validator === \"function\" ? validator(value, dotted) : `Field ${dotted} is not editable`;\n        if (error) {\n          res.status(400).json({ success: false, error });\n          return;\n        }\n        applied.push([path, typeof value === \"string\" ? value.trim() : value]);\n      }\n\n      if (applied.length === 0) {\n        res.status(400).json({ success: false, error: \"No editable config fields in request body\" });\n        return;\n      }\n\n      // Apply onto a clone first so cross-field validation can never leave a\n      // half-written Context.config behind on rejection.\n      const merged = structuredClone(Context.config);\n      for (const [path, value] of applied) {\n        setPath(merged, path, value);\n      }\n\n      const crossErrors = crossFieldErrors(merged);\n      if (crossErrors.length > 0) {\n        res.status(400).json({ success: false, error: crossErrors.join(\"; \") });\n        return;\n      }\n\n      Context.config = merged;\n      const appliedKeys = applied.map(([path]) => path.join(\".\"));\n\n      if (Context.configFile) {\n        try {\n          fs.writeFileSync(Context.configFile, JSON.stringify(Context.config, null, 4));\n        } catch (error) {\n          logger.error(`API: Write config file failed: ${error.message}`);\n          res.status(500).json({ success: false, error: \"Failed to write config file\" });\n          return;\n        }\n      } else {\n        logger.warn(\"API: configFile not set; config update is in-memory only and will be lost on restart\");\n      }\n\n      res.json({\n        success: true,\n        data: { updated: appliedKeys },\n        message: \"Config saved. Port and path changes take effect after restart.\"\n      });\n      logger.info(`API: Updated config fields: ${appliedKeys.join(\", \")}`);\n    } catch (error) {\n      logger.error(`API: Update config failed: ${error.message}`);\n      res.status(500).json({ success: false, error: error.message });\n    }\n  }",
+  "metrics": {
+   "sloc": 57,
+   "cc": 15,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 2,
+    "file": 5,
+    "project": 9
+   }
+  },
+  "human": {
+   "cts": 0.5159,
+   "er": 0,
+   "C_norm": 0.6111,
+   "C_score": -0.5,
+   "O_norm": 1,
+   "O_score": 4,
+   "BC_norm": 0,
+   "BC_score": 15.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 9,
+   "SEI_norm": 0,
+   "SEI_score": 0.073529412
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787564891,
+   "postShare": 1,
+   "commits": 4
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_events.js_55_streamEvents",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/events.js",
+  "fileHash": "968df06e8b4e9eb59c78533c01941cd922ce5e01",
+  "name": "streamEvents",
+  "line": 55,
+  "endLine": 102,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1642,
+  "fnEnd": 3071,
+  "bodyStart": 1672,
+  "bodyEnd": 3071,
+  "sigText": "static streamEvents(req, res)",
+  "doc": "Stream lifecycle events over Server-Sent Events.\nEvery SSE_EVENTS emission on Context.eventEmitter is forwarded as an\nSSE event whose data is the session summary JSON. Listeners and the\nheartbeat timer are removed when the client disconnects.\nGET /api/v1/events\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    res.status(200);\n    res.set({\n      \"Content-Type\": \"text/event-stream; charset=utf-8\",\n      \"Cache-Control\": \"no-cache, no-transform\",\n      \"Connection\": \"keep-alive\",\n      \"X-Accel-Buffering\": \"no\"\n    });\n    res.flushHeaders?.();\n    res.write(\"retry: 3000\\n\\n\");\n\n    /** @type {Array<[string, (session: BaseSession) => void]>} */\n    const listeners = SSE_EVENTS.map(eventName => {\n      const listener = session => {\n        // writing to a half-closed socket throws; a dropped event is harmless\n        try {\n          res.write(`event: ${eventName}\\ndata: ${JSON.stringify(toEventPayload(session))}\\n\\n`);\n        } catch (error) {\n          logger.debug(`SSE write for ${eventName} failed: ${error.message}`);\n        }\n      };\n      Context.eventEmitter.on(eventName, listener);\n      return [eventName, listener];\n    });\n\n    const ping = setInterval(() => {\n      try {\n        res.write(\": ping\\n\\n\");\n      } catch (error) {\n        logger.debug(`SSE ping failed: ${error.message}`);\n      }\n    }, PING_INTERVAL_MS);\n    ping.unref();\n\n    let cleaned = false;\n    const cleanup = () => {\n      if (cleaned) {\n        return;\n      }\n      cleaned = true;\n      clearInterval(ping);\n      for (const [eventName, listener] of listeners) {\n        Context.eventEmitter.off(eventName, listener);\n      }\n    };\n    req.on(\"close\", cleanup);\n    res.on(\"close\", cleanup);\n  }",
+  "metrics": {
+   "sloc": 43,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 2,
+    "file": 3,
+    "project": 4
+   }
+  },
+  "human": {
+   "cts": 0.408,
+   "er": 0,
+   "C_norm": 0.5889,
+   "C_score": -0.7,
+   "O_norm": 1,
+   "O_score": 5,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 0,
+   "AC_score": 2,
+   "EC_norm": 0,
+   "EC_score": 4.5,
+   "EL_norm": 0.5882,
+   "EL_score": 3.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.0625
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_history.js_29_listHistory",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/history.js",
+  "fileHash": "9dad328135c78ecdc52064cd7b61f072f25504b4",
+  "name": "listHistory",
+  "line": 29,
+  "endLine": 106,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1023,
+  "fnEnd": 3784,
+  "bodyStart": 1037,
+  "bodyEnd": 3784,
+  "sigText": "(req, res) =>",
+  "doc": "List publish history entries, newest first by default. Each entry carries\nthe number of plays during that publish.\nGET /api/v1/history?streamPath=&ip=&search=&start=&end=&page=1&pageSize=20\nstart/end filter on startTime, as ms timestamps or ISO/date strings; a\ndate-only \"end\" is inclusive (covers that whole day).\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    try {\n      const store = Context.store;\n      if (!store?.opened) {\n        res.status(503).json({ success: false, error: \"Store is not available\" });\n        return;\n      }\n\n      /**\n       * Parse a range boundary into a ms timestamp; a date-only \"end\" rolls\n       * to the end of that day so the day is fully covered.\n       * @param {string} value\n       * @param {\"start\"|\"end\"} edge\n       * @returns {number | null}\n       */\n      const parseTime = (value, edge) => {\n        if (typeof value !== \"string\" || !value) {\n          return null;\n        }\n        const ms = /^\\d{13}$/.test(value) ? Number(value) : Date.parse(value);\n        if (!Number.isFinite(ms)) {\n          return null;\n        }\n        if (edge === \"end\" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n          return ms + 24 * 3600 * 1000 - 1;\n        }\n        return ms;\n      };\n\n      const start = parseTime(req.query.start, \"start\");\n      const end = parseTime(req.query.end, \"end\");\n      if (start !== null && end !== null && start > end) {\n        res.status(400).json({ success: false, error: \"start must not be later than end\" });\n        return;\n      }\n\n      const filter = {};\n      if (start !== null || end !== null) {\n        filter.startTime = {};\n        if (start !== null) {\n          filter.startTime.$gte = start;\n        }\n        if (end !== null) {\n          filter.startTime.$lte = end;\n        }\n      }\n      if (typeof req.query.streamPath === \"string\" && req.query.streamPath) {\n        filter.streamPath = req.query.streamPath;\n      }\n      if (typeof req.query.search === \"string\" && req.query.search) {\n        // substring match across streamPath and ip for the console's search box\n        filter.$or = [\n          { streamPath: { $contains: req.query.search } },\n          { ip: { $contains: req.query.search } }\n        ];\n      }\n      if (typeof req.query.ip === \"string\" && req.query.ip) {\n        filter.ip = req.query.ip;\n      }\n      if (typeof req.query.protocol === \"string\" && req.query.protocol) {\n        filter.protocol = req.query.protocol;\n      }\n\n      const page = Math.max(1, parseInt(req.query.page, 10) || 1);\n      const pageSize = Math.min(100, Math.max(1, parseInt(req.query.pageSize, 10) || 20));\n      const history = store.collection(\"stream_history\");\n      const total = history.count(filter);\n      const items = history.find(filter, {\n        sort: [[\"startTime\", -1]],\n        skip: (page - 1) * pageSize,\n        limit: pageSize\n      });\n      res.json({ success: true, data: { items, count: total, page, pageSize } });\n    } catch (error) {\n      logger.error(`API: List history failed: ${error.message}`);\n      res.status(500).json({ success: false, error: error.message });\n    }\n  }",
+  "metrics": {
+   "sloc": 66,
+   "cc": 26,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.6467,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 1,
+   "O_score": 4,
+   "BC_norm": 0,
+   "BC_score": 26,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0,
+   "SEI_score": 0.038461538
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787553495,
+   "postShare": 1,
+   "commits": 3
+  },
+  "testFiles": [
+   "test/persistence.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_history.js_44_parseTime",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/history.js",
+  "fileHash": "9dad328135c78ecdc52064cd7b61f072f25504b4",
+  "name": "parseTime",
+  "line": 44,
+  "endLine": 56,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1504,
+  "fnEnd": 1902,
+  "bodyStart": 1521,
+  "bodyEnd": 1902,
+  "sigText": "const parseTime = (value, edge) =>",
+  "doc": "Parse a range boundary into a ms timestamp; a date-only \"end\" rolls\nto the end of that day so the day is fully covered.\n@param {string} value\n@param {\"start\"|\"end\"} edge\n@returns {number | null}",
+  "bodyText": "{\n        if (typeof value !== \"string\" || !value) {\n          return null;\n        }\n        const ms = /^\\d{13}$/.test(value) ? Number(value) : Date.parse(value);\n        if (!Number.isFinite(ms)) {\n          return null;\n        }\n        if (edge === \"end\" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n          return ms + 24 * 3600 * 1000 - 1;\n        }\n        return ms;\n      }",
+  "metrics": {
+   "sloc": 13,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9229,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787553495,
+   "maxTime": 1787553495,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_history.js_114_deleteHistory",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/history.js",
+  "fileHash": "9dad328135c78ecdc52064cd7b61f072f25504b4",
+  "name": "deleteHistory",
+  "line": 114,
+  "endLine": 135,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 4004,
+  "fnEnd": 4914,
+  "bodyStart": 4018,
+  "bodyEnd": 4914,
+  "sigText": "(req, res) =>",
+  "doc": "Delete history entries. Without a streamPath the whole history is cleared.\nDELETE /api/v1/history?streamPath=/live/x\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    try {\n      const store = Context.store;\n      if (!store?.opened) {\n        res.status(503).json({ success: false, error: \"Store is not available\" });\n        return;\n      }\n      const history = store.collection(\"stream_history\");\n      const streamPath = req.query.streamPath;\n      if (typeof streamPath === \"string\" && streamPath) {\n        const removed = history.deleteMany({ streamPath });\n        res.json({ success: true, message: `Removed ${removed} history record(s) for ${streamPath}` });\n      } else {\n        const removed = history.clear();\n        res.json({ success: true, message: `Cleared ${removed} history record(s)` });\n      }\n      logger.info(`API: History cleanup (${streamPath ?? \"all\"})`);\n    } catch (error) {\n      logger.error(`API: Delete history failed: ${error.message}`);\n      res.status(500).json({ success: false, error: error.message });\n    }\n  }",
+  "metrics": {
+   "sloc": 22,
+   "cc": 6,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.7552,
+   "er": 0,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6071,
+   "BC_score": 5.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.181818182
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_password_hash.js_50_verifyPassword",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/password_hash.js",
+  "fileHash": "20a5716e996b5b2bd630934f02d8c58ec69ce57d",
+  "name": "verifyPassword",
+  "line": 50,
+  "endLine": 66,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1567,
+  "fnEnd": 2168,
+  "bodyStart": 1606,
+  "bodyEnd": 2168,
+  "sigText": "function verifyPassword(plain, stored)",
+  "doc": "Verify a plaintext password against a stored scrypt hash.\nNon-hash or malformed stored values verify as false.\n@param {string} plain - Plaintext password to check\n@param {string} stored - Stored password string (hash format)\n@returns {boolean} True when the password matches",
+  "bodyText": "{\n  try {\n    const parts = String(stored).split(\"$\");\n    if (parts.length !== 6 || parts[0] !== \"scrypt\") {\n      return false;\n    }\n    const N = parseInt(parts[1], 10);\n    const r = parseInt(parts[2], 10);\n    const p = parseInt(parts[3], 10);\n    const salt = Buffer.from(parts[4], \"hex\");\n    const expected = Buffer.from(parts[5], \"hex\");\n    const actual = crypto.scryptSync(String(plain), salt, expected.length, { N, r, p });\n    return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);\n  } catch {\n    return false;\n  }\n}",
+  "metrics": {
+   "sloc": 17,
+   "cc": 5,
+   "params": 2
+  },
+  "context": {
+   "level": "library",
+   "counts": {
+    "library": 2,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.696,
+   "er": 0,
+   "C_norm": 0.3111,
+   "C_score": -3.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.6786,
+   "BC_score": 4.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0,
+   "SEI_score": 0.117647059
+  },
+  "blame": {
+   "minTime": 1787569459,
+   "maxTime": 1787569459,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/auth.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_records.js_42_listRecords",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/records.js",
+  "fileHash": "b922c426910a33069fdf31341a5ab4ba4412d3da",
+  "name": "listRecords",
+  "line": 42,
+  "endLine": 117,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1461,
+  "fnEnd": 4272,
+  "bodyStart": 1475,
+  "bodyEnd": 4272,
+  "sigText": "(req, res) =>",
+  "doc": "List recordings, newest first by default.\nGET /api/v1/records?streamPath=&status=&start=&end=&page=1&pageSize=20\nstart/end filter on startTime, as ms timestamps or ISO/date strings; a\ndate-only \"end\" is inclusive (covers that whole day).\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    try {\n      const store = Context.store;\n      if (!store?.opened) {\n        res.status(503).json({ success: false, error: \"Store is not available\" });\n        return;\n      }\n      /**\n       * Parse a range boundary into a ms timestamp; a date-only \"end\" rolls\n       * to the end of that day so the day is fully covered.\n       * @param {string} value\n       * @param {\"start\"|\"end\"} edge\n       * @returns {number | null}\n       */\n      const parseTime = (value, edge) => {\n        if (typeof value !== \"string\" || !value) {\n          return null;\n        }\n        const ms = /^\\d{13}$/.test(value) ? Number(value) : Date.parse(value);\n        if (!Number.isFinite(ms)) {\n          return null;\n        }\n        if (edge === \"end\" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n          return ms + 24 * 3600 * 1000 - 1;\n        }\n        return ms;\n      };\n      const start = parseTime(req.query.start, \"start\");\n      const end = parseTime(req.query.end, \"end\");\n      if (start !== null && end !== null && start > end) {\n        res.status(400).json({ success: false, error: \"start must not be later than end\" });\n        return;\n      }\n      const filter = {};\n      if (start !== null || end !== null) {\n        filter.startTime = {};\n        if (start !== null) {\n          filter.startTime.$gte = start;\n        }\n        if (end !== null) {\n          filter.startTime.$lte = end;\n        }\n      }\n      if (typeof req.query.streamPath === \"string\" && req.query.streamPath) {\n        filter.streamPath = req.query.streamPath;\n      }\n      if (typeof req.query.search === \"string\" && req.query.search) {\n        // substring match across streamPath and name for the console's search box\n        filter.$or = [\n          { streamPath: { $contains: req.query.search } },\n          { name: { $contains: req.query.search } }\n        ];\n      }\n      if (req.query.status === \"recording\" || req.query.status === \"done\") {\n        filter.status = req.query.status;\n      }\n      const { page, pageSize, sort } = RecordsHandler._pagination(req);\n      const records = store.collection(\"records\");\n      const total = records.count(filter);\n      const items = records.find(filter, { sort, skip: (page - 1) * pageSize, limit: pageSize });\n      // aggregates for the whole filter, not just this page\n      let totalDuration = 0;\n      let totalSize = 0;\n      for (const doc of records.find(filter)) {\n        totalDuration += doc.duration ?? 0;\n        totalSize += doc.size ?? 0;\n      }\n      res.json({\n        success: true,\n        data: { items, count: total, page, pageSize, totalDuration, totalSize }\n      });\n    } catch (error) {\n      logger.error(`API: List records failed: ${error.message}`);\n      res.status(500).json({ success: false, error: error.message });\n    }\n  }",
+  "metrics": {
+   "sloc": 67,
+   "cc": 25,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7099,
+   "er": 0,
+   "C_norm": 0.8556,
+   "C_score": 1.7,
+   "O_norm": 1,
+   "O_score": 4,
+   "BC_norm": 0,
+   "BC_score": 25,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 0.4079,
+   "SEI_score": 0.013157895
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787560869,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/persistence.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_records.js_56_parseTime",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/records.js",
+  "fileHash": "b922c426910a33069fdf31341a5ab4ba4412d3da",
+  "name": "parseTime",
+  "line": 56,
+  "endLine": 68,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 1941,
+  "fnEnd": 2339,
+  "bodyStart": 1958,
+  "bodyEnd": 2339,
+  "sigText": "const parseTime = (value, edge) =>",
+  "doc": "Parse a range boundary into a ms timestamp; a date-only \"end\" rolls\nto the end of that day so the day is fully covered.\n@param {string} value\n@param {\"start\"|\"end\"} edge\n@returns {number | null}",
+  "bodyText": "{\n        if (typeof value !== \"string\" || !value) {\n          return null;\n        }\n        const ms = /^\\d{13}$/.test(value) ? Number(value) : Date.parse(value);\n        if (!Number.isFinite(ms)) {\n          return null;\n        }\n        if (edge === \"end\" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n          return ms + 24 * 3600 * 1000 - 1;\n        }\n        return ms;\n      }",
+  "metrics": {
+   "sloc": 13,
+   "cc": 7,
+   "params": 2
+  },
+  "context": {
+   "level": "self_contained",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9229,
+   "er": 0,
+   "C_norm": 0.8889,
+   "C_score": 2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5714,
+   "BC_score": 6,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787560869,
+   "maxTime": 1787560869,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_api_handlers_records.js_125_getRecord",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/records.js",
+  "fileHash": "b922c426910a33069fdf31341a5ab4ba4412d3da",
+  "name": "getRecord",
+  "line": 125,
+  "endLine": 142,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 4420,
+  "fnEnd": 5030,
+  "bodyStart": 4434,
+  "bodyEnd": 5030,
+  "sigText": "(req, res) =>",
+  "doc": "Get one recording by id.\nGET /api/v1/records/:id\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    try {\n      const store = Context.store;\n      if (!store?.opened) {\n        res.status(503).json({ success: false, error: \"Store is not available\" });\n        return;\n      }\n      const doc = store.collection(\"records\").get(req.params.id);\n      if (!doc) {\n        res.status(404).json({ success: false, error: `Record not found: ${req.params.id}` });\n        return;\n      }\n      res.json({ success: true, data: doc });\n    } catch (error) {\n      logger.error(`API: Get record failed: ${error.message}`);\n      res.status(500).json({ success: false, error: error.message });\n    }\n  }",
+  "metrics": {
+   "sloc": 18,
+   "cc": 4,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.7856,
+   "er": 0,
+   "C_norm": 0.8667,
+   "C_score": 1.8,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 0,
+   "SEI_score": 0.055555556
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_records.js_151_deleteRecord",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/records.js",
+  "fileHash": "b922c426910a33069fdf31341a5ab4ba4412d3da",
+  "name": "deleteRecord",
+  "line": 151,
+  "endLine": 199,
+  "kind": "ArrowFunctionExpression",
+  "isAsync": false,
+  "fnStart": 5294,
+  "fnEnd": 7021,
+  "bodyStart": 5308,
+  "bodyEnd": 7021,
+  "sigText": "(req, res) =>",
+  "doc": "Delete a recording entry; pass ?file=true to also delete the flv file\n(only allowed inside the configured record path).\nDELETE /api/v1/records/:id?file=true\n@param {Request} req\n@param {Response} res",
+  "bodyText": "{\n    try {\n      const store = Context.store;\n      if (!store?.opened) {\n        res.status(503).json({ success: false, error: \"Store is not available\" });\n        return;\n      }\n      const records = store.collection(\"records\");\n      const doc = records.get(req.params.id);\n      if (!doc) {\n        res.status(404).json({ success: false, error: `Record not found: ${req.params.id}` });\n        return;\n      }\n      if (doc.status === \"recording\") {\n        res.status(409).json({ success: false, error: \"Recording in progress; stop the stream first\" });\n        return;\n      }\n\n      let fileDeleted = false;\n      if (req.query.file === \"true\") {\n        const recordRoot = path.resolve(Context.config.record?.path ?? \"\");\n        const target = path.resolve(doc.filePath ?? \"\");\n        if (!recordRoot || !target.startsWith(recordRoot + path.sep)) {\n          res.status(400).json({ success: false, error: \"Refusing to delete a file outside the record path\" });\n          return;\n        }\n        try {\n          fs.unlinkSync(target);\n        } catch (error) {\n          if (error.code !== \"ENOENT\") {\n            throw error;\n          }\n          // already gone — the metadata entry is still removed below\n        }\n        fileDeleted = true;\n      }\n\n      records.delete(req.params.id);\n      res.json({\n        success: true,\n        message: `Record removed: ${req.params.id}${fileDeleted ? \" (file deleted)\" : \"\"}`,\n        fileDeleted\n      });\n      logger.info(`API: Deleted record ${req.params.id} (${doc.filePath})`);\n    } catch (error) {\n      logger.error(`API: Delete record failed: ${error.message}`);\n      res.status(500).json({ success: false, error: error.message });\n    }\n  }",
+  "metrics": {
+   "sloc": 46,
+   "cc": 13,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 4,
+    "file": 0,
+    "project": 4
+   }
+  },
+  "human": {
+   "cts": 0.6185,
+   "er": 0,
+   "C_norm": 0.8,
+   "C_score": 1.2,
+   "O_norm": 1,
+   "O_score": 3.5,
+   "BC_norm": 0,
+   "BC_score": 14,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 0,
+   "SEI_score": 0.06122449
+  },
+  "blame": {
+   "minTime": 1787467315,
+   "maxTime": 1787467315,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/persistence.test.js"
+  ]
+ },
+ {
+  "id": "src_api_handlers_streams.js_35_parseTtl",
+  "repo": "illuspas__Node-Media-Server",
+  "set": "post-cutoff",
+  "file": "src/api/handlers/streams.js",
+  "fileHash": "b56fff4e8fed95ddb72efd7ae979c0f366a1333b",
+  "name": "parseTtl",
+  "line": 35,
+  "endLine": 42,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1005,
+  "fnEnd": 1264,
+  "bodyStart": 1028,
+  "bodyEnd": 1264,
+  "sigText": "function parseTtl(raw)",
+  "doc": "Clamp the ttl query parameter to a sane range.\n@param {any} raw - req.query.ttl (string, string[] or undefined)\n@returns {number}",
+  "bodyText": "{\n  const first = Array.isArray(raw) ? raw[0] : raw;\n  const parsed = parseInt(first, 10);\n  if (!Number.isFinite(parsed)) {\n    return DEFAULT_SIGN_TTL_SEC;\n  }\n  return Math.min(MAX_SIGN_TTL_SEC, Math.max(MIN_SIGN_TTL_SEC, parsed));\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.902,
+   "er": 0,
+   "C_norm": 0.6333,
+   "C_score": -0.3,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789017168,
+   "maxTime": 1789017168,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ }
+]

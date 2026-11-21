@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "src_Canvas.ts_145_setSizeIfChanged",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Canvas.ts",
+  "fileHash": "f1d81624d666a466236c410a12d78eb03d6ce0fd",
+  "name": "setSizeIfChanged",
+  "line": 145,
+  "endLine": 152,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 4903,
+  "fnEnd": 5109,
+  "bodyStart": 4951,
+  "bodyEnd": 5109,
+  "sigText": "setSizeIfChanged(width: number, height: number)",
+  "doc": "setSize() re-allocates and clears the canvas even for the same size,\nso lazily sized canvases use this to stay untouched when nothing changed",
+  "bodyText": "{\n    if (\n      this.width !== this._bitmapSize(width) ||\n      this.height !== this._bitmapSize(height)\n    ) {\n      this.setSize(width, height);\n    }\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8031,
+   "er": 0,
+   "C_norm": 1,
+   "C_score": 3,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787760318,
+   "maxTime": 1788744875,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/unit/Canvas-test.ts"
+  ]
+ },
+ {
+  "id": "src_Canvas.ts_199__prepareIsolationCanvas",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Canvas.ts",
+  "fileHash": "f1d81624d666a466236c410a12d78eb03d6ce0fd",
+  "name": "_prepareIsolationCanvas",
+  "line": 199,
+  "endLine": 251,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6724,
+  "fnEnd": 8801,
+  "bodyStart": 6762,
+  "bodyEnd": 8801,
+  "sigText": "_prepareIsolationCanvas(rect?: IRect)",
+  "doc": "A cleared surface over `rect` (in the current drawing space), or over the\nwhole canvas, in this canvas's device pixels. Siblings reuse it; nested\ngroups borrow from the surface itself, so they cannot clear a parent's\nunfinished image.",
+  "bodyText": "{\n    const { a, b, c, d, e, f } = this.getContext()._context.getTransform();\n    const view = this._isolationRect || this;\n    let x = 0,\n      y = 0,\n      width = view.width,\n      height = view.height;\n    if (rect) {\n      const box = new Transform([a, b, c, d, e, f])._getTransformedRect(rect);\n      // Round outwards, with a pixel for antialiasing.\n      x = Math.max(0, Math.floor(box.x) - 1);\n      y = Math.max(0, Math.floor(box.y) - 1);\n      width = Math.min(width, Math.ceil(box.x + box.width) + 1) - x;\n      height = Math.min(height, Math.ceil(box.y + box.height) + 1) - y;\n    }\n    if (!(width > 0 && height > 0)) {\n      // An empty source must still composite for copy/destination-in/etc.\n      x = y = 0;\n      width = height = 1;\n    }\n    const surface = (this._isolationCanvas ||= new SceneCanvas({\n      width: 0,\n      height: 0,\n      pixelRatio: this.pixelRatio,\n    }));\n    if (surface.width < width || surface.height < height) {\n      // Headroom on a short side, so a growing group does not reallocate\n      // every frame.\n      const ratio = this.pixelRatio;\n      const grow = (need: number, have: number, max: number) =>\n        Math.min(\n          max,\n          Math.ceil((have < need ? Math.max(need, have * 1.5) : have) / ratio)\n        );\n      surface.setSize(\n        grow(width, surface.width, this._logicalWidth),\n        grow(height, surface.height, this._logicalHeight)\n      );\n    }\n    surface._isolationRect = { x, y, width, height };\n    const peak = surface._isolationPeak;\n    peak.width = Math.max(peak.width, width);\n    peak.height = Math.max(peak.height, height);\n    const context = surface.getContext();\n    context.setTransform(1, 0, 0, 1, 0, 0);\n    context.clearRect(0, 0, width, height);\n    context.setTransform(a, b, c, d, e - x, f - y);\n    const parent = this.getContext();\n    context.imageSmoothingEnabled = parent.imageSmoothingEnabled;\n    context.imageSmoothingQuality = parent.imageSmoothingQuality;\n    context.direction = parent.direction;\n    return surface;\n  }",
+  "metrics": {
+   "sloc": 49,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 10,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7349,
+   "er": 0,
+   "C_norm": 0.6444,
+   "C_score": -0.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 9.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790161982,
+   "maxTime": 1790171479,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Canvas.ts_255__trimIsolationCanvas",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Canvas.ts",
+  "fileHash": "f1d81624d666a466236c410a12d78eb03d6ce0fd",
+  "name": "_trimIsolationCanvas",
+  "line": 255,
+  "endLine": 267,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 8951,
+  "fnEnd": 9421,
+  "bodyStart": 8974,
+  "bodyEnd": 9421,
+  "sigText": "_trimIsolationCanvas()",
+  "doc": "After a frame, free surfaces that ten frames in a row did not use or used\na small part of. Content that changes size keeps its surface.",
+  "bodyText": "{\n    const surface = this._isolationCanvas;\n    if (!surface) return;\n    const peak = surface._isolationPeak;\n    const low = surface.width * surface.height > 4 * peak.width * peak.height;\n    surface._isolationLowFrames = low ? surface._isolationLowFrames + 1 : 0;\n    if (surface._isolationLowFrames >= 10) {\n      this._releaseIsolationCanvas();\n    } else {\n      peak.width = peak.height = 0;\n      surface._trimIsolationCanvas();\n    }\n  }",
+  "metrics": {
+   "sloc": 13,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6771,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.1765,
+   "EL_score": 7,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790161982,
+   "maxTime": 1790161982,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Context.ts_899__applyDecorationStyle",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Context.ts",
+  "fileHash": "9df4ea331e841618a7636bdf0ff6a69c871327f0",
+  "name": "_applyDecorationStyle",
+  "line": 899,
+  "endLine": 908,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 21400,
+  "fnEnd": 21650,
+  "bodyStart": 21436,
+  "bodyEnd": 21650,
+  "sigText": "_applyDecorationStyle(shape: Shape)",
+  "doc": "Text decorations are drawn like the glyphs: with the fill, or with the\nstroke when the text is only outlined. False when the glyphs paint nothing.",
+  "bodyText": "{\n    if (shape.hasFill()) {\n      this.strokeStyle = this._getFillStyle(shape)!;\n    } else if (shape.hasStroke()) {\n      this._applyStrokeStyle(shape);\n    } else {\n      return false;\n    }\n    return true;\n  }",
+  "metrics": {
+   "sloc": 10,
+   "cc": 3,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.915,
+   "er": 0,
+   "C_norm": 0.8778,
+   "C_score": 1.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1789323614,
+   "maxTime": 1792767964,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Layer.ts_33_getHitShape",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Layer.ts",
+  "fileHash": "0d5d565515552fad56613854deb6e5298ed243ee",
+  "name": "getHitShape",
+  "line": 33,
+  "endLine": 37,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 1215,
+  "fnEnd": 1389,
+  "bodyStart": 1272,
+  "bodyEnd": 1389,
+  "sigText": "function getHitShape(data: Uint8ClampedArray, i: number)",
+  "doc": "the shape drawn at a pixel of the hit graph: an opaque pixel, or an edge\npixel that the shape covers by at least half, so that its colour read back\npremultiplied still rounds to the key of the shape (see getHitColorKey)",
+  "bodyText": "{\n  return data[i + 3] >= 128\n    ? shapes[Util.getHitColorKey(data[i], data[i + 1], data[i + 2])]\n    : undefined;\n}",
+  "metrics": {
+   "sloc": 5,
+   "cc": 2,
+   "params": 2
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 0,
+    "project": 2
+   }
+  },
+  "human": {
+   "cts": 0.9095,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788731548,
+   "maxTime": 1788731548,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Layer.ts_238__syncHitCanvasSize",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Layer.ts",
+  "fileHash": "0d5d565515552fad56613854deb6e5298ed243ee",
+  "name": "_syncHitCanvasSize",
+  "line": 238,
+  "endLine": 244,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6921,
+  "fnEnd": 7125,
+  "bodyStart": 6942,
+  "bodyEnd": 7125,
+  "sigText": "_syncHitCanvasSize()",
+  "doc": "the hit canvas is only allocated while the layer is listening;\nfor a non-listening layer it is kept released (0x0), so a purely\npresentational layer does not pay for a stage-sized hit bitmap\nhttps://github.com/konvajs/konva/issues/2009",
+  "bodyText": "{\n    const listening = this.isListening();\n    this.hitCanvas.setSizeIfChanged(\n      (listening ? this.getWidth() : 0) || 0,\n      (listening ? this.getHeight() : 0) || 0\n    );\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7846,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7143,
+   "BC_score": 4,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 1,
+   "EL_score": 0,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787760318,
+   "maxTime": 1787760318,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Layer.ts_454_shouldDrawHit",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Layer.ts",
+  "fileHash": "0d5d565515552fad56613854deb6e5298ed243ee",
+  "name": "shouldDrawHit",
+  "line": 454,
+  "endLine": 471,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 13786,
+  "fnEnd": 14268,
+  "bodyStart": 13812,
+  "bodyEnd": 14268,
+  "sigText": "shouldDrawHit(top?: Node)",
+  "doc": "the hit graph is skipped while a node of the layer (or the stage) is\ndragged or a transformer on the layer, or of a node on it, is\ntransforming, as the layer is redrawn every frame; the draw that follows\nrestores it",
+  "bodyText": "{\n    if (!super.shouldDrawHit(top)) {\n      return false;\n    }\n    if (top || Konva.hitOnDragEnabled) {\n      return true;\n    }\n    let underDrag = false;\n    DD._dragElements.forEach((elem) => {\n      if (\n        elem.dragStatus === 'dragging' &&\n        (elem.node === this.getStage() || elem.node.getLayer() === this)\n      ) {\n        underDrag = true;\n      }\n    });\n    return !underDrag && !Konva['Transformer']?._isLayerTransforming(this);\n  }",
+  "metrics": {
+   "sloc": 18,
+   "cc": 8,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 3
+   }
+  },
+  "human": {
+   "cts": 0.8147,
+   "er": 0,
+   "C_norm": 0.5556,
+   "C_score": -1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.5,
+   "BC_score": 7,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788744875,
+   "maxTime": 1789329194,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/unit/Layer-test.ts",
+   "test/unit/Node-test.ts"
+  ]
+ },
+ {
+  "id": "src_Node.ts_336__releaseCanvasCache",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Node.ts",
+  "fileHash": "816364b563065c5eaf8916584fa0802bc6653327",
+  "name": "_releaseCanvasCache",
+  "line": 336,
+  "endLine": 346,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 9422,
+  "fnEnd": 9685,
+  "bodyStart": 9444,
+  "bodyEnd": 9685,
+  "sigText": "_releaseCanvasCache()",
+  "doc": "drop the cached canvases and give their memory back",
+  "bodyText": "{\n    const cache = this._canvasCache;\n    if (cache) {\n      Util.releaseCanvas(\n        cache.scene._canvas,\n        cache.filter._canvas,\n        ...(cache.hit ? [cache.hit._canvas] : [])\n      );\n      this._canvasCache = null;\n    }\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.6967,
+   "er": 0,
+   "C_norm": 0.6667,
+   "C_score": 0,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8571,
+   "BC_score": 2,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.3529,
+   "EL_score": 5.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788711813,
+   "maxTime": 1788711813,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Node.ts_606__getCachedHitCanvas",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Node.ts",
+  "fileHash": "816364b563065c5eaf8916584fa0802bc6653327",
+  "name": "_getCachedHitCanvas",
+  "line": 606,
+  "endLine": 629,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 18226,
+  "fnEnd": 18989,
+  "bodyStart": 18276,
+  "bodyEnd": 18989,
+  "sigText": "_getCachedHitCanvas(top?: Node): HitCanvas | null",
+  "doc": "build the hit canvas of a cached node lazily - only when the hit graph\nis actually needed, so a non-listening node never allocates it\nhttps://github.com/konvajs/konva/issues/2009",
+  "bodyText": "{\n    // top === this means the node is drawing into its own cache right now:\n    // the build below re-enters drawHit for this very node, and consulting\n    // the not-yet-stored canvas again would recurse forever\n    if (top === this) {\n      return null;\n    }\n    const cache = this._getCanvasCache();\n    if (!cache) {\n      return null;\n    }\n    if (cache.hit) {\n      return cache.hit;\n    }\n    const hitCanvas = new HitCanvas(cache.hitConfig);\n    hitCanvas.isCache = true;\n    const hitContext = hitCanvas.getContext();\n    hitContext.save();\n    hitContext.translate(-cache.x, -cache.y);\n    this.drawHit(hitCanvas, this);\n    hitContext.restore();\n    cache.hit = hitCanvas;\n    return hitCanvas;\n  }",
+  "metrics": {
+   "sloc": 21,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.7353,
+   "er": 0,
+   "C_norm": 0.6556,
+   "C_score": -0.1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7059,
+   "EL_score": 2.5,
+   "SEI_norm": 0,
+   "SEI_score": 0.041666667
+  },
+  "blame": {
+   "minTime": 1787760318,
+   "maxTime": 1787760318,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Node.ts_956__prepareListeners",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Node.ts",
+  "fileHash": "816364b563065c5eaf8916584fa0802bc6653327",
+  "name": "_prepareListeners",
+  "line": 956,
+  "endLine": 963,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 29503,
+  "fnEnd": 29720,
+  "bodyStart": 29523,
+  "bodyEnd": 29720,
+  "sigText": "_prepareListeners()",
+  "doc": "listeners added to a prototype go into its own map, not the parent's,\nand the lists flattened from the prototype chain so far are stale",
+  "bodyText": "{\n    if (this === this.constructor.prototype) {\n      if (!this.hasOwnProperty('eventListeners')) {\n        this.eventListeners = {};\n      }\n      Node.protoListenerMap = new WeakMap();\n    }\n  }",
+  "metrics": {
+   "sloc": 8,
+   "cc": 3,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 5,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7647,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788735956,
+   "maxTime": 1788735956,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Node.ts_2503__notifySubtreeChange",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Node.ts",
+  "fileHash": "816364b563065c5eaf8916584fa0802bc6653327",
+  "name": "_notifySubtreeChange",
+  "line": 2503,
+  "endLine": 2509,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 74002,
+  "fnEnd": 74270,
+  "bodyStart": 74025,
+  "bodyEnd": 74270,
+  "sigText": "_notifySubtreeChange()",
+  "doc": "Tells the observers of this node and of its ancestors that something below\nthem changed. A node's own changes reach its observers through its change\nevents, so a draw request starts at the parent. A container calls this\nitself when its child list changes.",
+  "bodyText": "{\n    if (!Node._subtreeObserverCount) return;\n    for (let node: Node | null = this; node; node = node.parent) {\n      const observers = node._subtreeObservers;\n      if (observers) for (const o of observers) o._onSubtreeChange(node);\n    }\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 5,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.704,
+   "er": 0,
+   "C_norm": 0.7556,
+   "C_score": 0.8,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.6429,
+   "BC_score": 5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.5294,
+   "EL_score": 4,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791214861,
+   "maxTime": 1791214861,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_Stage.ts_228__getOwnerWindow",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Stage.ts",
+  "fileHash": "f1d7989498badb20d530bb6d6d4908ede993c7e0",
+  "name": "_getOwnerWindow",
+  "line": 228,
+  "endLine": 235,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 6824,
+  "fnEnd": 7168,
+  "bodyStart": 6857,
+  "bodyEnd": 7168,
+  "sigText": "_getOwnerWindow(): Window | null",
+  "doc": "The window the stage is rendered in. It is not always the window Konva was\nimported into: the container may belong to an iframe, or to a window\nopened with `window.open`.",
+  "bodyText": "{\n    const element = this.content || this.container();\n    // a document with no browsing context, such as one of `DOMParser`, has no\n    // window of its own. The window Konva was imported into is used then\n    return (\n      element?.ownerDocument?.defaultView || (Konva.isBrowser ? window : null)\n    );\n  }",
+  "metrics": {
+   "sloc": 6,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "project",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 1
+   }
+  },
+  "human": {
+   "cts": 0.8816,
+   "er": 0,
+   "C_norm": 0.4444,
+   "C_score": -2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.9412,
+   "EL_score": 0.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1787664785,
+   "maxTime": 1787664785,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/unit/OwnerWindow-test.ts"
+  ]
+ },
+ {
+  "id": "src_Util.ts_1369_setCanvasBackend",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Util.ts",
+  "fileHash": "f37e01179f2ce61f63601e9c3cbee175dffb248d",
+  "name": "setCanvasBackend",
+  "line": 1369,
+  "endLine": 1384,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 40643,
+  "fnEnd": 41321,
+  "bodyStart": 40693,
+  "bodyEnd": 41321,
+  "sigText": "export function setCanvasBackend(backend: CanvasBackend)",
+  "doc": "Set the canvas library Konva draws with: Konva makes every canvas and image through it.\nApplies to everything Konva creates afterwards, including the context it measures text\nand makes gradients with. Stages and nodes created before keep their canvases, so\ncreate them again after a switch.\n@method\n@name Konva.setCanvasBackend\n@param {Object} backend\n@param {String} backend.name reported by Konva.getCanvasBackend()\n@param {Function} backend.createCanvas returns a new canvas\n@param {Function} [backend.createImage] returns a new image\n@param {Function} [backend.createDOMMatrix] returns a new DOMMatrix, see Konva.Util.createDOMMatrix\n@param {Function} [backend.createPath2D] returns a new Path2D, see Konva.Util.createPath2D\n@example\nimport { Canvas, Image } from '@napi-rs/canvas';\nKonva.setCanvasBackend({\n  name: 'my-napi-rs',\n  createCanvas: () => new Canvas(300, 150),\n  createImage: () => new Image(),\n});",
+  "bodyText": "{\n  const { name, createCanvas, createImage } = backend;\n  Util.createCanvasElement = createCanvas as () => HTMLCanvasElement;\n  Util.createDOMMatrix = (backend.createDOMMatrix ??\n    createDOMMatrix) as typeof createDOMMatrix;\n  Util.createPath2D = (backend.createPath2D ??\n    createPath2D) as typeof createPath2D;\n  Util.createImageElement = createImage\n    ? (createImage as () => HTMLImageElement)\n    : () => {\n        throw new Error(\n          `Konva: the \"${name}\" canvas backend has no createImage(), so it can not load images.`\n        );\n      };\n  activeBackend = { name, createCanvas: Util.createCanvasElement };\n}",
+  "metrics": {
+   "sloc": 16,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 7,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.6059,
+   "er": 1,
+   "C_norm": 0.4556,
+   "C_score": -1.9,
+   "O_norm": 0,
+   "O_score": -1,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0,
+   "EL_score": 10.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1795140075,
+   "maxTime": 1795140075,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": [
+   "test/unit/CanvasBackend-node-test.ts",
+   "test/unit/CanvasBackend-test.ts"
+  ]
+ },
+ {
+  "id": "src_Util.ts_1395_getCanvasBackend",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Util.ts",
+  "fileHash": "f37e01179f2ce61f63601e9c3cbee175dffb248d",
+  "name": "getCanvasBackend",
+  "line": 1395,
+  "endLine": 1403,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 41703,
+  "fnEnd": 42024,
+  "bodyStart": 41746,
+  "bodyEnd": 42024,
+  "sigText": "export function getCanvasBackend(): string | null",
+  "doc": "The name of the canvas backend Konva draws with: \"web\" in a browser, \"offscreen-canvas\" in a\nWeb Worker, the name given to Konva.setCanvasBackend(), \"custom\" when\nKonva.Util.createCanvasElement was replaced directly, or null when there is none, as in\nNode.js before a backend is set.\n@method\n@name Konva.getCanvasBackend\n@returns {String|null}",
+  "bodyText": "{\n  if (Util.createCanvasElement !== activeBackend.createCanvas) {\n    return 'custom';\n  }\n  // checked on each call: a document can appear after Konva loads (jsdom)\n  return activeBackend.name === 'web' && typeof document === 'undefined'\n    ? null\n    : activeBackend.name;\n}",
+  "metrics": {
+   "sloc": 8,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8818,
+   "er": 1,
+   "C_norm": 0.6222,
+   "C_score": -0.4,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1795140075,
+   "maxTime": 1795141164,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": [
+   "test/unit/CanvasBackend-test.ts",
+   "test/unit/Group-test.ts",
+   "test/unit/Layer-test.ts",
+   "test/unit/Shape-test.ts",
+   "test/unit/Stage-test.ts",
+   "test/unit/Text-test.ts"
+  ]
+ },
+ {
+  "id": "src_Util.ts_1421__perCanvasBackend",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/Util.ts",
+  "fileHash": "f37e01179f2ce61f63601e9c3cbee175dffb248d",
+  "name": "_perCanvasBackend",
+  "line": 1421,
+  "endLine": 1431,
+  "kind": "FunctionDeclaration",
+  "isAsync": false,
+  "fnStart": 42716,
+  "fnEnd": 42977,
+  "bodyStart": 42773,
+  "bodyEnd": 42977,
+  "sigText": "export function _perCanvasBackend<T>(compute: () => T): () => T",
+  "doc": "A value Konva computes from a canvas, such as a feature check, belongs to\nthe library that made the canvas. It is recomputed when the canvas factory\nchanges, by setCanvasBackend() or by assigning Util.createCanvasElement",
+  "bodyText": "{\n  let factory: unknown;\n  let value: T;\n  return () => {\n    if (factory !== Util.createCanvasElement) {\n      value = compute();\n      factory = Util.createCanvasElement;\n    }\n    return value;\n  };\n}",
+  "metrics": {
+   "sloc": 11,
+   "cc": 2,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 1,
+    "file": 2,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9063,
+   "er": 1,
+   "C_norm": 0.5333,
+   "C_score": -1.2,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.9286,
+   "BC_score": 1,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1795140075,
+   "maxTime": 1795140075,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_shapes_Arrow.ts_44__getStrokePadding",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/shapes/Arrow.ts",
+  "fileHash": "0f2641611a23cfdf71f9f9b70659efa6ff742783",
+  "name": "_getStrokePadding",
+  "line": 44,
+  "endLine": 51,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 1583,
+  "fnEnd": 1839,
+  "bodyStart": 1603,
+  "bodyEnd": 1839,
+  "sigText": "_getStrokePadding()",
+  "doc": "Arrow constructor\n@constructor\n@memberof Konva\n@augments Konva.Line\n@param {Object} config\n@param {Array} config.points Flat array of points coordinates. You should define them as [x1, y1, x2, y2, x3, y3].\n@param {Number} [config.tension] Higher values will result in a more curvy line.  A value of 0 will result in no interpolation.\n  The default is 0\n@param {Number} config.pointerLength Arrow pointer length. Default value is 10.\n@param {Number} config.pointerWidth Arrow pointer width. Default value is 10.\n@param {Boolean} config.pointerAtBeginning Do we need to draw pointer on beginning position?. Default false.\n@param {Boolean} config.pointerAtEnding Do we need to draw pointer on ending position?. Default true.\n@@shapeParams\n@@nodeParams\n@example\nvar line = new Konva.Line({\n  points: [73, 70, 340, 23, 450, 60, 500, 20],\n  stroke: 'red',\n  tension: 1,\n  pointerLength : 10,\n  pointerWidth : 12\n});",
+  "bodyText": "{\n    // Arrowheads have joins even when the shaft is a single straight line.\n    return super._getStrokePadding(\n      this.pointerAtBeginning() || this.pointerAtEnding()\n        ? this.miterLimit() || 10\n        : undefined\n    );\n  }",
+  "metrics": {
+   "sloc": 7,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9208,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8824,
+   "EL_score": 1,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1790161982,
+   "maxTime": 1790161982,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_shapes_Path.ts_798__walkArc",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/shapes/Path.ts",
+  "fileHash": "5a92218576c7ee815e7c52988dfd1990afafefb6",
+  "name": "_walkArc",
+  "line": 798,
+  "endLine": 817,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 22185,
+  "fnEnd": 22993,
+  "bodyStart": 22243,
+  "bodyEnd": 22993,
+  "sigText": "private static _walkArc(points: number[], length: number)",
+  "doc": "Walks an arc in one degree steps, accumulating its length. Returns the\nangle `length` along the arc, or its end angle and total length when\n`length` is past the end.",
+  "bodyText": "{\n    const [cx, cy, rx, ry, start, dTheta] = points;\n    const steps = Math.max(1, Math.ceil(Math.abs(dTheta) / (Math.PI / 180)));\n    // the arc length does not depend on the x-axis rotation psi, so it is left out\n    let p1 = Path.getPointOnEllipticalArc(cx, cy, rx, ry, start, 0);\n    let prev = start;\n    let len = 0;\n    for (let i = 1; i <= steps; i++) {\n      const t = start + (dTheta * i) / steps;\n      const p2 = Path.getPointOnEllipticalArc(cx, cy, rx, ry, t, 0);\n      const d = Path.getLineLength(p1.x, p1.y, p2.x, p2.y);\n      if (len + d >= length) {\n        return { theta: prev + (t - prev) * ((length - len) / d), length };\n      }\n      len += d;\n      p1 = p2;\n      prev = t;\n    }\n    return { theta: prev, length: len };\n  }",
+  "metrics": {
+   "sloc": 19,
+   "cc": 3,
+   "params": 2
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 3,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.9445,
+   "er": 0,
+   "C_norm": 0.9667,
+   "C_score": 2.7,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.8214,
+   "BC_score": 2.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.8235,
+   "EL_score": 1.5,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788781201,
+   "maxTime": 1789787205,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_shapes_Transformer.ts_377__isLayerTransforming",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/shapes/Transformer.ts",
+  "fileHash": "64516f09166bd6d66e7b0515dfc59c8ca00b3f34",
+  "name": "_isLayerTransforming",
+  "line": 377,
+  "endLine": 387,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 12852,
+  "fnEnd": 13110,
+  "bodyStart": 12893,
+  "bodyEnd": 13110,
+  "sigText": "static _isLayerTransforming(layer: Node)",
+  "doc": "the hit graph of a layer is not drawn while a transformer on it, or of\na node on it, is transforming (see Layer.shouldDrawHit)",
+  "bodyText": "{\n    for (const tr of activeTransformers) {\n      if (\n        tr.getLayer() === layer ||\n        tr._nodes.some((node) => node.getLayer() === layer)\n      ) {\n        return true;\n      }\n    }\n    return false;\n  }",
+  "metrics": {
+   "sloc": 11,
+   "cc": 4,
+   "params": 1
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 1,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.8973,
+   "er": 0,
+   "C_norm": 0.7667,
+   "C_score": 0.9,
+   "O_norm": 1,
+   "O_score": 2,
+   "BC_norm": 0.75,
+   "BC_score": 3.5,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.7647,
+   "EL_score": 2,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1788744875,
+   "maxTime": 1788744875,
+   "postShare": 1,
+   "commits": 1
+  },
+  "testFiles": []
+ },
+ {
+  "id": "src_shapes_Transformer.ts_648__syncUpdate",
+  "repo": "konvajs__konva",
+  "set": "post-cutoff",
+  "file": "src/shapes/Transformer.ts",
+  "fileHash": "64516f09166bd6d66e7b0515dfc59c8ca00b3f34",
+  "name": "_syncUpdate",
+  "line": 648,
+  "endLine": 653,
+  "kind": "ClassMethod",
+  "isAsync": false,
+  "fnStart": 21915,
+  "fnEnd": 22096,
+  "bodyStart": 21929,
+  "bodyEnd": 22096,
+  "sigText": "_syncUpdate()",
+  "doc": "Runs a deferred update before anything draws or measures the anchors.",
+  "bodyText": "{\n    // while dragging, the dragmove handler updates the layout\n    if (this._updatePending && !this._fitting && !this.isDragging()) {\n      this._update();\n    }\n  }",
+  "metrics": {
+   "sloc": 5,
+   "cc": 4,
+   "params": 0
+  },
+  "context": {
+   "level": "file",
+   "counts": {
+    "library": 0,
+    "file": 4,
+    "project": 0
+   }
+  },
+  "human": {
+   "cts": 0.7444,
+   "er": 0,
+   "C_norm": 0.7778,
+   "C_score": 1,
+   "O_norm": 0,
+   "O_score": 0,
+   "BC_norm": 0.7857,
+   "BC_score": 3,
+   "AC_norm": 1,
+   "AC_score": 0,
+   "EC_norm": 1,
+   "EC_score": 0,
+   "EL_norm": 0.6471,
+   "EL_score": 3,
+   "SEI_norm": 1,
+   "SEI_score": 0
+  },
+  "blame": {
+   "minTime": 1791214861,
+   "maxTime": 1792023099,
+   "postShare": 1,
+   "commits": 2
+  },
+  "testFiles": []
+ }
+]

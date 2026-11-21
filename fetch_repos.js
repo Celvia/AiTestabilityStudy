@@ -2,7 +2,7 @@
 // Step 1: search GitHub for JS/TS repos, screen them, clone accepted ones, and scout functions.
 // Every decision is logged for the report.
 // 
-// usage: node --env-file=.env fetch_repos.js [options]
+// usage: node --env-file=.env fetch_repos.js
 //   --repo <owner/name>   screen specific repos instead of running GitHub search (repeatable)
 // Needs GITHUB_TOKEN in .env (public repositories read-only).
 //
@@ -35,14 +35,14 @@ const CUTOFF_DATE = new Date(new Date(MODEL_CUTOFF).getTime() + BUFFER_DAYS * 86
 const STRATEGY = 'mature';
 const MATURE_CREATED_BEFORE = '2025-01-01';
 
-const LANGUAGES = ['javascript'];
+const LANGUAGES = ['javascript', 'typescript'];
 const MIN_STARS = 500;               // no upper limit: monorepos are detected directly instead
 const MAX_PAGES = 33;                // 33 x 30 = up to 990 per language (GitHub search returns at most 1000 results)
 const MIN_POST_CUTOFF_COMMITS = 20;  // 'mature' only: the project must still be active
 const MAX_AI_COMMIT_RATIO = 0.10;    // reject if >10% of commits since the cutoff name an AI co-author
 const MIN_FUNCTIONS = 5;
-const TARGET_FUNCTIONS = 1500;
-const MAX_ACCEPTED = 35;
+const TARGET_FUNCTIONS = 99999;
+const MAX_ACCEPTED = 29;
 const MAX_CHECKED = 1200;
 const SCOUT_TIMEOUT_MIN = 30;
 

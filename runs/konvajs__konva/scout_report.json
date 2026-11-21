@@ -1,0 +1,148 @@
+{
+  "repo": "konvajs__konva",
+  "mode": "scout (no tests run: the real count after the test filter will be lower)",
+  "window": "all lines after 2026-08-01 (cutoff 2026-07-01 + 31 days)",
+  "stages": {
+    "1_functions_with_block_body": 952,
+    "2_named": 823,
+    "3_nontrivial_5plus_lines_branch_or_loop": 412,
+    "4_post_cutoff": 36,
+    "5_no_ai_commit_trace": 36,
+    "6_has_doc_comment (scout: test coverage not checked)": 21
+  },
+  "removedByAiTrace": {},
+  "contextLevels": {
+    "file": 14,
+    "project": 6,
+    "self_contained": 1
+  },
+  "qualifyingBeforeTestFilter": 21,
+  "functions": [
+    {
+      "file": "src/Canvas.ts",
+      "name": "setSizeIfChanged",
+      "line": 145,
+      "context": "file"
+    },
+    {
+      "file": "src/Canvas.ts",
+      "name": "_prepareIsolationCanvas",
+      "line": 199,
+      "context": "project"
+    },
+    {
+      "file": "src/Canvas.ts",
+      "name": "_trimIsolationCanvas",
+      "line": 255,
+      "context": "file"
+    },
+    {
+      "file": "src/Context.ts",
+      "name": "_applyDecorationStyle",
+      "line": 899,
+      "context": "file"
+    },
+    {
+      "file": "src/Layer.ts",
+      "name": "getHitShape",
+      "line": 33,
+      "context": "project"
+    },
+    {
+      "file": "src/Layer.ts",
+      "name": "_syncHitCanvasSize",
+      "line": 238,
+      "context": "file"
+    },
+    {
+      "file": "src/Layer.ts",
+      "name": "shouldDrawHit",
+      "line": 454,
+      "context": "project"
+    },
+    {
+      "file": "src/Node.ts",
+      "name": "_releaseCanvasCache",
+      "line": 336,
+      "context": "project"
+    },
+    {
+      "file": "src/Node.ts",
+      "name": "_getCachedHitCanvas",
+      "line": 606,
+      "context": "project"
+    },
+    {
+      "file": "src/Node.ts",
+      "name": "_prepareListeners",
+      "line": 956,
+      "context": "file"
+    },
+    {
+      "file": "src/Node.ts",
+      "name": "_notifySubtreeChange",
+      "line": 2503,
+      "context": "file"
+    },
+    {
+      "file": "src/Stage.ts",
+      "name": "_getOwnerWindow",
+      "line": 228,
+      "context": "project"
+    },
+    {
+      "file": "src/Util.ts",
+      "name": "splitColorComponents",
+      "line": 492,
+      "context": "self_contained"
+    },
+    {
+      "file": "src/Util.ts",
+      "name": "parseColorComponent",
+      "line": 511,
+      "context": "file"
+    },
+    {
+      "file": "src/Util.ts",
+      "name": "setCanvasBackend",
+      "line": 1369,
+      "context": "file"
+    },
+    {
+      "file": "src/Util.ts",
+      "name": "getCanvasBackend",
+      "line": 1395,
+      "context": "file"
+    },
+    {
+      "file": "src/Util.ts",
+      "name": "_perCanvasBackend",
+      "line": 1421,
+      "context": "file"
+    },
+    {
+      "file": "src/shapes/Arrow.ts",
+      "name": "_getStrokePadding",
+      "line": 44,
+      "context": "file"
+    },
+    {
+      "file": "src/shapes/Path.ts",
+      "name": "_walkArc",
+      "line": 798,
+      "context": "file"
+    },
+    {
+      "file": "src/shapes/Transformer.ts",
+      "name": "_isLayerTransforming",
+      "line": 377,
+      "context": "file"
+    },
+    {
+      "file": "src/shapes/Transformer.ts",
+      "name": "_syncUpdate",
+      "line": 648,
+      "context": "file"
+    }
+  ]
+}
