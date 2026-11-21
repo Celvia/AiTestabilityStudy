@@ -1,0 +1,9 @@
+metric,how many functions compared,median human,median ai,median difference,mean difference,ai score higher (easier to test),ai score lower (harder to test),unchanged,wilcoxon p,p_holm_dims
+cts,5,0.8698,0.8698,-0.010200000000000098,-0.014870000000000027,0,3,2,0.25,
+C_norm,5,0.5556,0.5556,0.0,-0.011109999999999998,0,1,4,1.0,1.0
+O_norm,5,1.0,1.0,0.0,0.016666666666666663,1,0,4,1.0,1.0
+BC_norm,5,0.7857,0.64285,-0.07140000000000002,-0.08807666666666665,0,3,2,0.25,1.0
+AC_norm,5,1.0,1.0,0.0,0.0,0,0,5,,
+EC_norm,5,1.0,1.0,0.0,0.0,0,0,5,,
+EL_norm,5,0.9412,0.9411999999999999,0.0,-0.02157666666666669,0,2,3,0.5,1.0
+SEI_norm,5,1.0,1.0,0.0,0.0,0,0,5,,
