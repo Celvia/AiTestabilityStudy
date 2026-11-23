@@ -1,0 +1,42 @@
+You are working in the stylelint/stylelint project. Below is the file `lib/utils/getColumnWidth.mjs`. The body of the function `getColumnWidth` has been removed and replaced with the marker `{ /* BODY REMOVED */ }`.
+
+<file path="lib/utils/getColumnWidth.mjs">
+import getStringWidth from './getStringWidth.mjs';
+
+/**
+ * Get the terminal columns of the widest `key` cell in `rows`.
+ * Cells repeat across rows (severity symbols, rule names, message texts), so each distinct cell is measured once.
+ * A column is never narrower than one, so an empty cell still separates its neighbours.
+ * @template {string} K
+ * @param {Record<K, string>[]} rows
+ * @param {K} key
+ * @returns {number}
+ */
+export default function getColumnWidth(rows, key) { /* BODY REMOVED */ }
+
+</file>
+
+The function's signature (keep it exactly as it is):
+
+```js
+export default function getColumnWidth(rows, key)
+```
+
+Its documentation comment:
+
+<doc>
+Get the terminal columns of the widest `key` cell in `rows`.
+Cells repeat across rows (severity symbols, rule names, message texts), so each distinct cell is measured once.
+A column is never narrower than one, so an empty cell still separates its neighbours.
+@template {string} K
+@param {Record<K, string>[]} rows
+@param {K} key
+@returns {number}
+</doc>
+
+Write the body of `getColumnWidth` so that it does what the documentation says and works with the rest of the file.
+
+Rules:
+- Return only the function body, starting with `{` and ending with the matching `}`. Do not repeat the signature.
+- Put the body in a single ```js code block, with nothing else in your answer.
+- You may use anything that is already defined or imported in the file. Do not add imports or new top-level declarations, because only the body will be inserted into the file.

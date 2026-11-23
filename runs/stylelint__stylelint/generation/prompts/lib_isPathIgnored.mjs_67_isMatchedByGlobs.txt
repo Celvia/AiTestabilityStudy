@@ -1,0 +1,97 @@
+You are working in the stylelint/stylelint project. Below is the file `lib/isPathIgnored.mjs`. The body of the function `isMatchedByGlobs` has been removed and replaced with the marker `{ /* BODY REMOVED */ }`.
+
+<file path="lib/isPathIgnored.mjs">
+import { isAbsolute, relative, resolve } from 'node:path';
+import picomatch from 'picomatch';
+
+import filterFilePaths from './utils/filterFilePaths.mjs';
+import getConfigForFile from './getConfigForFile.mjs';
+import getFileIgnorer from './utils/getFileIgnorer.mjs';
+import normalizeFilePath from './utils/normalizeFilePath.mjs';
+
+/**
+ * To find out if a path is ignored, we need to load the config,
+ * which may have an ignoreFiles property. We then check the path
+ * against these.
+ * @param {import('stylelint').InternalApi} stylelint
+ * @param {string} [filePath]
+ * @returns {Promise<boolean>}
+ */
+export default async function isPathIgnored(stylelint, filePath) {
+	if (!filePath) {
+		return false;
+	}
+
+	const cwd = stylelint._options.cwd;
+	const result = await getConfigForFile({ stylelint, searchPath: filePath, filePath });
+
+	if (!result) {
+		return true;
+	}
+
+	const ignoreFiles = result.config.ignoreFiles || [];
+	const absoluteFilePath = isAbsolute(filePath) ? filePath : resolve(cwd, filePath);
+
+	const normalizedAbsolutePath = normalizeFilePath(absoluteFilePath);
+	const normalizedIgnoreFiles = ignoreFiles.map((/** @type {string} */ glob) =>
+		normalizeFilePath(String(glob)),
+	);
+
+	if (isMatchedByGlobs(normalizedAbsolutePath, normalizedIgnoreFiles)) {
+		return true;
+	}
+
+	const ignorer = getFileIgnorer(stylelint._options);
+
+	if (filterFilePaths(ignorer, [relative(cwd, absoluteFilePath)]).length === 0) {
+		return true;
+	}
+
+	return false;
+}
+
+/**
+ * @param {string} glob
+ * @returns {boolean}
+ */
+function isNegatedGlob(glob) {
+	return glob.startsWith('!');
+}
+
+/**
+ * Whether the path matches the globs as a list: a negated glob removes a match
+ * made by an earlier glob, a later glob restores it, and a list of only negated
+ * globs matches every path that none of them excludes.
+ *
+ * @param {string} filePath
+ * @param {string[]} globs
+ * @returns {boolean}
+ */
+function isMatchedByGlobs(filePath, globs) { /* BODY REMOVED */ }
+
+</file>
+
+The function's signature (keep it exactly as it is):
+
+```js
+function isMatchedByGlobs(filePath, globs)
+```
+
+Its documentation comment:
+
+<doc>
+Whether the path matches the globs as a list: a negated glob removes a match
+made by an earlier glob, a later glob restores it, and a list of only negated
+globs matches every path that none of them excludes.
+
+@param {string} filePath
+@param {string[]} globs
+@returns {boolean}
+</doc>
+
+Write the body of `isMatchedByGlobs` so that it does what the documentation says and works with the rest of the file.
+
+Rules:
+- Return only the function body, starting with `{` and ending with the matching `}`. Do not repeat the signature.
+- Put the body in a single ```js code block, with nothing else in your answer.
+- You may use anything that is already defined or imported in the file. Do not add imports or new top-level declarations, because only the body will be inserted into the file.

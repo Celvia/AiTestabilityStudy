@@ -54,12 +54,32 @@ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
 
 const tail = (s, n = 3000) => (s && s.length > n ? '...' + s.slice(-n) : s || '');
 
+// Files in the project that git sees as changed (tracked files only).
+// Some test suites write to their own fixture files and only put them back at the end, so a test run that is
+// stopped or crashes can leave them changed, and then every later answer fails for a reason that has nothing to
+// do with the AI (this happened with stylelint's syntax_error fixtures). Files already changed before the run
+// (e.g. a package-lock.json from npm install) are left alone.
+function changedFiles(cfg) {
+  const r = C.git(cfg.repoDir, ['status', '--porcelain', '--untracked-files=no']);
+  return r.out.split('\n').filter((l) => l.trim()).map((l) => l.slice(3).trim().replace(/^"|"$/g, ''));
+}
+let cleanAtStart = new Set();
+// Puts back every tracked file a test run changed, except `keep` (the file holding the AI body, while it is in
+// place). Returns the files it restored.
+function restoreTestDamage(cfg, keep) {
+  const extra = changedFiles(cfg).filter((f) => !cleanAtStart.has(f) && f !== keep);
+  if (extra.length) C.git(cfg.repoDir, ['checkout', '--', ...extra]);
+  return extra;
+}
+
 // Runs the test command; a failure is run once more, so one flaky failure does not count against the AI.
-function runTests(cfg) {
+// `between` runs before the second try (used to undo files the first run changed).
+function runTests(cfg, between) {
   const t0 = Date.now();
   let r = C.sh(cfg.testCommand, { cwd: cfg.repoDir, timeout: cfg.testTimeoutSec * 1000 });
   let runs = 1;
   if (r.code !== 0 && !r.timedOut) {
+    if (between) between();
     const again = C.sh(cfg.testCommand, { cwd: cfg.repoDir, timeout: cfg.testTimeoutSec * 1000 });
     runs = 2;
     if (again.code === 0) r = again;
@@ -84,6 +104,8 @@ function main() {
   if (!todo.length) return;
 
   const head = C.git(cfg.repoDir, ['rev-parse', 'HEAD']).out.trim();
+  cleanAtStart = new Set(changedFiles(cfg));
+  if (cleanAtStart.size) console.log(`Note: already changed before this run (left alone): ${[...cleanAtStart].join(', ')}`);
   // Every selected file must be unchanged before we start (also catches a wrong commit).
   for (const id of new Set(todo.map((g) => g.id))) G.readOriginal(cfg, cands.get(id));
 
@@ -91,6 +113,8 @@ function main() {
     process.stdout.write('Baseline: original tests ... ');
     const b = runTests(cfg);
     console.log(b.pass ? `pass (${(b.ms / 1000).toFixed(0)} s per run)` : 'FAIL');
+    const reset = restoreTestDamage(cfg);
+    if (reset.length) console.log(`  (the baseline run changed and was reset: ${reset.join(', ')})`);
     if (!b.pass) {
       console.error(tail(b.out, 2000));
       throw new Error('The original test suite fails, so a failure would say nothing about the AI code. Fix the setup first (see NOTES.md for this project).');
@@ -110,6 +134,7 @@ function main() {
 
     if (!g.body) {
       rec.error = 'no body could be extracted from the answer';
+      rec.repoRestored = [];
     } else {
       const sp = G.checkSplice(original, c, g.body);
       rec.similarity = Number(C.tokenSimilarity(g.body, c.bodyText).toFixed(4));
@@ -126,6 +151,7 @@ function main() {
         rec.splicedFile = path.relative(__dirname, keep).split(path.sep).join('/');
 
         saveForRestore(original.abs, original.disk);
+        const restoredBetween = [];
         try {
           fs.writeFileSync(original.abs, changed);
           if (cfg.compileCommand) {
@@ -137,7 +163,7 @@ function main() {
           }
           // The tests run even if the compile check failed, so "breaks a strict type rule" and
           // "behaves wrongly" are recorded separately. (`correct` below still needs both.)
-          const t = runTests(cfg);
+          const t = runTests(cfg, () => restoredBetween.push(...restoreTestDamage(cfg, c.file)));
           rec.testsPass = t.pass;
           rec.testsTimedOut = t.timedOut;
           rec.testRuns = t.runs;
@@ -147,6 +173,9 @@ function main() {
             .filter(Boolean).join('\n\n') || null;
         } finally {
           restoreIfNeeded();
+          const after = restoreTestDamage(cfg);
+          rec.repoRestored = [...new Set([...restoredBetween, ...after])];
+          if (rec.repoRestored.length) console.log(`    (tests changed and were reset: ${rec.repoRestored.join(', ')})`);
         }
         if (C.sha1(fs.readFileSync(original.abs, 'utf8')) !== C.sha1(original.disk)) {
           throw new Error(`Could not restore ${c.file}. Run "git checkout -- ${c.file}" in ${cfg.repoDir}.`);
