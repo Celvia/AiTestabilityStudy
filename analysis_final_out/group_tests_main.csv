@@ -1,0 +1,5 @@
+category,test,n_groups,groups_tested,groups_skipped_small,statistic,p
+lang,Mann-Whitney U,2,"js (n=73), ts (n=32)",,1158.5,0.9499930064207113
+context_level,Kruskal-Wallis,4,"file (n=52), library (n=7), project (n=25), self_contained (n=21)",,6.986613610692525,0.07232566836392278
+is_async,Mann-Whitney U,2,"False (n=100), True (n=5)",,160.0,0.17764105451752688
+kind,Kruskal-Wallis,3,"ArrowFunctionExpression (n=11), ClassMethod (n=20), FunctionDeclaration (n=70)",ObjectMethod,3.9210877660511123,0.1407818312466993
