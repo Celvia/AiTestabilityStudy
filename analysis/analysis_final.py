@@ -21,7 +21,7 @@ DIMS = ["C", "O", "BC", "AC", "EC", "EL", "SEI"]
 METRICS = ["cts"] + [f"{d}_norm" for d in DIMS]
 TOL = 1e-9
 DEFAULT_LOW_CUTOFF = 0.7292
-P_COLS = {"wilcoxon_p", "p_holm_dims", "p", "p_holm", "mcnemar_exact_p"}
+P_COLS = {"wilcoxon_p", "p_holm_dims", "p", "p_holm", "mcnemar_exact_p", "p_ttest", "p_ttest_holm_dims"}
 CONFIGS = [("main", "stripped", True),
            ("typed", "typed", True),
            ("nofilter", "stripped", False)]
@@ -219,6 +219,11 @@ def compare(paired):
                 p = np.nan
         lo, hi = boot_ci(d, np.median)
         mlo, mhi = boot_ci(d, np.mean)
+        sd = d.std(ddof=1) if len(d) > 1 else 0.0
+        t_stat = p_t = dz = np.nan                      # paired t-test
+        if stats is not None and sd > 0:
+            t_stat, p_t = stats.ttest_1samp(d, 0.0)
+            dz = d.mean() / sd
         rows.append({
             "metric": m, "n_functions": len(d),
             "median_human": paired["human_" + m].median(),
@@ -227,11 +232,13 @@ def compare(paired):
             "mean_diff": d.mean(), "mean_ci95_low": mlo, "mean_ci95_high": mhi,
             "ai_higher": int((d > 0).sum()), "ai_lower": int((d < 0).sum()),
             "unchanged": int((d == 0).sum()),
-            "rank_biserial": rank_biserial(d), "wilcoxon_p": p})
+            "rank_biserial": rank_biserial(d), "wilcoxon_p": p, "t_stat": t_stat, "p_ttest": p_t, "dz": dz})
     res = pd.DataFrame(rows)
     res["p_holm_dims"] = np.nan
     dims = res["metric"] != "cts"
     res.loc[dims, "p_holm_dims"] = holm(res.loc[dims, "wilcoxon_p"].to_list())
+    res["p_ttest_holm_dims"] = np.nan
+    res.loc[dims, "p_ttest_holm_dims"] = holm(res.loc[dims, "p_ttest"].to_list())
     return res
 
 
@@ -621,7 +628,7 @@ def main():
         sens.to_csv(os.path.join(args.out, "sensitivity_all_metrics.csv"), index=False)
         cts = sens[sens["metric"] == "cts"][
             ["config", "variant", "memo_filter", "n_functions", "median_diff", "median_ci95_low",
-             "median_ci95_high", "mean_diff", "ai_higher", "ai_lower", "unchanged", "wilcoxon_p"]]
+             "median_ci95_high", "mean_diff", "ai_higher", "ai_lower", "unchanged", "wilcoxon_p", "t_stat", "p_ttest"]]
         cts.to_csv(os.path.join(args.out, "sensitivity_cts.csv"), index=False)
         show(cts, "SENSITIVITY: overall CTS under each configuration")
     if main_paired is not None and len(main_paired) < 30:

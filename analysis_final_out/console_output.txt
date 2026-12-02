@@ -4,15 +4,15 @@
   functions: 184 total, 113 with a correct answer, 8 lost to the memorization filter, 105 in the comparison
 
 === MAIN RESULT (RQ1 and RQ2): AI minus human, stripped types, memorization filter on ===
-  metric  n_functions  median_human  median_ai  median_diff  median_ci95_low  median_ci95_high  mean_diff  mean_ci95_low  mean_ci95_high  ai_higher  ai_lower  unchanged  rank_biserial wilcoxon_p p_holm_dims
-     cts          105         0.907      0.880       -0.012           -0.017            -0.007     -0.017         -0.026          -0.008         24        68         13         -0.514     <0.001            
-  C_norm          105         0.778      0.778        0.000            0.000             0.000      0.001         -0.011           0.014         19        21         65         -0.017      0.925       1.000
-  O_norm          105         1.000      1.000        0.000            0.000             0.000      0.010         -0.004           0.028          3         1        101          0.600      0.375       1.000
- BC_norm          105         0.786      0.691       -0.107           -0.119            -0.036     -0.120         -0.157          -0.084         16        68         21         -0.721     <0.001      <0.001
- AC_norm          105         1.000      1.000        0.000            0.000             0.000      0.000          0.000           0.000          0         0        105            NaN                       
- EC_norm          105         1.000      1.000        0.000            0.000             0.000      0.000          0.000           0.000          0         0        105            NaN                       
- EL_norm          105         0.882      0.882        0.000            0.000             0.000     -0.007         -0.023           0.009         20        29         56         -0.194      0.236       0.945
-SEI_norm          105         1.000      1.000        0.000            0.000             0.000      0.000         -0.029           0.029          1         1        103          0.000      1.000       1.000
+  metric  n_functions  median_human  median_ai  median_diff  median_ci95_low  median_ci95_high  mean_diff  mean_ci95_low  mean_ci95_high  ai_higher  ai_lower  unchanged  rank_biserial wilcoxon_p  t_stat p_ttest     dz p_holm_dims p_ttest_holm_dims
+     cts          105         0.907      0.880       -0.012           -0.017            -0.007     -0.017         -0.026          -0.008         24        68         13         -0.514     <0.001  -3.638  <0.001 -0.355                              
+  C_norm          105         0.778      0.778        0.000            0.000             0.000      0.001         -0.011           0.014         19        21         65         -0.017      0.925   0.176   0.860  0.017       1.000             1.000
+  O_norm          105         1.000      1.000        0.000            0.000             0.000      0.010         -0.004           0.028          3         1        101          0.600      0.375   1.146   0.254  0.112       1.000             1.000
+ BC_norm          105         0.786      0.691       -0.107           -0.119            -0.036     -0.120         -0.157          -0.084         16        68         21         -0.721     <0.001  -6.452  <0.001 -0.630      <0.001            <0.001
+ AC_norm          105         1.000      1.000        0.000            0.000             0.000      0.000          0.000           0.000          0         0        105            NaN                NaN            NaN                              
+ EC_norm          105         1.000      1.000        0.000            0.000             0.000      0.000          0.000           0.000          0         0        105            NaN                NaN            NaN                              
+ EL_norm          105         0.882      0.882        0.000            0.000             0.000     -0.007         -0.023           0.009         20        29         56         -0.194      0.236  -0.887   0.377 -0.087       0.945             1.000
+SEI_norm          105         1.000      1.000        0.000            0.000             0.000      0.000         -0.029           0.029          1         1        103          0.000      1.000   0.000   1.000  0.000       1.000             1.000
 
 === CTS difference by project ===
                         project  n_functions  median_diff  mean_diff  ai_higher  ai_lower  unchanged
@@ -111,9 +111,9 @@ BC inspection: read analysis_final_out\bc_inspection_main.md and fill the patter
   functions: 184 total, 113 with a correct answer, 0 lost to the memorization filter, 113 in the comparison
 
 === SENSITIVITY: overall CTS under each configuration ===
-  config  variant  memo_filter  n_functions  median_diff  median_ci95_low  median_ci95_high  mean_diff  ai_higher  ai_lower  unchanged wilcoxon_p
-    main stripped         True          105       -0.012           -0.017            -0.007     -0.017         24        68         13     <0.001
-   typed    typed         True          105       -0.013           -0.019            -0.008     -0.017         24        68         13     <0.001
-nofilter stripped        False          113       -0.010           -0.015            -0.003     -0.016         24        68         21     <0.001
+  config  variant  memo_filter  n_functions  median_diff  median_ci95_low  median_ci95_high  mean_diff  ai_higher  ai_lower  unchanged wilcoxon_p  t_stat p_ttest
+    main stripped         True          105       -0.012           -0.017            -0.007     -0.017         24        68         13     <0.001  -3.638  <0.001
+   typed    typed         True          105       -0.013           -0.019            -0.008     -0.017         24        68         13     <0.001  -3.707  <0.001
+nofilter stripped        False          113       -0.010           -0.015            -0.003     -0.016         24        68         21     <0.001  -3.643  <0.001
 
 Saved results to analysis_final_out/ (console_output.txt has this printout)
