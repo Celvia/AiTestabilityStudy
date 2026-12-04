@@ -1,0 +1,2 @@
+cutoff,n_functions,human_in_low_group,human_low_pct,ai_in_low_group,ai_low_pct,moved_into_low,moved_out_of_low,mcnemar_exact_p
+0.7292,105,10,9.523809523809524,12,11.428571428571429,4,2,0.6875
