@@ -1,4 +1,4 @@
-# Celvia's notes
+# Data collection notes
 
 ## Summary
 - **868 projects screened** (by GitHub search in four runs, plus 2 named with `--repo`); **29 accepted**.

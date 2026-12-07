@@ -117,7 +117,7 @@ function main() {
     if (reset.length) console.log(`  (the baseline run changed and was reset: ${reset.join(', ')})`);
     if (!b.pass) {
       console.error(tail(b.out, 2000));
-      throw new Error('The original test suite fails, so a failure would say nothing about the AI code. Fix the setup first (see NOTES.md for this project).');
+      throw new Error('The original test suite fails, so a failure would say nothing about the AI code. Fix the setup first (see DATA_COLLECTION.md for this project).');
     }
   }
 

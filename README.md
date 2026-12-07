@@ -38,8 +38,9 @@ The configs point to them with relative paths (`./repos/...` and `../JSTestabili
 | `lib/runner.js` | Runs a command with a time limit and stops it cleanly if it hangs. |
 | `status.js` | Prints the progress of `fetch_repos.js`. |
 | `config.<owner>__<name>.json` | Settings for one project: paths, test / compile / coverage commands, model cutoff. |
-| `runs/` | All outputs (see `NOTES.md`). |
-| `refresh_docs.js` | Re-reads the doc comment of every selected function after the doc-comment fix (changes only `doc` in `candidates.json`; no tests re-run). |
+| `runs/` | All outputs (see `DATA_COLLECTION.md`). |
+| `dataset.js` | Prints the final dataset from the files on disk, so the numbers always match the files (`--stages`: functions left after each filter; `--list`: every selected function). |
+| `DATA_COLLECTION.md` | Data collection notes: the reason for each rule, every dropped project and why, the commit of each project, and threats to validity for selection. |
 | `prompts/v1.txt` | The prompt template used for every function. |
 | `lib/gen.js` | Generation helpers: builds the prompt, extracts the body from an answer, splices it back into the file. |
 | `pick_pilot.js` | Picks the pilot functions (fixed number per project, spread over each project's CTS range; no randomness). Writes `pilot.json`. |
@@ -63,6 +64,8 @@ node status.js                                           # progress
 cd repos/<owner>__<name> && npm install && npm test && cd ../..
 node select.js config.<owner>__<name>.json --scout      # quick count, no tests
 node select.js config.<owner>__<name>.json              # full selection: tests + coverage + CTS
+node dataset.js                                         # one row per project + total (Table I of the paper)
+node dataset.js --stages                                # functions left after each filter (Table II)
 ```
 **3. Pilot (optional):** a small run on 10 functions to test the pipeline first.
 ```bash
@@ -94,10 +97,10 @@ python make_charts.py
 python analysis/length_bc.py
 ```
 
-## Method (summary; the reason for each rule is in `NOTES.md` → "Design decisions")
+## Method (summary; the reason for each rule is in `DATA_COLLECTION.md` → "Design decisions")
 **Project screening** (`fetch_repos.js`):
 - **Search:** JavaScript or TypeScript, ≥500 stars, created before 2025-01-01, pushed after 2026-08-01, not archived or a fork; screened in order of stars.
-- **Kept if:** it has a supported Node test runner; it is not a monorepo; it has a `src/`, `lib/` or `source/` folder; it has ≥20 non-bot commits since 2026-08-01; ≤10% of those commits name an AI co-author; and it has ≥5 usable functions (scout).
+- **Kept if:** it has a supported Node test runner; it is not a monorepo; it has a `src/`, `lib/` or `source/` folder; it has ≥20 non-bot commits since 2026-08-01; ≤10% of those commits name an AI co-author or mention an AI tool; and it has ≥5 usable functions (scout).
 
 **Function selection** (`select.js`), in order:
 1. has a block body;
@@ -108,6 +111,8 @@ python analysis/length_bc.py
 6. executed by the project's passing tests (coverage);
 7. has a doc comment;
 8. scored by the CTS analyzer (published bounds).
+
+**Result:** 868 projects screened, 29 accepted, 10 used (14 dropped because their tests do not run reliably on Windows, 5 for likely AI use); 184 functions (127 JS, 57 TS).
 
 ## Generation (`generate.js`)
 - **Prompt** (`prompts/v1.txt`, the same for every function): the whole file with the function's body replaced by a marker, the unchanged signature, and the developer's doc comment as the specification. It asks for a body that does what the documentation says. It does not mention testing or testability. Its only rules are needed to put the answer back: return only the body in one code block, and add no imports or top-level declarations.
