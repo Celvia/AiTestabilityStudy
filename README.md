@@ -130,3 +130,38 @@ python analysis/length_bc.py
 - If TypeScript syntax that is not only a type (an enum, `private readonly` parameters) falls inside a scored function, that version gets no stripped score and is marked in `strip_error`.
 - JavaScript files have no types, so their scores are copied unchanged.
 - **Output:** `runs/scores_all.csv`, one row per answer, with `correct`, `identical`, `similarity`, `lang`, and CTS plus the 7 dimension scores for four versions: `human`, `human_stripped`, `ai`, `ai_stripped`. The main analysis uses the `_stripped` columns; the typed columns are the robustness check.
+
+## Analysis (`analysis/analysis_final.py`)
+Compares each function's developer version with its AI versions as AI minus human, so a negative difference means the AI version is harder to test (CTS runs from 0 to 1 and 1 means easier to test). It keeps only correct answers, sets aside answers that are identical or have similarity ≥ 0.9, averages each function's remaining answers so every function counts once, and then runs the tests for RQ1 to RQ3. The main result uses the `_stripped` columns; the typed columns and a run without the similarity filter are sensitivity checks, and all three configurations run every time.
+
+### Inputs
+- `runs/scores_all.csv` (written by `score_stripped.js`);
+- `runs/<project>/candidates.json` (function attributes and developer code: used for the RQ3 groups and the code inspection);
+- `runs/<project>/generation/checks.jsonl` (paths of the spliced AI files: used for the code inspection).
+
+### How to run
+Run from the repository root.
+```bash
+python analysis/analysis_final.py
+```
+
+### Output files (`analysis_final_out/`)
+| File | Contents |
+|---|---|
+| `console_output.txt` | The full printout of a run (also includes the funnel counts) |
+| `funnel.csv` | Answers and functions kept at each step, per configuration |
+| `results_main.csv` | Main result, per metric (CTS and the seven dimensions): medians, means with 95% intervals, down/up/unchanged counts, paired t-test, Wilcoxon test, effect sizes, Holm-adjusted p-values |
+| `results_typed.csv`, `results_nofilter.csv` | The same table for the two sensitivity configurations |
+| `paired_main.csv`, `paired_typed.csv`, `paired_nofilter.csv` | One row per function: developer and averaged AI scores, answers used, similarity, language and function attributes |
+| `sensitivity_cts.csv` | Overall CTS under the three configurations |
+| `sensitivity_all_metrics.csv` | All metrics under the three configurations |
+| `by_project_main.csv` | CTS difference per project |
+| `leave_one_project_out_main.csv` | CTS difference with each project left out in turn |
+| `by_category_main.csv` | CTS difference by language, context level, async and function kind (RQ3) |
+| `group_tests_main.csv`, `pairwise_main.csv` | Tests of whether those groups differ, and pairwise comparisons (RQ3) |
+| `low_group_main.csv` | RQ1: how many developer and AI functions fall in the low-testability group |
+| `bc_inspection_main.md`, `bc_inspection_main.csv` | The functions with the largest BC drop: developer and AI code side by side, rough construct counts, and an empty `pattern_notes` column for the labels |
+| `bc_inspection_summary_main.csv` | Rough construct counts (`if`, loops, `&&`/`\|\|`/`??`, nesting) over those functions |
+| `dimension_diffs_main.png` | Figure: per-function difference for each CTS dimension |
+| `cts_diff_by_project_main.png` | Figure: overall CTS difference by project |
+| `diff_vs_human_cts_main.png` | Only with `--regression-plot` |
