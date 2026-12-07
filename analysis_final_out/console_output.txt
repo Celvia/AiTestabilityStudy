@@ -1,0 +1,119 @@
+
+[main] scores=stripped, memorization filter=on
+  answers: 552 total, 302 correct, 0 dropped (strip error), 0 dropped (missing scores), 25 dropped (memorized), 277 used
+  functions: 184 total, 113 with a correct answer, 8 lost to the memorization filter, 105 in the comparison
+
+=== MAIN RESULT (RQ1 and RQ2): AI minus human, stripped types, memorization filter on ===
+  metric  n_functions  median_human  median_ai  median_diff  median_ci95_low  median_ci95_high  mean_diff  mean_ci95_low  mean_ci95_high  ai_higher  ai_lower  unchanged  rank_biserial wilcoxon_p  t_stat p_ttest     dz p_holm_dims p_ttest_holm_dims
+     cts          105         0.907      0.880       -0.012           -0.017            -0.007     -0.017         -0.026          -0.008         24        68         13         -0.514     <0.001  -3.638  <0.001 -0.355                              
+  C_norm          105         0.778      0.778        0.000            0.000             0.000      0.001         -0.011           0.014         19        21         65         -0.017      0.925   0.176   0.860  0.017       1.000             1.000
+  O_norm          105         1.000      1.000        0.000            0.000             0.000      0.010         -0.004           0.028          3         1        101          0.600      0.375   1.146   0.254  0.112       1.000             1.000
+ BC_norm          105         0.786      0.691       -0.107           -0.119            -0.036     -0.120         -0.157          -0.084         16        68         21         -0.721     <0.001  -6.452  <0.001 -0.630      <0.001            <0.001
+ AC_norm          105         1.000      1.000        0.000            0.000             0.000      0.000          0.000           0.000          0         0        105            NaN                NaN            NaN                              
+ EC_norm          105         1.000      1.000        0.000            0.000             0.000      0.000          0.000           0.000          0         0        105            NaN                NaN            NaN                              
+ EL_norm          105         0.882      0.882        0.000            0.000             0.000     -0.007         -0.023           0.009         20        29         56         -0.194      0.236  -0.887   0.377 -0.087       0.945             1.000
+SEI_norm          105         1.000      1.000        0.000            0.000             0.000      0.000         -0.029           0.029          1         1        103          0.000      1.000   0.000   1.000  0.000       1.000             1.000
+
+=== CTS difference by project ===
+                        project  n_functions  median_diff  mean_diff  ai_higher  ai_lower  unchanged
+           stylelint__stylelint           42       -0.008     -0.016         13        24          5
+jsx-eslint__eslint-plugin-react           15       -0.020     -0.024          2        11          2
+                 konvajs__konva           13       -0.008     -0.012          5         8          0
+                mlc-ai__web-llm            9       -0.010     -0.018          1         6          2
+               Leaflet__Leaflet            8       -0.016     -0.027          0         6          2
+               sindresorhus__ky            7       -0.010     -0.023          1         5          1
+                foliojs__pdfkit            5       -0.010      0.023          2         3          0
+               i18next__i18next            3       -0.027     -0.030          0         2          1
+              oldj__SwitchHosts            2       -0.021     -0.021          0         2          0
+ refined-github__refined-github            1       -0.013     -0.013          0         1          0
+
+=== CTS difference with one project left out ===
+                       left_out  n_functions  median_diff  mean_diff
+               Leaflet__Leaflet           97       -0.010     -0.016
+                foliojs__pdfkit          100       -0.013     -0.019
+               i18next__i18next          102       -0.011     -0.016
+jsx-eslint__eslint-plugin-react           90       -0.010     -0.016
+                 konvajs__konva           92       -0.014     -0.017
+                mlc-ai__web-llm           96       -0.013     -0.017
+              oldj__SwitchHosts          103       -0.010     -0.017
+ refined-github__refined-github          104       -0.011     -0.017
+               sindresorhus__ky           98       -0.013     -0.016
+           stylelint__stylelint           63       -0.015     -0.017
+
+=== RQ3: CTS difference by lang ===
+lang  n_functions  median_diff  mean_diff  ai_higher  ai_lower  unchanged
+  js           73       -0.015     -0.017         17        46         10
+  ts           32       -0.010     -0.017          7        22          3
+
+=== RQ3: CTS difference by context_level ===
+ context_level  n_functions  median_diff  mean_diff  ai_higher  ai_lower  unchanged
+          file           52       -0.010     -0.013         11        34          7
+       project           25       -0.003     -0.014         10        13          2
+self_contained           21       -0.027     -0.031          1        17          3
+       library            7       -0.005     -0.012          2         4          1
+
+=== RQ3: CTS difference by is_async ===
+ is_async  n_functions  median_diff  mean_diff  ai_higher  ai_lower  unchanged
+    False          100       -0.014     -0.018         22        65         13
+     True            5       -0.003      0.001          2         3          0
+
+=== RQ3: CTS difference by kind ===
+                   kind  n_functions  median_diff  mean_diff  ai_higher  ai_lower  unchanged
+    FunctionDeclaration           70       -0.015     -0.021         14        47          9
+            ClassMethod           20       -0.005     -0.001          7        11          2
+ArrowFunctionExpression           11       -0.027     -0.026          1         9          1
+           ObjectMethod            4        0.005      0.010          2         1          1
+
+=== RQ3: do groups differ? (groups with fewer than 5 functions are skipped) ===
+     category           test  n_groups                                                                  groups_tested groups_skipped_small  statistic     p
+         lang Mann-Whitney U         2                                                           js (n=73), ts (n=32)                        1158.500 0.950
+context_level Kruskal-Wallis         4              file (n=52), library (n=7), project (n=25), self_contained (n=21)                           6.987 0.072
+     is_async Mann-Whitney U         2                                                      False (n=100), True (n=5)                         160.000 0.178
+         kind Kruskal-Wallis         3 ArrowFunctionExpression (n=11), ClassMethod (n=20), FunctionDeclaration (n=70)         ObjectMethod      3.921 0.141
+
+=== RQ3: pairwise comparisons (Holm-corrected) ===
+     category                 group_a             group_b  n_a  n_b  cliffs_delta_a_vs_b     p p_holm
+         lang                      js                  ts   73   32               -0.008 0.950  0.950
+context_level                    file             library   52    7               -0.066 0.787  1.000
+context_level                    file             project   52   25               -0.118 0.405  1.000
+context_level                    file      self_contained   52   21                0.343 0.022  0.135
+context_level                 library             project    7   25               -0.097 0.715  1.000
+context_level                 library      self_contained    7   21                0.381 0.144  0.576
+context_level                 project      self_contained   25   21                0.383 0.027  0.137
+     is_async                   False                True  100    5               -0.360 0.178  0.178
+         kind ArrowFunctionExpression         ClassMethod   11   20               -0.373 0.094  0.278
+         kind ArrowFunctionExpression FunctionDeclaration   11   70               -0.147 0.440  0.440
+         kind             ClassMethod FunctionDeclaration   20   70                0.248 0.093  0.278
+
+=== RQ3: rough construct counts, top 20 BC drops (AI vs human) ===
+  construct  functions_compared  ai_more  ai_fewer  same  mean_ai_minus_human
+         if                  20       18         0     2                3.250
+     switch                  20        0         0    20                0.000
+    ternary                  20        5         5    10                0.200
+        try                  20        0         0    20                0.000
+      loops                  20        8         1    11                0.900
+      throw                  20        1         0    19                0.050
+logical_ops                  20       14         1     5                2.050
+max_nesting                  20       14         0     6                1.200
+
+BC inspection: read analysis_final_out\bc_inspection_main.md and fill the pattern_notes column in bc_inspection_main.csv
+
+=== RQ1: low-testability group (bottom 20% of the original study) ===
+ cutoff  n_functions  human_in_low_group  human_low_pct  ai_in_low_group  ai_low_pct  moved_into_low  moved_out_of_low mcnemar_exact_p
+  0.729          105                  10          9.524               12      11.429               4                 2           0.688
+
+[typed] scores=typed, memorization filter=on
+  answers: 552 total, 302 correct, 0 dropped (strip error), 0 dropped (missing scores), 25 dropped (memorized), 277 used
+  functions: 184 total, 113 with a correct answer, 8 lost to the memorization filter, 105 in the comparison
+
+[nofilter] scores=stripped, memorization filter=off
+  answers: 552 total, 302 correct, 0 dropped (strip error), 0 dropped (missing scores), 0 dropped (memorized), 302 used
+  functions: 184 total, 113 with a correct answer, 0 lost to the memorization filter, 113 in the comparison
+
+=== SENSITIVITY: overall CTS under each configuration ===
+  config  variant  memo_filter  n_functions  median_diff  median_ci95_low  median_ci95_high  mean_diff  ai_higher  ai_lower  unchanged wilcoxon_p  t_stat p_ttest
+    main stripped         True          105       -0.012           -0.017            -0.007     -0.017         24        68         13     <0.001  -3.638  <0.001
+   typed    typed         True          105       -0.013           -0.019            -0.008     -0.017         24        68         13     <0.001  -3.707  <0.001
+nofilter stripped        False          113       -0.010           -0.015            -0.003     -0.016         24        68         21     <0.001  -3.643  <0.001
+
+Saved results to analysis_final_out/ (console_output.txt has this printout)

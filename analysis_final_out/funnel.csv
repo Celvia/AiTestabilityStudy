@@ -1,0 +1,4 @@
+config,variant,memo_filter,answers_total,functions_total,answers_correct,functions_with_correct,dropped_strip_error,dropped_missing_scores,dropped_memorized,answers_used,functions_lost_to_filter,functions_used
+main,stripped,True,552,184,302,113,0,0,25,277,8,105
+typed,typed,True,552,184,302,113,0,0,25,277,8,105
+nofilter,stripped,False,552,184,302,113,0,0,0,302,0,113

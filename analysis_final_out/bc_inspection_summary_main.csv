@@ -1,0 +1,9 @@
+construct,functions_compared,ai_more,ai_fewer,same,mean_ai_minus_human
+if,20,18,0,2,3.25
+switch,20,0,0,20,0.0
+ternary,20,5,5,10,0.2
+try,20,0,0,20,0.0
+loops,20,8,1,11,0.9
+throw,20,1,0,19,0.05
+logical_ops,20,14,1,5,2.05
+max_nesting,20,14,0,6,1.2
