@@ -117,7 +117,7 @@ python analysis/length_bc.py
 ## Generation (`generate.js`)
 - **Prompt** (`prompts/v1.txt`, the same for every function): the whole file with the function's body replaced by a marker, the unchanged signature, and the developer's doc comment as the specification. It asks for a body that does what the documentation says. It does not mention testing or testability. Its only rules are needed to put the answer back: return only the body in one code block, and add no imports or top-level declarations.
 - **Model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), medium effort, max 8,000 output tokens, set in each config's `llm` block. The model does not accept temperature, so its default sampling is used.
-- **3 answers per function**, because the model does not give the same answer twice: 552 answers for 184 functions. The full run, including the 30-answer pilot, cost CAD$9.94.
+- **3 answers per function**, because the model does not give the same answer twice: 552 answers for 184 functions. The full run, including the 30-answer pilot, cost US$9.94.
 - **Body extraction:** the last code block is used. A body is accepted only if the spliced file parses and the function is still found at the same position with the same name. If the model repeats the whole function, the body is taken out of it.
 - **Output** (`runs/<project>/generation/`): `prompts/<id>.txt` (the exact prompt), and `generations.jsonl` with one line per answer: `id`, `sample`, `model`, `effort`, `maxTokens`, `promptSha1`, `stopReason`, `usage` (tokens), `extract` (how the body was found), `body` (the extracted body), `raw` (the full answer).
 
