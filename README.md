@@ -65,7 +65,7 @@ cd repos/<owner>__<name> && npm install && npm test && cd ../..
 node select.js config.<owner>__<name>.json --scout      # quick count, no tests
 node select.js config.<owner>__<name>.json              # full selection: tests + coverage + CTS
 node dataset.js                                         # one row per project + total (Table I of the paper)
-node dataset.js --stages                                # functions left after each filter (Table II)
+node dataset.js --stages                                # functions left after each filter (Section III-A of the paper)
 ```
 **3. Pilot (optional):** a small run on 10 functions to test the pipeline first.
 ```bash
