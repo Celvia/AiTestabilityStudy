@@ -165,7 +165,8 @@ python analysis/analysis_final.py
 | `by_category_main.csv` | CTS difference by language, context level, async and function kind (RQ3) |
 | `group_tests_main.csv`, `pairwise_main.csv` | Tests of whether those groups differ, and pairwise comparisons (RQ3) |
 | `low_group_main.csv` | RQ1: how many developer and AI functions fall in the low-testability group |
-| `bc_inspection_main.md`, `bc_inspection_main.csv` | The functions with the largest BC drop: developer and AI code side by side, rough construct counts, and an empty `pattern_notes` column for the labels |
+| `bc_inspection_main.md`, `bc_inspection_main.csv` | The functions with the largest BC drop: developer and AI code side by side, with rough construct counts |
+| `bc_pattern_labels.csv` | The main pattern we assigned by hand to each of those 20 functions after reading the code (DEFENSIVE, RESTRUCTURE, IMPERATIVE, SCOPE). Not written by the script, so re-running the analysis does not change it |
 | `bc_inspection_summary_main.csv` | Rough construct counts (`if`, loops, `&&`/`\|\|`/`??`, nesting) over those functions |
 | `dimension_diffs_main.png` | Figure: per-function difference for each CTS dimension |
 | `cts_diff_by_project_main.png` | Figure: overall CTS difference by project |
